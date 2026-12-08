@@ -12,9 +12,14 @@ class OperatorUserSeeder extends Seeder
     {
         $data = config('surat.seed.operator');
 
-        $minimumPasswordLength = app()->environment(['local', 'testing']) ? 8 : 12;
+        $minimumPasswordLength = app()->environment(['local', 'testing'])
+            ? 8
+            : 12;
 
-        if (! is_string($data['password'] ?? null) || strlen($data['password']) < $minimumPasswordLength) {
+        if (
+            empty($data['password'])
+            || strlen($data['password']) < $minimumPasswordLength
+        ) {
             throw new RuntimeException(
                 'Password Operator belum dikonfigurasi dengan benar.'
             );
@@ -26,11 +31,10 @@ class OperatorUserSeeder extends Seeder
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => $data['password'],
-                'role' => 'operator',
                 'is_active' => true,
             ]
         );
 
-        $this->command->info('Akun Operator berhasil disiapkan.');
+        $this->command?->info('Akun Operator berhasil disiapkan.');
     }
 }
