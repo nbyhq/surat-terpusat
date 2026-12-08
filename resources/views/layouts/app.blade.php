@@ -106,13 +106,13 @@
                         <span class="ml-auto text-[10px] text-slate-600">Segera</span>
                     </div>
 
-                    <div class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500" aria-disabled="true">
+                    <a href="{{ route('operator.tenants.index') }}"
+                       class="{{ request()->routeIs('operator.tenants.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                             <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/>
                         </svg>
                         Data Tenant
-                        <span class="ml-auto text-[10px] text-slate-600">Segera</span>
-                    </div>
+                    </a>
 
                     <div class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500" aria-disabled="true">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
