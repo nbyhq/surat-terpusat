@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingItemController;
@@ -46,6 +47,9 @@ Route::middleware('auth')
 
         Route::resource('tenants', TenantController::class);
         Route::resource('office-boys', OfficeBoyController::class);
+
+        Route::get('/activity-logs', [ActivityLogController::class, 'index'])
+            ->name('activity-logs.index');
 
         Route::get('/handovers', [PickupController::class, 'index'])
             ->name('handovers.index');
