@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\IncomingItem;
 use App\Models\OfficeBoy;
 use App\Models\PickupRecord;
+use App\Services\MailNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -86,7 +87,7 @@ class PickupController extends Controller
         ));
     }
 
-    public function store(Request $request, IncomingItem $incomingItem): RedirectResponse
+    public function store(Request $request, IncomingItem $incomingItem, MailNotificationService $mailNotificationService): RedirectResponse
     {
         $validated = $request->validate([
             'actual_picker_type' => [
@@ -163,7 +164,7 @@ class PickupController extends Controller
         }
 
         try {
-            DB::transaction(function () use (
+            $pickupRecord = DB::transaction(function () use (
                 $incomingItem,
                 $validated,
                 $officeBoy,
@@ -216,6 +217,8 @@ class PickupController extends Controller
                     ],
                     'ip_address' => $request->ip(),
                 ]);
+
+                return $pickupRecord;
             });
         } catch (Throwable $exception) {
             // Hapus foto jika transaksi database gagal.
@@ -223,6 +226,14 @@ class PickupController extends Controller
 
             throw $exception;
         }
+
+        // Kirim pemberitahuan setelah status dan catatan serah terima tersimpan.
+        $incomingItem->refresh();
+
+        $mailNotificationService->sendPickupCompleted(
+            $incomingItem,
+            $pickupRecord
+        );
 
         return redirect()
             ->route('operator.handovers.index')

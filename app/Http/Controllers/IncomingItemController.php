@@ -6,6 +6,7 @@ use App\Models\ActivityLog;
 use App\Models\Employee;
 use App\Models\IncomingItem;
 use App\Models\Tenant;
+use App\Services\MailNotificationService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -93,7 +94,7 @@ class IncomingItemController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, MailNotificationService $mailNotificationService): RedirectResponse
     {
         $validated = $request->validate([
             'arrived_at' => ['required', 'date'],
@@ -162,7 +163,7 @@ class IncomingItemController extends Controller
             $unitName = $tenant->location;
         }
 
-        DB::transaction(function () use (
+        $item = DB::transaction(function () use (
             $validated,
             $arrivedAt,
             $employee,
@@ -212,7 +213,12 @@ class IncomingItemController extends Controller
                 ],
                 'ip_address' => $request->ip(),
             ]);
+
+            return $item;
         });
+
+        // Email dikirim setelah transaksi database berhasil di-commit.
+        $mailNotificationService->sendIncomingItemReceived($item);
 
         return redirect()
             ->route('operator.incoming-items.create')

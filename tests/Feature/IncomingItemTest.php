@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\IncomingItemReceivedMail;
 use App\Models\ActivityLog;
 use App\Models\Employee;
 use App\Models\IncomingItem;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class IncomingItemTest extends TestCase
@@ -72,6 +74,8 @@ class IncomingItemTest extends TestCase
 
     public function test_operator_can_record_incoming_letter_for_employee(): void
     {
+        Mail::fake();
+
         $operator = $this->createUser();
         $employee = $this->createEmployee();
 
@@ -107,10 +111,18 @@ class IncomingItemTest extends TestCase
             IncomingItem::where('tracking_number', 'TEST-RESI-001')
                 ->value('reference_no')
         );
+
+        Mail::assertSent(
+            IncomingItemReceivedMail::class,
+            fn (IncomingItemReceivedMail $mail): bool =>
+                $mail->hasTo($employee->email)
+        );
     }
 
     public function test_operator_can_record_incoming_package_for_tenant(): void
     {
+        Mail::fake();
+
         $operator = $this->createUser();
         $tenant = $this->createTenant();
 
@@ -136,7 +148,45 @@ class IncomingItemTest extends TestCase
             'status' => 'pending',
             'tracking_number' => null,
         ]);
+
+        Mail::assertSent(
+            IncomingItemReceivedMail::class,
+            fn (IncomingItemReceivedMail $mail): bool =>
+                $mail->hasTo('pic@example.test')
+        );
     }
+
+    public function test_incoming_item_is_saved_when_email_delivery_fails(): void
+    {
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+
+        Mail::shouldReceive('to')
+            ->once()
+            ->with($employee->email)
+            ->andThrow(new \RuntimeException('SMTP unavailable'));
+
+        $this->actingAs($operator)
+            ->post(route('operator.incoming-items.store'), [
+                'arrived_at' => now()->format('Y-m-d\TH:i'),
+                'sender_name' => 'PT Pos Indonesia',
+                'recipient_type' => 'employee',
+                'employee_nipeg' => $employee->nipeg,
+                'item_type' => 'letter',
+                'category' => 'official',
+                'title' => 'Surat Pengujian SMTP',
+            ])
+            ->assertRedirect(route('operator.incoming-items.create'))
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseHas('incoming_items', [
+            'sender_name' => 'PT Pos Indonesia',
+            'employee_nipeg' => $employee->nipeg,
+            'title' => 'Surat Pengujian SMTP',
+            'status' => 'pending',
+        ]);
+    }
+
 
     public function test_incoming_item_requires_sender_and_title(): void
     {
