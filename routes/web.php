@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingItemController;
 use App\Http\Controllers\OfficeBoyController;
+use App\Http\Controllers\PickupController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -45,4 +46,16 @@ Route::middleware('auth')
 
         Route::resource('tenants', TenantController::class);
         Route::resource('office-boys', OfficeBoyController::class);
+
+        Route::get('/handovers', [PickupController::class, 'index'])
+            ->name('handovers.index');
+
+        Route::get('/handovers/{incomingItem}', [PickupController::class, 'show'])
+            ->name('handovers.show');
+
+        Route::post('/handovers/{incomingItem}', [PickupController::class, 'store'])
+            ->name('handovers.store');
+
+        Route::get('/pickup-records/{pickupRecord}/photo', [PickupController::class, 'photo'])
+            ->name('pickup-records.photo');
     });
