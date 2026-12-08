@@ -86,7 +86,7 @@ class IncomingItemController extends Controller
     public function create(): View
     {
         return view('incoming-items.create', [
-            'employees' => Employee::orderBy('name')->get(),
+            'employees' => Employee::active()->orderBy('name')->get(),
             'tenants' => Tenant::query()
                 ->where('is_active', true)
                 ->orderBy('name')
@@ -109,7 +109,7 @@ class IncomingItemController extends Controller
                 'exclude_unless:recipient_type,employee',
                 'required',
                 'string',
-                'exists:employees,nipeg',
+                Rule::exists('employees', 'nipeg')->where('is_active', true),
             ],
 
             'tenant_id' => [
@@ -146,7 +146,7 @@ class IncomingItemController extends Controller
         $tenant = null;
 
         if ($validated['recipient_type'] === 'employee') {
-            $employee = Employee::findOrFail(
+            $employee = Employee::active()->findOrFail(
                 $validated['employee_nipeg']
             );
 
