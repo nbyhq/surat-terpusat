@@ -1,21 +1,18 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\IncomingItemController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Halaman utama
 Route::get('/', function () {
-    if (! Auth::check()) {
-        return redirect()->route('login');
-    }
-
-    return Auth::user()->role === 'admin'
-        ? redirect()->route('admin.dashboard')
-        : redirect()->route('operator.dashboard');
+    return Auth::check()
+        ? redirect()->route('operator.dashboard')
+        : redirect()->route('login');
 });
 
-// Authentication
+// Autentikasi
 Route::get('/login', [AuthController::class, 'create'])
     ->name('login');
 
@@ -27,20 +24,20 @@ Route::post('/logout', [AuthController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-// Dashboard Admin
-Route::middleware(['auth', 'role:admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
-        Route::view('/dashboard', 'dashboard.admin')
-            ->name('dashboard');
-    });
-
-// Dashboard Operator
-Route::middleware(['auth', 'role:operator'])
+// Seluruh fitur aplikasi hanya dapat digunakan oleh pengguna yang login.
+Route::middleware('auth')
     ->prefix('operator')
     ->name('operator.')
     ->group(function () {
-        Route::view('/dashboard', 'dashboard.operator')
+        Route::get('/dashboard', [DashboardController::class, 'operator'])
             ->name('dashboard');
+
+        Route::get('/incoming-items', [IncomingItemController::class, 'index'])
+            ->name('incoming-items.index');
+
+        Route::get('/incoming-items/create', [IncomingItemController::class, 'create'])
+            ->name('incoming-items.create');
+
+        Route::post('/incoming-items', [IncomingItemController::class, 'store'])
+            ->name('incoming-items.store');
     });
