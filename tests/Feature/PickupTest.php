@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Mail\PickupCompletedMail;
 use App\Models\ActivityLog;
 use App\Models\Employee;
 use App\Models\IncomingItem;
@@ -10,6 +11,7 @@ use App\Models\PickupRecord;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -104,6 +106,7 @@ class PickupTest extends TestCase
 
     public function test_operator_can_complete_pickup_by_recipient(): void
     {
+        Mail::fake();
         Storage::fake('local');
 
         $operator = $this->createOperator();
@@ -116,6 +119,12 @@ class PickupTest extends TestCase
             ])
             ->assertRedirect(route('operator.handovers.index'))
             ->assertSessionHas('success');
+
+        Mail::assertSent(
+            PickupCompletedMail::class,
+            fn (PickupCompletedMail $mail): bool =>
+                $mail->hasTo('pegawai@example.test')
+        );
 
         $incomingItem->refresh();
 
@@ -213,6 +222,38 @@ class PickupTest extends TestCase
 
         Storage::disk('local')->assertExists($pickupRecord->photo_path);
     }
+
+    public function test_pickup_is_completed_when_email_delivery_fails(): void
+    {
+        Storage::fake('local');
+
+        $operator = $this->createOperator();
+        $incomingItem = $this->createIncomingItem();
+
+        Mail::shouldReceive('to')
+            ->once()
+            ->with('pegawai@example.test')
+            ->andThrow(new \RuntimeException('SMTP unavailable'));
+
+        $this->actingAs($operator)
+            ->post(route('operator.handovers.store', $incomingItem), [
+                'actual_picker_type' => 'recipient',
+                'photo' => $this->createPhoto(),
+            ])
+            ->assertRedirect(route('operator.handovers.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('incoming_items', [
+            'id' => $incomingItem->id,
+            'status' => 'picked_up',
+        ]);
+
+        $this->assertDatabaseHas('pickup_records', [
+            'incoming_item_id' => $incomingItem->id,
+            'actual_picker_name' => 'Pegawai Pengujian',
+        ]);
+    }
+
 
     public function test_pickup_requires_verification_photo(): void
     {
