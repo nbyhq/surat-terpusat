@@ -83,14 +83,14 @@
                         Monitoring Surat
                     </a>
 
-                    <div class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500" aria-disabled="true">
+                    <a href="{{ route('operator.handovers.index') }}"
+                       class="{{ request()->routeIs('operator.handovers.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                             <path d="m5 12 4 4L19 6"/>
                             <circle cx="12" cy="12" r="10"/>
                         </svg>
                         Serah Terima
-                        <span class="ml-auto text-[10px] text-slate-600">Segera</span>
-                    </div>
+                    </a>
                 </div>
             </div>
 
