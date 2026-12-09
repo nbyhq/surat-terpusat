@@ -4,73 +4,76 @@
 @section('topbar-title', 'Data OB')
 
 @section('content')
-    <div class="mb-7">
-        <p class="mb-2 text-sm font-semibold tracking-wide text-blue-700">MASTER DATA</p>
+    <div class="st-page-shell">
+    <section class="st-page-header">
+        <div class="st-page-heading">
+            <p class="st-page-eyebrow">MASTER DATA</p>
+            <h1 class="st-page-title">Data Office Boy</h1>
+            <p class="st-page-description">
+                Kelola daftar Office Boy yang bertugas mengambil surat dan paket.
+            </p>
+        </div>
 
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Data Office Boy</h1>
-                <p class="mt-2 text-sm text-slate-500">
-                    Kelola daftar Office Boy yang bertugas mengambil surat dan paket.
-                </p>
-            </div>
-
-            <a
-                href="{{ route('operator.office-boys.create') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
+        <a
+            href="{{ route('operator.office-boys.create') }}"
+            class="st-primary-action inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M5 12h14"/>
                 </svg>
                 Tambah OB
-            </a>
-        </div>
-    </div>
+        </a>
+    </section>
 
     @include('office-boys.partials.alerts')
 
-    <div class="mb-7 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">Total OB</p>
-            <p class="mt-2 text-3xl font-bold text-slate-900">
-                {{ number_format($stats['total']) }}
-            </p>
-        </div>
+    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik Office Boy">
+        <x-stat-card label="Total OB" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+        </x-stat-card>
 
-        <div class="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">OB Aktif</p>
-            <p class="mt-2 text-3xl font-bold text-emerald-600">
-                {{ number_format($stats['active']) }}
-            </p>
-        </div>
+        <x-stat-card label="OB Aktif" :value="number_format($stats['active'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4 4L19 6"/>
+                <circle cx="12" cy="12" r="9"/>
+            </svg>
+        </x-stat-card>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">OB Nonaktif</p>
-            <p class="mt-2 text-3xl font-bold text-slate-600">
-                {{ number_format($stats['inactive']) }}
-            </p>
-        </div>
-    </div>
+        <x-stat-card label="OB Nonaktif" :value="number_format($stats['inactive'])" icon-background="bg-slate-100" icon-color="text-slate-500">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M8 12h8"/>
+            </svg>
+        </x-stat-card>
+    </section>
 
-    <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="st-filter-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
         <form action="{{ route('operator.office-boys.index') }}" method="GET">
-            <div class="grid gap-4 md:grid-cols-12">
-                <div class="md:col-span-8">
+            <div class="st-filter-grid st-filter-grid--master">
+                <div>
                     <label for="search" class="mb-2 block text-sm font-medium text-slate-700">
                         Cari Office Boy
                     </label>
-                    <input
-                        type="search"
-                        id="search"
-                        name="search"
-                        value="{{ $filters['search'] }}"
-                        maxlength="100"
-                        placeholder="Nama OB atau lantai/unit..."
-                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
-                    >
+                    <div class="st-search-control relative">
+                        <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input
+                            type="search"
+                            id="search"
+                            name="search"
+                            value="{{ $filters['search'] }}"
+                            maxlength="100"
+                            placeholder="Nama OB atau lantai/unit..."
+                            class="st-search-input w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10">
+                    </div>
                 </div>
 
-                <div class="md:col-span-4">
+                <div>
                     <label for="status" class="mb-2 block text-sm font-medium text-slate-700">
                         Status OB
                     </label>
@@ -84,27 +87,25 @@
                         <option value="inactive" @selected($filters['status'] === 'inactive')>Nonaktif</option>
                     </select>
                 </div>
-            </div>
 
-            <div class="mt-4 flex flex-wrap justify-end gap-3">
-                <a
-                    href="{{ route('operator.office-boys.index') }}"
-                    class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
-                >
-                    Reset
-                </a>
-                <button
-                    type="submit"
-                    class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-                >
-                    Cari Data
-                </button>
+                <div class="st-filter-actions">
+                    <a href="{{ route('operator.office-boys.index') }}" class="st-filter-reset">
+                        Reset
+                    </a>
+                    <button type="submit" class="st-filter-submit st-btn-primary">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        Terapkan Filter
+                    </button>
+                </div>
             </div>
         </form>
     </section>
 
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-100 px-6 py-5">
+    <section class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-100 px-5 py-4">
             <h2 class="font-semibold text-slate-900">Daftar Office Boy</h2>
             <p class="mt-1 text-sm text-slate-500">
                 Menampilkan {{ $officeBoys->firstItem() ?? 0 }}–{{ $officeBoys->lastItem() ?? 0 }}
@@ -113,7 +114,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[750px] text-left text-sm">
+            <table class="st-data-table w-full min-w-[750px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-6 py-4 font-semibold">Nama OB</th>
@@ -199,4 +200,5 @@
             </div>
         @endif
     </section>
+    </div>
 @endsection

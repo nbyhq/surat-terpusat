@@ -33,14 +33,14 @@
     @include('tenants.partials.alerts')
 
     <div class="mb-6 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <p class="text-sm text-slate-500">Total Transaksi</p>
             <p class="mt-2 text-3xl font-bold text-slate-900">
                 {{ number_format($tenant->incoming_items_count) }}
             </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <p class="text-sm text-slate-500">Status Tenant</p>
             <p class="mt-3">
                 @if ($tenant->is_active)
@@ -55,7 +55,7 @@
             </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <p class="text-sm text-slate-500">Terdaftar Sejak</p>
             <p class="mt-2 text-lg font-bold text-slate-900">
                 {{ $tenant->created_at?->format('d M Y') ?? '—' }}
@@ -63,7 +63,7 @@
         </div>
     </div>
 
-    <section class="mb-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section class="rounded-xl mb-7 border border-slate-200 bg-white shadow-sm p-5">
         <h2 class="font-semibold text-slate-900">Informasi Tenant</h2>
 
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -90,8 +90,8 @@
         </div>
     </section>
 
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-100 px-6 py-5">
+    <section class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-100 px-5 py-4">
             <h2 class="font-semibold text-slate-900">Riwayat Surat dan Paket</h2>
             <p class="mt-1 text-sm text-slate-500">
                 Transaksi yang tercatat untuk tenant ini.

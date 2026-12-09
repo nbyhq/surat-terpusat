@@ -46,7 +46,23 @@ class RoleAccessTest extends TestCase
         $this->actingAs($operator)
             ->get(route('operator.dashboard'))
             ->assertOk()
-            ->assertSee('Ringkasan Operasional');
+            ->assertSee('Surat & Paket')
+            ->assertSee('Catat Kiriman')
+            ->assertSee(route('operator.incoming-items.create'));
+    }
+
+    public function test_operator_can_open_intake_form(): void
+    {
+        $operator = $this->createUser();
+
+        $this->actingAs($operator)
+            ->get(route('operator.incoming-items.create'))
+            ->assertOk()
+            ->assertSee('Informasi Kiriman')
+            ->assertSee('Informasi Penerima')
+            ->assertSee('name="sender_name"', false)
+            ->assertSee('name="employee_nipeg"', false)
+            ->assertSee('name="tenant_id"', false);
     }
 
     public function test_user_can_logout(): void

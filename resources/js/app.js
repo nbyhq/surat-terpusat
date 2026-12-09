@@ -35,6 +35,50 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Login: show/hide password without changing form submission semantics.
+    const passwordToggle = document.querySelector('[data-password-toggle]');
+    const passwordInput = document.querySelector('[data-password-input]');
+
+    if (passwordToggle && passwordInput) {
+        const showIcon = passwordToggle.querySelector('[data-eye-show]');
+        const hideIcon = passwordToggle.querySelector('[data-eye-hide]');
+
+        passwordToggle.addEventListener('click', () => {
+            const revealPassword = passwordInput.type === 'password';
+            passwordInput.type = revealPassword ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-pressed', String(revealPassword));
+            passwordToggle.setAttribute(
+                'aria-label',
+                revealPassword ? 'Sembunyikan password' : 'Tampilkan password'
+            );
+
+            if (showIcon) showIcon.hidden = revealPassword;
+            if (hideIcon) hideIcon.hidden = !revealPassword;
+            passwordInput.focus();
+        });
+    }
+
+    // Give clear feedback while the browser submits the regular POST login form.
+    const loginForm = document.querySelector('[data-login-form]');
+    const loginSubmit = document.querySelector('[data-login-submit]');
+
+    if (loginForm && loginSubmit) {
+        loginForm.addEventListener('submit', () => {
+            if (!loginForm.checkValidity()) return;
+
+            loginSubmit.disabled = true;
+            loginSubmit.setAttribute('aria-busy', 'true');
+
+            const submitLabel = loginSubmit.querySelector('[data-submit-label]');
+            const submitSpinner = loginSubmit.querySelector('[data-submit-spinner]');
+            const submitArrow = loginSubmit.querySelector('.st-login-submit-arrow');
+
+            if (submitLabel) submitLabel.textContent = 'Memproses...';
+            if (submitSpinner) submitSpinner.hidden = false;
+            if (submitArrow) submitArrow.hidden = true;
+        });
+    }
+
     // Menampilkan pilihan penerima yang sesuai.
     const recipientType = document.querySelector('[data-recipient-type]');
 
