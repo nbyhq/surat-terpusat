@@ -37,7 +37,7 @@
     @include('office-boys.partials.alerts')
 
     <div class="grid gap-4 sm:grid-cols-2">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <p class="text-sm text-slate-500">Status OB</p>
             <p class="mt-3">
                 @if ($officeBoy->is_active)
@@ -52,7 +52,7 @@
             </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <p class="text-sm text-slate-500">Terdaftar Sejak</p>
             <p class="mt-2 text-lg font-bold text-slate-900">
                 {{ $officeBoy->created_at?->format('d M Y') ?? '—' }}
@@ -60,7 +60,7 @@
         </div>
     </div>
 
-    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section class="rounded-xl mt-6 border border-slate-200 bg-white shadow-sm p-5">
         <h2 class="font-semibold text-slate-900">Informasi Office Boy</h2>
 
         <div class="mt-5 grid gap-5 sm:grid-cols-2">

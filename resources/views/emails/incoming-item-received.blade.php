@@ -15,7 +15,9 @@
 <body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b;">
     <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
         <div style="padding:24px;background:#1e40af;color:#ffffff;">
-            <h1 style="margin:0;font-size:20px;">SURAT TERPUSAT</h1>
+            <div style="display:inline-block;padding:8px 12px;background:#ffffff;border-radius:10px;">
+                <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" width="184" style="display:block;width:184px;max-width:100%;height:auto;border:0;">
+            </div>
             <p style="margin:8px 0 0;font-size:13px;color:#dbeafe;">Pemberitahuan Surat dan Paket</p>
         </div>
 
@@ -24,7 +26,7 @@
 
             <p style="line-height:1.6;">
                 Kami informasikan bahwa {{ strtolower($itemLabel) }} yang ditujukan kepada Anda
-                telah diterima oleh operator dan tercatat di sistem SURAT TERPUSAT.
+                telah diterima oleh operator dan tercatat dalam sistem pengelolaan kiriman.
             </p>
 
             <div style="margin:24px 0;padding:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
@@ -77,7 +79,7 @@
         </div>
 
         <div style="padding:18px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
-            Email ini dikirim otomatis oleh sistem SURAT TERPUSAT. Mohon tidak membalas email ini.
+            Email ini dikirim otomatis oleh sistem. Mohon tidak membalas email ini.
         </div>
     </div>
 </body>

@@ -1,0 +1,71 @@
+/* SURAT TERPUSAT — unified search field styling */
+:root {
+    --st-search-border: #dbe3ef;
+    --st-search-border-hover: #c4d2e5;
+    --st-search-focus: #4f7fe0;
+    --st-search-ink: #29384f;
+    --st-search-muted: #93a0b2;
+}
+
+/* Keep the icon in its own visual space and the text clear of it. */
+main .relative:has(> svg + input.st-search-input),
+main .st-search-control {
+    position: relative;
+    width: 100%;
+}
+
+main .relative:has(> svg + input.st-search-input) > svg,
+main .st-search-control > svg {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 15px !important;
+    width: 17px !important;
+    height: 17px !important;
+    color: #8795a9 !important;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Higher specificity than the global input reset in app.css. */
+main input.st-search-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px !important;
+    height: 46px;
+    padding: 0 15px 0 46px !important;
+    border: 1px solid var(--st-search-border) !important;
+    border-radius: 12px !important;
+    background: #fbfcfe !important;
+    color: var(--st-search-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0;
+    box-shadow: inset 0 1px 2px rgb(15 23 42 / 3%) !important;
+    outline: none !important;
+    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+main input.st-search-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover {
+    border-color: var(--st-search-border-hover) !important;
+    background: #fff !important;
+}
+
+main input.st-search-input::placeholder {
+    color: var(--st-search-muted) !important;
+    opacity: 1;
+}
+
+main input.st-search-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus {
+    border-color: var(--st-search-focus) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgb(40 100 232 / 11%) !important;
+}
+
+@media (max-width: 640px) {
+    main input.st-search-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+        min-height: 44px !important;
+        height: 44px;
+    }
+}

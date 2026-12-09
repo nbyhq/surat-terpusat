@@ -96,7 +96,7 @@ class PickupTest extends TestCase
 
         $this->actingAs($operator)
             ->get(route('operator.handovers.index'))
-            ->assertOk();
+            ->assertRedirect(route('operator.incoming-items.index'));
 
         $this->actingAs($operator)
             ->get(route('operator.handovers.show', $incomingItem))
@@ -117,7 +117,7 @@ class PickupTest extends TestCase
                 'actual_picker_type' => 'recipient',
                 'photo' => $this->createPhoto(),
             ])
-            ->assertRedirect(route('operator.handovers.index'))
+            ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
             ->assertSessionHas('success');
 
         Mail::assertSent(
@@ -171,7 +171,7 @@ class PickupTest extends TestCase
                 'office_boy_id' => $officeBoy->id,
                 'photo' => $this->createPhoto(),
             ])
-            ->assertRedirect(route('operator.handovers.index'))
+            ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
             ->assertSessionHas('success');
 
         $pickupRecord = PickupRecord::where(
@@ -204,7 +204,7 @@ class PickupTest extends TestCase
                 'other_picker_name' => 'Budi Santoso',
                 'photo' => $this->createPhoto(),
             ])
-            ->assertRedirect(route('operator.handovers.index'))
+            ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
             ->assertSessionHas('success');
 
         $pickupRecord = PickupRecord::where(
@@ -240,7 +240,7 @@ class PickupTest extends TestCase
                 'actual_picker_type' => 'recipient',
                 'photo' => $this->createPhoto(),
             ])
-            ->assertRedirect(route('operator.handovers.index'))
+            ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('incoming_items', [

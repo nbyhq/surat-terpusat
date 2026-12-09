@@ -29,9 +29,15 @@ class IncomingItemController extends Controller
                 'nullable',
                 Rule::in(['letter', 'package']),
             ],
+            'category' => [
+                'nullable',
+                Rule::in(['official', 'non_official']),
+            ],
         ]);
 
-        $query = IncomingItem::with(['employee', 'tenant']);
+        $query = IncomingItem::with(['employee', 'tenant',
+            'pickupRecord.officeBoy',
+        ]);
 
         if (! empty($validated['search'])) {
             $keyword = '%' . $validated['search'] . '%';
@@ -62,6 +68,10 @@ class IncomingItemController extends Controller
             $query->where('item_type', $validated['item_type']);
         }
 
+        if (! empty($validated['category'])) {
+            $query->where('category', $validated['category']);
+        }
+
         return view('incoming-items.index', [
             'items' => $query
                 ->orderByDesc('arrived_at')
@@ -75,11 +85,12 @@ class IncomingItemController extends Controller
                 'picked_up' => IncomingItem::where('status', 'picked_up')->count(),
             ],
 
-            'filters' => $request->only([
-                'search',
-                'status',
-                'item_type',
-            ]),
+            'filters' => [
+                'search' => $validated['search'] ?? '',
+                'status' => $validated['status'] ?? '',
+                'item_type' => $validated['item_type'] ?? '',
+                'category' => $validated['category'] ?? '',
+            ],
         ]);
     }
 
@@ -138,7 +149,14 @@ class IncomingItemController extends Controller
                 'string',
                 'max:100',
             ],
+
+            'return_to' => [
+                'nullable',
+                Rule::in(['dashboard', 'create']),
+            ],
         ]);
+
+        $returnTo = $validated['return_to'] ?? 'create';
 
         $arrivedAt = Carbon::parse($validated['arrived_at']);
 
@@ -219,6 +237,12 @@ class IncomingItemController extends Controller
 
         // Email dikirim setelah transaksi database berhasil di-commit.
         $mailNotificationService->sendIncomingItemReceived($item);
+
+        if ($returnTo === 'dashboard') {
+            return redirect()
+                ->route('operator.dashboard', ['tab' => 'create'])
+                ->with('status', 'Surat atau paket berhasil dicatat.');
+        }
 
         return redirect()
             ->route('operator.incoming-items.create')

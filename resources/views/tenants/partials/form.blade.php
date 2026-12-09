@@ -6,7 +6,7 @@
 <form
     action="{{ $isEdit ? route('operator.tenants.update', $tenant) : route('operator.tenants.store') }}"
     method="POST"
-    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+    class="rounded-xl border border-slate-200 bg-white shadow-sm p-5"
 >
     @csrf
 

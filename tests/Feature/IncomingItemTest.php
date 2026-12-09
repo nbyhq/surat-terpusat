@@ -61,7 +61,7 @@ class IncomingItemTest extends TestCase
         $this->actingAs($operator)
             ->get(route('operator.incoming-items.create'))
             ->assertOk()
-            ->assertSee('Input Surat Datang')
+            ->assertSee('Penerimaan Surat & Paket')
             ->assertSee('Pegawai Pengujian')
             ->assertSee('Tenant Pengujian');
     }

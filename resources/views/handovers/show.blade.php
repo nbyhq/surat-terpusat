@@ -1,33 +1,33 @@
 @extends('layouts.app')
 
-@section('title', 'Proses Serah Terima')
-@section('topbar-title', 'Proses Serah Terima')
+@section('title', 'Verifikasi Serah Terima Barang')
+@section('topbar-title', 'Verifikasi Serah Terima Barang')
 
 @section('content')
-    <div class="mb-7">
-        <p class="mb-2 text-sm font-semibold tracking-wide text-blue-700">OPERASIONAL</p>
 
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-900">
-                    {{ $incomingItem->status === 'picked_up' ? 'Detail Serah Terima' : 'Proses Serah Terima' }}
-                </h1>
-                <p class="mt-2 text-sm text-slate-500">
-                    Referensi {{ $incomingItem->reference_no ?: '—' }}
-                </p>
-            </div>
+    <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+            <p class="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">
+                OPERASIONAL
+            </p>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                {{ $incomingItem->status === 'picked_up' ? 'Detail Serah Terima Barang' : 'Verifikasi Serah Terima Barang' }}
+            </h1>
+            <p class="mt-1 text-xs text-slate-500">
+                Dokumentasikan proses pengambilan surat atau paket.
+            </p>
+        </div>
 
-            <a
-                href="{{ route('operator.handovers.index') }}"
-                class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-            >
+        @if ($incomingItem->status === 'picked_up')
+            <a href="{{ route('operator.handovers.index') }}"
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50">
                 Kembali ke Antrean
             </a>
-        </div>
+        @endif
     </div>
 
     @if ($errors->any())
-        <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div class="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
             <p class="mb-2 font-semibold">Serah terima belum dapat diproses:</p>
             <ul class="list-inside list-disc space-y-1">
                 @foreach ($errors->all() as $error)
@@ -37,8 +37,9 @@
         </div>
     @endif
 
-    <div class="mb-6 grid gap-4 lg:grid-cols-2">
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+@if ($incomingItem->status === 'picked_up')
+<div class="mb-6 grid gap-4 lg:grid-cols-2">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <div class="mb-5 flex items-center justify-between">
                 <h2 class="font-semibold text-slate-900">Informasi Kiriman</h2>
 
@@ -97,7 +98,7 @@
             </dl>
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
             <h2 class="mb-5 font-semibold text-slate-900">Penerima Tujuan</h2>
 
             <div>
@@ -127,12 +128,11 @@
         </section>
     </div>
 
-    @if ($incomingItem->status === 'picked_up')
         @php
             $pickup = $incomingItem->pickupRecord;
         @endphp
 
-        <section class="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm">
+        <section class="rounded-xl border border-emerald-200 bg-white shadow-sm p-5">
             <div class="mb-5">
                 <h2 class="font-semibold text-slate-900">Bukti Serah Terima</h2>
                 <p class="mt-1 text-sm text-slate-500">
@@ -225,219 +225,501 @@
                 </div>
             @endif
         </section>
-    @else
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div class="mb-6">
-                <h2 class="font-semibold text-slate-900">Konfirmasi Pengambilan</h2>
-                <p class="mt-1 text-sm text-slate-500">
-                    Tentukan siapa yang mengambil, dokumentasikan bersama barang, lalu konfirmasi penyerahan.
+@else
+
+
+<style>
+    /* Indikator pilihan pengambil */
+    [data-picker-option]:checked + div > span:first-child {
+        border-color: #2563eb;
+        background-color: #2563eb;
+    }
+
+    [data-picker-option]:checked + div > span:first-child > span {
+        background-color: #ffffff;
+    }
+
+    [data-picker-option]:focus-visible + div {
+        outline: 3px solid rgb(37 99 235 / 20%);
+        outline-offset: 2px;
+    }
+
+    /* Konsistensi transisi kartu pilihan */
+    [data-picker-option] + div {
+        transition: border-color 150ms ease, background-color 150ms ease;
+    }
+</style>
+
+<form
+    id="handover-form"
+    action="{{ route('operator.handovers.store', $incomingItem) }}"
+    method="POST"
+    enctype="multipart/form-data"
+    class="space-y-3"
+>
+    @csrf
+
+    {{-- Ringkasan referensi dan status --}}
+    <div class="rounded-xl flex flex-wrap items-center justify-between gap-3 border border-slate-200 bg-white px-4 py-3 shadow-sm">
+
+        <div class="flex items-center gap-3">
+            <a href="{{ route('operator.handovers.index') }}"
+                class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5m7 7-7-7 7-7"/>
+                </svg>
+                Kembali
+            </a>
+
+            <div class="h-8 w-px bg-slate-200"></div>
+
+            <div>
+                <p class="text-xs font-medium text-slate-400">
+                    Nomor Referensi
+                </p>
+                <p class="text-sm font-bold tracking-wide text-slate-900">
+                    {{ $incomingItem->reference_no ?: '—' }}
                 </p>
             </div>
+        </div>
 
-            <form
-                id="handover-form"
-                action="{{ route('operator.handovers.store', $incomingItem) }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-                @csrf
+        <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">Status Saat Ini:</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                Belum Diambil
+            </span>
+        </div>
+    </div>
 
-                <div class="mb-7">
-                    <label for="actual_picker_type" class="mb-2 block text-sm font-medium text-slate-700">
-                        Siapa yang mengambil? <span class="text-red-500">*</span>
-                    </label>
+    {{-- Dua kolom utama --}}
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
 
+        {{-- KIRI: informasi barang dan identitas pengambil --}}
+        <div class="min-w-0 space-y-3">
+
+            {{-- Informasi Barang dan Penerima --}}
+            <section class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+
+                <div class="border-b border-slate-100 bg-slate-50/70 py-3 px-5">
+                    <h2 class="text-sm font-semibold text-slate-900">
+                        Informasi Barang & Penerima
+                    </h2>
+                </div>
+
+                <div class="p-4">
+                    <dl class="grid grid-cols-2 gap-x-4 gap-y-3">
+
+                        <div>
+                            <dt class="text-xs text-slate-500">Jenis & Kategori</dt>
+                            <dd class="mt-1 text-sm font-medium text-slate-800">
+                                {{ $incomingItem->item_type === 'letter' ? 'Surat' : 'Paket' }}
+                                ·
+                                {{ $incomingItem->category === 'official' ? 'Dinas' : 'Non Dinas' }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-xs text-slate-500">Nomor Resi</dt>
+                            <dd class="mt-1 break-all text-sm font-medium text-slate-800">
+                                {{ $incomingItem->tracking_number ?: '—' }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-xs text-slate-500">Tanggal Masuk</dt>
+                            <dd class="mt-1 text-sm text-slate-800">
+                                {{ $incomingItem->arrived_at?->format('d M Y, H:i') ?? '—' }}
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt class="text-xs text-slate-500">Pengirim</dt>
+                            <dd class="mt-1 break-words text-sm text-slate-800">
+                                {{ $incomingItem->sender_name }}
+                            </dd>
+                        </div>
+
+                        <div class="col-span-2">
+                            <dt class="text-xs text-slate-500">Deskripsi Barang</dt>
+                            <dd class="mt-1 break-words text-sm font-medium text-slate-800">
+                                {{ $incomingItem->title }}
+                            </dd>
+                        </div>
+
+                    </dl>
+
+                    <div class="mt-4 border-t border-slate-100 pt-3">
+                        <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                            Penerima Terdaftar
+                        </p>
+
+                        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M5 21a7 7 0 0 1 14 0"/>
+                                </svg>
+                            </div>
+
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-semibold text-slate-900">
+                                    {{ $incomingItem->recipient_name_snapshot ?: 'Nama penerima tidak tersedia' }}
+                                </p>
+                                <p class="truncate text-xs text-slate-500">
+                                    {{ $incomingItem->recipient_type === 'tenant' ? 'Tenant' : 'Pegawai' }}
+                                    ·
+                                    {{ $incomingItem->unit_name ?: 'Unit tidak tercatat' }}
+                                </p>
+                                @if ($incomingItem->recipient_email_snapshot)
+                                    <p class="truncate text-xs text-slate-500">
+                                        {{ $incomingItem->recipient_email_snapshot }}
+                                    </p>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- Identitas Pengambil --}}
+            <section class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+
+                <div class="border-b border-slate-100 bg-slate-50/70 py-3 px-5">
+                    <h2 class="text-sm font-semibold text-slate-900">
+                        Identitas Pengambil Aktual
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-500">
+                        Pilih pihak yang menerima barang secara fisik.
+                    </p>
+                </div>
+
+                <div class="space-y-3 p-4">
+
+                    {{-- Select backend tersembunyi untuk kompatibilitas dengan kamera dan validasi --}}
                     <select
                         id="actual_picker_type"
                         name="actual_picker_type"
+                        class="sr-only"
+                        tabindex="-1"
+                        aria-hidden="true"
                         required
-                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 sm:max-w-xl"
                     >
                         <option value="recipient" @selected(old('actual_picker_type', 'recipient') === 'recipient')>
-                            Penerima mengambil sendiri
+                            Penerima
                         </option>
                         <option value="office_boy" @selected(old('actual_picker_type') === 'office_boy')>
-                            Diambil oleh Office Boy
+                            Office Boy
                         </option>
                         <option value="other" @selected(old('actual_picker_type') === 'other')>
-                            Diambil oleh perwakilan lain
+                            Perwakilan lain
                         </option>
                     </select>
-                    @error('actual_picker_type')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
 
-                <div id="office-boy-field" class="mb-7 hidden">
-                    <label for="office_boy_id" class="mb-2 block text-sm font-medium text-slate-700">
-                        Pilih Office Boy <span class="text-red-500">*</span>
-                    </label>
+                    {{-- Radio cards --}}
+                    <div class="grid gap-2">
 
-                    <select
-                        id="office_boy_id"
-                        name="office_boy_id"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 sm:max-w-xl"
-                    >
-                        <option value="">Pilih Office Boy</option>
-                        @foreach ($officeBoys as $officeBoy)
-                            <option
-                                value="{{ $officeBoy->id }}"
-                                @selected((string) old('office_boy_id') === (string) $officeBoy->id)
+                        <label class="block cursor-pointer">
+                            <input
+                                type="radio"
+                                name="actual_picker_choice"
+                                value="recipient"
+                                data-picker-option
+                                class="peer sr-only"
+                                @checked(old('actual_picker_type', 'recipient') === 'recipient')
                             >
-                                {{ $officeBoy->name }}{{ $officeBoy->unit ? ' — '.$officeBoy->unit : '' }}
-                            </option>
-                        @endforeach
-                    </select>
-
-                    @if ($officeBoys->isEmpty())
-                        <p class="mt-2 text-xs text-amber-700">
-                            Belum ada OB aktif. Tambahkan atau aktifkan data OB terlebih dahulu.
-                        </p>
-                    @endif
-
-                    @error('office_boy_id')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div id="other-picker-field" class="mb-7 hidden">
-                    <label for="other_picker_name" class="mb-2 block text-sm font-medium text-slate-700">
-                        Nama Perwakilan <span class="text-red-500">*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id="other_picker_name"
-                        name="other_picker_name"
-                        value="{{ old('other_picker_name') }}"
-                        maxlength="150"
-                        placeholder="Masukkan nama orang yang mengambil"
-                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 sm:max-w-xl"
-                    >
-                    @error('other_picker_name')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div class="mb-7">
-                    <label for="notes" class="mb-2 block text-sm font-medium text-slate-700">
-                        Catatan (Opsional)
-                    </label>
-                    <textarea
-                        id="notes"
-                        name="notes"
-                        rows="3"
-                        maxlength="1000"
-                        placeholder="Tambahkan catatan bila diperlukan..."
-                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
-                    >{{ old('notes') }}</textarea>
-                    @error('notes')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div class="border-t border-slate-100 pt-7">
-                    <div class="mb-4">
-                        <h3 class="font-semibold text-slate-900">Dokumentasi Foto</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-500">
-                            Foto harus memperlihatkan wajah orang yang mengambil dan barang yang diserahkan
-                            dalam satu frame.
-                        </p>
-                    </div>
-
-                    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950">
-                        <div class="relative flex min-h-[260px] items-center justify-center sm:min-h-[380px]">
-                            <video
-                                id="camera-video"
-                                class="hidden max-h-[520px] w-full object-contain"
-                                autoplay
-                                muted
-                                playsinline
-                            ></video>
-
-                            <img
-                                id="photo-preview"
-                                alt="Preview foto bukti serah terima"
-                                class="hidden max-h-[520px] w-full object-contain"
-                            >
-
-                            <div id="camera-placeholder" class="px-6 py-12 text-center text-white">
-                                <svg class="mx-auto mb-4 h-12 w-12 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3z"/>
-                                    <circle cx="12" cy="13" r="3"/>
-                                </svg>
-                                <p class="font-semibold">Kamera belum diaktifkan</p>
-                                <p class="mt-2 text-sm text-slate-400">
-                                    Izinkan akses kamera pada browser untuk mengambil foto.
-                                </p>
+                            <div class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition peer-checked:border-blue-500 peer-checked:bg-blue-50/70 hover:bg-slate-50">
+                                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white peer-checked:border-blue-600 peer-checked:bg-blue-600">
+                                    <span class="h-2 w-2 rounded-full bg-transparent peer-checked:bg-white"></span>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-medium text-slate-800">
+                                        Penerima Sendiri
+                                    </p>
+                                    <p class="mt-0.5 text-xs text-slate-500">
+                                        Diambil langsung oleh {{ $incomingItem->recipient_name_snapshot ?: 'penerima terdaftar' }}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        </label>
 
-                        <div class="flex flex-wrap items-center justify-center gap-3 border-t border-white/10 bg-slate-900 px-4 py-4">
-                            <button
-                                type="button"
-                                id="start-camera"
-                                class="rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                        <label class="block cursor-pointer">
+                            <input
+                                type="radio"
+                                name="actual_picker_choice"
+                                value="office_boy"
+                                data-picker-option
+                                class="peer sr-only"
+                                @checked(old('actual_picker_type') === 'office_boy')
                             >
-                                Aktifkan Kamera
-                            </button>
+                            <div class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition peer-checked:border-blue-500 peer-checked:bg-blue-50/70 hover:bg-slate-50">
+                                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white peer-checked:border-blue-600 peer-checked:bg-blue-600">
+                                    <span class="h-2 w-2 rounded-full bg-transparent peer-checked:bg-white"></span>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-800">Office Boy</p>
+                                    <p class="mt-0.5 text-xs text-slate-500">
+                                        Diambil atau diantarkan oleh Office Boy terdaftar.
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
 
-                            <button
-                                type="button"
-                                id="capture-photo"
-                                class="hidden rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                        <label class="block cursor-pointer">
+                            <input
+                                type="radio"
+                                name="actual_picker_choice"
+                                value="other"
+                                data-picker-option
+                                class="peer sr-only"
+                                @checked(old('actual_picker_type') === 'other')
                             >
-                                Ambil Foto
-                            </button>
+                            <div class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition peer-checked:border-blue-500 peer-checked:bg-blue-50/70 hover:bg-slate-50">
+                                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white peer-checked:border-blue-600 peer-checked:bg-blue-600">
+                                    <span class="h-2 w-2 rounded-full bg-transparent peer-checked:bg-white"></span>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-800">
+                                        Orang Lain / Perwakilan
+                                    </p>
+                                    <p class="mt-0.5 text-xs text-slate-500">
+                                        Rekan kerja atau perwakilan yang ditunjuk.
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
 
-                            <button
-                                type="button"
-                                id="retake-photo"
-                                class="hidden rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                            >
-                                Ambil Ulang
-                            </button>
+                    </div>
+
+                    @error('actual_picker_type')
+                        <p class="text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+
+                    {{-- Field Office Boy --}}
+                    <div id="office-boy-field" class="hidden">
+                        <label for="office_boy_id" class="mb-1.5 block text-xs font-medium text-slate-700">
+                            Pilih Office Boy <span class="text-red-500">*</span>
+                        </label>
+
+                        <select
+                            id="office_boy_id"
+                            name="office_boy_id"
+                            disabled
+                            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        >
+                            <option value="">Pilih Office Boy</option>
+                            @foreach ($officeBoys as $officeBoy)
+                                <option
+                                    value="{{ $officeBoy->id }}"
+                                    @selected((string) old('office_boy_id') === (string) $officeBoy->id)
+                                >
+                                    {{ $officeBoy->name }}{{ $officeBoy->unit ? ' — '.$officeBoy->unit : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        @if ($officeBoys->isEmpty())
+                            <p class="mt-1 text-xs text-amber-700">
+                                Belum ada Office Boy aktif.
+                            </p>
+                        @endif
+
+                        @error('office_boy_id')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Field perwakilan --}}
+                    <div id="other-picker-field" class="hidden">
+                        <label for="other_picker_name" class="mb-1.5 block text-xs font-medium text-slate-700">
+                            Nama Perwakilan <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="other_picker_name"
+                            name="other_picker_name"
+                            value="{{ old('other_picker_name') }}"
+                            maxlength="150"
+                            disabled
+                            placeholder="Masukkan nama perwakilan"
+                            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        >
+
+                        @error('other_picker_name')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Catatan opsional --}}
+                    <details class="group">
+                        <summary class="cursor-pointer text-xs font-medium text-slate-500 hover:text-blue-600">
+                            Tambahkan catatan (opsional)
+                        </summary>
+                        <textarea
+                            id="notes"
+                            name="notes"
+                            rows="2"
+                            maxlength="1000"
+                            placeholder="Catatan tambahan..."
+                            class="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        >{{ old('notes') }}</textarea>
+                        @error('notes')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </details>
+
+                </div>
+            </section>
+
+        </div>
+
+        {{-- KANAN: verifikasi kamera --}}
+        <section class="rounded-xl min-w-0 overflow-hidden border border-slate-200 bg-white shadow-sm">
+
+            <div class="border-b border-slate-100 py-3 px-5">
+                <h2 class="text-sm font-semibold text-slate-900">
+                    Verifikasi Foto Kamera
+                </h2>
+                <p class="mt-1 text-xs text-slate-500">
+                    Dokumentasi wajib sebelum mengubah status menjadi Sudah Diambil.
+                </p>
+
+                <div class="mt-3 flex items-start gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="6" width="18" height="14" rx="2"/>
+                        <path d="M8 6l1.5-3h5L16 6"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                    <p class="text-xs leading-5 text-blue-800">
+                        <strong>Panduan Foto:</strong>
+                        Pastikan wajah pengambil aktual dan paket atau surat terlihat jelas dalam satu bingkai kamera.
+                    </p>
+                </div>
+            </div>
+
+            {{-- Camera viewport --}}
+            <div class="bg-[#182653] p-3">
+                <div class="relative flex h-[clamp(250px,38vh,350px)] min-h-[250px] items-center justify-center overflow-hidden rounded-xl bg-[#182653]">
+
+                    <video
+                        id="camera-video"
+                        class="hidden h-full w-full object-contain"
+                        autoplay
+                        muted
+                        playsinline
+                    ></video>
+
+                    <img
+                        id="photo-preview"
+                        alt="Preview foto bukti serah terima"
+                        class="hidden h-full w-full object-contain"
+                    >
+
+                    <div id="camera-placeholder"
+                        class="flex h-full w-full items-center justify-center px-5 py-5 text-center text-white">
+
+                        <div class="w-full max-w-sm rounded-xl border border-dashed border-white/30 px-5 py-8">
+                            <svg class="mx-auto mb-4 h-10 w-10 text-slate-300"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+
+                            <p class="text-sm font-semibold">
+                                Pratinjau Kamera Langsung
+                            </p>
+                            <p class="mt-2 text-xs leading-5 text-slate-300">
+                                Aktifkan kamera, posisikan wajah pengambil dan barang di dalam area bingkai, lalu ambil foto.
+                            </p>
                         </div>
                     </div>
 
-                    <p id="camera-status" class="mt-3 text-sm text-slate-500" aria-live="polite">
-                        Belum ada foto yang dipilih.
-                    </p>
-
-                    <input
-                        type="file"
-                        id="photo"
-                        name="photo"
-                        accept="image/jpeg,image/png,image/webp"
-                        class="hidden"
-                    >
-
-                    <canvas id="photo-canvas" class="hidden"></canvas>
-                    @error('photo')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
+            </div>
 
-                <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
-                    <a
-                        href="{{ route('operator.handovers.index') }}"
-                        class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
-                    >
-                        Batal
-                    </a>
+            {{-- File, status, dan aksi --}}
+            <div class="space-y-3 p-3">
+
+                <p id="camera-status"
+                    class="text-xs leading-5 text-slate-500"
+                    aria-live="polite">
+                    Kamera belum diaktifkan. Izinkan akses kamera pada browser untuk melanjutkan.
+                </p>
+
+                <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="hidden"
+                >
+
+                <canvas id="photo-canvas" class="hidden"></canvas>
+
+                @error('photo')
+                    <p class="text-xs text-red-600">{{ $message }}</p>
+                @enderror
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+
+                    <div class="flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            id="start-camera"
+                            class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/20"
+                        >
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3z"/>
+                                <circle cx="12" cy="13" r="3"/>
+                            </svg>
+                            Aktifkan Kamera
+                        </button>
+
+                        <button
+                            type="button"
+                            id="capture-photo"
+                            class="hidden items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                        >
+                            Ambil Foto
+                        </button>
+
+                        <button
+                            type="button"
+                            id="retake-photo"
+                            class="hidden items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                        >
+                            Ambil Ulang
+                        </button>
+                    </div>
 
                     <button
                         type="submit"
                         id="submit-handover"
                         disabled
-                        class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                        class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300"
                     >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path d="m5 12 4 4L19 6"/>
+                        </svg>
                         Konfirmasi Serah Terima
                     </button>
+
                 </div>
-            </form>
+            </div>
+
         </section>
 
-        <script>
+    </div>
+</form>
+
+
+<script>
             (() => {
                 const form = document.getElementById('handover-form');
                 if (!form) return;
@@ -640,5 +922,19 @@
                 });
             })();
         </script>
-    @endif
+
+
+<script>
+    document.querySelectorAll('[data-picker-option]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+            if (!radio.checked) return;
+
+            const pickerSelect = document.getElementById('actual_picker_type');
+            pickerSelect.value = radio.value;
+            pickerSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+    });
+</script>
+
+@endif
 @endsection

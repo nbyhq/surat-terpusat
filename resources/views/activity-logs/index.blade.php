@@ -29,68 +29,73 @@
         ];
     @endphp
 
-    <div class="mb-7">
-        <p class="mb-2 text-sm font-semibold tracking-wide text-blue-700">
+    <div class="st-page-shell">
+    <section class="st-page-header">
+        <div class="st-page-heading">
+        <p class="st-page-eyebrow">
             ADMINISTRASI
         </p>
 
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">
+        <h1 class="st-page-title">
             Activity Log
         </h1>
 
-        <p class="mt-2 text-sm text-slate-500">
-            Riwayat aktivitas pengguna dalam aplikasi SURAT TERPUSAT.
+        <p class="st-page-description">
+            Riwayat aktivitas pengguna dalam sistem.
         </p>
-    </div>
+        </div>
+    </section>
 
     {{-- Statistik --}}
-    <div class="mb-7 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">Total Aktivitas</p>
-            <p class="mt-2 text-3xl font-bold text-slate-900">
-                {{ number_format($stats['total']) }}
-            </p>
-            <p class="mt-1 text-xs text-slate-400">Seluruh riwayat tercatat</p>
-        </div>
+    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik aktivitas">
+        <x-stat-card label="Total Aktivitas" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3h7l5 5v13H5V3z"/>
+                <path d="M14 3v5h5M8 13h8M8 17h8"/>
+            </svg>
+        </x-stat-card>
 
-        <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">Aktivitas Hari Ini</p>
-            <p class="mt-2 text-3xl font-bold text-blue-600">
-                {{ number_format($stats['today']) }}
-            </p>
-            <p class="mt-1 text-xs text-slate-400">Berdasarkan tanggal hari ini</p>
-        </div>
+        <x-stat-card label="Aktivitas Hari Ini" :value="number_format($stats['today'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18m-11 5 2 2 4-4"/>
+            </svg>
+        </x-stat-card>
 
-        <div class="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-            <p class="text-sm text-slate-500">Aktivitas Bulan Ini</p>
-            <p class="mt-2 text-3xl font-bold text-emerald-600">
-                {{ number_format($stats['this_month']) }}
-            </p>
-            <p class="mt-1 text-xs text-slate-400">Bulan berjalan</p>
-        </div>
-    </div>
+        <x-stat-card label="Aktivitas Bulan Ini" :value="number_format($stats['this_month'])" icon-background="bg-indigo-50" icon-color="text-indigo-600">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/>
+            </svg>
+        </x-stat-card>
+    </section>
 
     {{-- Pencarian dan Filter --}}
-    <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section class="st-filter-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
         <form action="{{ route('operator.activity-logs.index') }}" method="GET">
-            <div class="grid gap-4 md:grid-cols-12">
-                <div class="md:col-span-5">
+            <div class="st-filter-grid st-filter-grid--activity">
+                <div>
                     <label for="search" class="mb-2 block text-sm font-medium text-slate-700">
                         Pencarian
                     </label>
 
-                    <input
+                    <div class="st-search-control relative">
+                        <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input
                         type="search"
                         id="search"
                         name="search"
                         value="{{ $filters['search'] }}"
                         maxlength="100"
                         placeholder="Nama pengguna, detail, aktivitas, atau IP..."
-                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
-                    >
+                        class="st-search-input w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10">
+                    </div>
                 </div>
 
-                <div class="md:col-span-3">
+                <div>
                     <label for="action" class="mb-2 block text-sm font-medium text-slate-700">
                         Jenis Aktivitas
                     </label>
@@ -113,7 +118,7 @@
                     </select>
                 </div>
 
-                <div class="md:col-span-2">
+                <div>
                     <label for="date_from" class="mb-2 block text-sm font-medium text-slate-700">
                         Dari Tanggal
                     </label>
@@ -127,7 +132,7 @@
                     >
                 </div>
 
-                <div class="md:col-span-2">
+                <div>
                     <label for="date_to" class="mb-2 block text-sm font-medium text-slate-700">
                         Sampai Tanggal
                     </label>
@@ -141,29 +146,25 @@
                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
                     >
                 </div>
-            </div>
-
-            <div class="mt-4 flex flex-wrap justify-end gap-3">
-                <a
-                    href="{{ route('operator.activity-logs.index') }}"
-                    class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
-                >
-                    Reset
-                </a>
-
-                <button
-                    type="submit"
-                    class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-                >
-                    Terapkan Filter
-                </button>
+                <div class="st-filter-actions">
+                    <a href="{{ route('operator.activity-logs.index') }}" class="st-filter-reset">
+                        Reset
+                    </a>
+                    <button type="submit" class="st-filter-submit st-btn-primary">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        Terapkan Filter
+                    </button>
+                </div>
             </div>
         </form>
     </section>
 
     {{-- Tabel Aktivitas --}}
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-100 px-6 py-5">
+    <section class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-100 px-5 py-4">
             <h2 class="font-semibold text-slate-900">Riwayat Aktivitas</h2>
 
             <p class="mt-1 text-sm text-slate-500">
@@ -173,7 +174,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[1050px] text-left text-sm">
+            <table class="st-data-table w-full min-w-[1050px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-6 py-4 font-semibold">Waktu</th>
@@ -301,4 +302,5 @@
             </div>
         @endif
     </section>
+    </div>
 @endsection

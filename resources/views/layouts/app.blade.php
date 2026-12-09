@@ -3,215 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') | SURAT TERPUSAT</title>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>@yield('title', 'Dashboard') | Portal Operasional</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/surat-terpusat-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
-
     @php
         $currentUser = auth()->user();
-        $dashboardRoute = 'operator.dashboard';
+        $userName = $currentUser?->name ?? 'Operator';
+        $userInitial = strtoupper(mb_substr($userName, 0, 1));
+        $isDashboard = request()->routeIs('operator.dashboard');
+        $isMailArea = request()->routeIs('operator.incoming-items.*', 'operator.handovers.*');
+        $isTenant = request()->routeIs('operator.tenants.*');
+        $isOfficeBoy = request()->routeIs('operator.office-boys.*');
+        $isActivity = request()->routeIs('operator.activity-logs.*');
     @endphp
 
-    <div id="sidebar-backdrop" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
-
-    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-slate-950 text-white transition-transform duration-300 ease-in-out lg:translate-x-0">
-
-        <div class="flex h-20 items-center justify-between border-b border-white/10 px-6">
-            <a href="{{ route('operator.dashboard') }}" class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">ST</div>
-                <div>
-                    <p class="text-sm font-bold tracking-wide text-white">SURAT TERPUSAT</p>
-                    <p class="mt-0.5 text-xs text-slate-400">Mail Management System</p>
-                </div>
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgba(15,23,42,0.03)] backdrop-blur">
+        <div class="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            {{-- Official SURAT TERPUSAT wordmark --}}
+            <a href="{{ route('operator.dashboard') }}"
+               class="st-brand-wordmark flex min-w-0 shrink-0 items-center rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+               aria-label="Logo Surat Terpusat - Dashboard">
+                <img
+                    src="{{ asset('images/surat-terpusat-wordmark.png') }}"
+                    alt="Logo Surat Terpusat"
+                    class="h-10 w-auto max-w-[172px] object-contain sm:h-11 sm:max-w-[188px]"
+                    fetchpriority="high"
+                >
             </a>
 
-            <button type="button" data-sidebar-close class="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden" aria-label="Tutup menu">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m18 6-12 12M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="mx-4 mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
-            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Pengguna aplikasi</p>
-            <div class="mt-2 flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
-                    {{ strtoupper(substr($currentUser->name, 0, 1)) }}
-                </div>
-                <div class="min-w-0">
-                    <p class="truncate text-sm font-semibold text-white">{{ $currentUser->name }}</p>
-                    <p class="mt-0.5 text-xs text-slate-400">Operator</p>
-                </div>
-            </div>
-        </div>
-
-        <nav class="flex-1 space-y-7 overflow-y-auto px-4 py-7">
-
-            <div>
-                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Menu Utama</p>
-                <a href="{{ route('operator.dashboard') }}"
-                   class="{{ request()->routeIs('operator.dashboard') ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/30' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            {{-- Desktop navigation --}}
+            <nav class="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Navigasi utama">
+                <a
+                    href="{{ route('operator.dashboard') }}"
+                    @if ($isDashboard) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isDashboard ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isDashboard ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
                     </svg>
                     Dashboard
                 </a>
-            </div>
 
-            <div>
-                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Operasional</p>
-                <div class="space-y-1">
-                    <a href="{{ route('operator.incoming-items.create') }}"
-                       class="{{ request()->routeIs('operator.incoming-items.create') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M12 5v14M5 12h14"/>
-                            <rect x="3" y="3" width="18" height="18" rx="3"/>
-                        </svg>
-                        Input Surat Datang
-                    </a>
-
-                    <a href="{{ route('operator.incoming-items.index') }}"
-                       class="{{ request()->routeIs('operator.incoming-items.index') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="m21 21-4.35-4.35"/>
-                        </svg>
-                        Monitoring Surat
-                    </a>
-
-                    <a href="{{ route('operator.handovers.index') }}"
-                       class="{{ request()->routeIs('operator.handovers.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="m5 12 4 4L19 6"/>
-                            <circle cx="12" cy="12" r="10"/>
-                        </svg>
-                        Serah Terima
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Data Master</p>
-                <div class="space-y-1">
-                    <div class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500" aria-disabled="true">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                        </svg>
-                        Data Pegawai
-                        <span class="ml-auto text-[10px] text-slate-600">Segera</span>
-                    </div>
-
-                    <a href="{{ route('operator.tenants.index') }}"
-                       class="{{ request()->routeIs('operator.tenants.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/>
-                        </svg>
-                        Data Tenant
-                    </a>
-
-                    <a href="{{ route('operator.office-boys.index') }}"
-                       class="{{ request()->routeIs('operator.office-boys.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <circle cx="12" cy="8" r="4"/>
-                            <path d="M5 21a7 7 0 0 1 14 0"/>
-                        </svg>
-                        Data OB
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <p class="mb-3 px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Administrasi</p>
-                <div class="space-y-1">
-                    <div class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500" aria-disabled="true">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>
-                        </svg>
-                        Laporan
-                        <span class="ml-auto text-[10px] text-slate-600">Segera</span>
-                    </div>
-                    <a href="{{ route('operator.activity-logs.index') }}"
-                       class="{{ request()->routeIs('operator.activity-logs.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }} flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition">
-                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M12 8v4l3 2"/>
-                            <circle cx="12" cy="12" r="9"/>
-                        </svg>
-                        Activity Log
-                    </a>
-                </div>
-            </div>
-
-        </nav>
-
-        <div class="border-t border-white/10 p-5">
-            <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span class="text-xs text-slate-400">Environment Development</span>
-            </div>
-            <p class="mt-3 text-[11px] text-slate-600">
-                SURAT TERPUSAT &copy; {{ date('Y') }}<br>Versi 0.1.0
-            </p>
-        </div>
-    </aside>
-
-    <div class="min-h-screen lg:pl-72">
-        <header class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-            <div class="flex items-center gap-4">
-                <button type="button" data-sidebar-open class="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-slate-100 lg:hidden" aria-label="Buka menu">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                <a
+                    href="{{ route('operator.incoming-items.index') }}"
+                    @if ($isMailArea) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isMailArea ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isMailArea ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="m5 7 7 5.5L19 7" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                </button>
+                    Surat & Paket
+                </a>
 
-                <div>
-                    <p class="text-sm font-semibold text-slate-900">@yield('topbar-title', 'Workspace')</p>
-                    <p class="mt-1 hidden text-xs text-slate-500 sm:block">Sistem Pengelolaan Surat dan Paket Perusahaan</p>
+                <a
+                    href="{{ route('operator.tenants.index') }}"
+                    @if ($isTenant) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isTenant ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isTenant ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8h.5m-.5 3h.5m-.5 3h.5m6.5-1h.5m-.5 3h.5" stroke-linecap="round"/>
+                    </svg>
+                    Tenant
+                </a>
+
+                <a
+                    href="{{ route('operator.office-boys.index') }}"
+                    @if ($isOfficeBoy) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isOfficeBoy ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isOfficeBoy ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/>
+                    </svg>
+                    Office Boy
+                </a>
+
+                <a
+                    href="{{ route('operator.activity-logs.index') }}"
+                    @if ($isActivity) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isActivity ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isActivity ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.2 2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Aktivitas
+                </a>
+            </nav>
+
+            {{-- User and responsive menu --}}
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+                <div class="hidden text-right 2xl:block">
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Halaman aktif</p>
+                    <p class="mt-0.5 max-w-[150px] truncate text-sm font-semibold text-slate-700">@yield('topbar-title', 'Dashboard')</p>
                 </div>
-            </div>
 
-            <div class="flex items-center gap-3 sm:gap-5">
-                <div class="hidden text-right sm:block">
-                    <p class="text-sm font-semibold text-slate-800">{{ $currentUser->name }}</p>
-                    <p class="mt-0.5 text-xs text-slate-500">Operator</p>
+                <div class="hidden items-center gap-2.5 border-l border-slate-200 pl-3 sm:flex">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-xs font-bold text-blue-700">
+                        {{ $userInitial }}
+                    </span>
+                    <span class="hidden min-w-0 lg:block">
+                        <span class="block max-w-[120px] truncate text-xs font-bold text-slate-800">{{ $userName }}</span>
+                        <span class="mt-0.5 block text-xs font-medium text-slate-400">Operator</span>
+                    </span>
                 </div>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
-                    {{ strtoupper(substr($currentUser->name, 0, 1)) }}
-                </div>
-
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" class="hidden sm:block">
                     @csrf
-                    <button type="submit" class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M10 17l5-5-5-5M15 12H3"/>
-                            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                    <button type="submit" class="rounded-xl p-2.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" aria-label="Keluar dari aplikasi" title="Keluar">
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M10 17l5-5-5-5m5 5H3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" stroke-linecap="round"/>
                         </svg>
-                        <span class="hidden sm:inline">Keluar</span>
                     </button>
                 </form>
+
+                <details class="relative xl:hidden">
+                    <summary class="flex h-10 cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+                        </svg>
+                        <span class="hidden sm:inline">Menu</span>
+                    </summary>
+                    <nav class="absolute right-0 top-full z-50 mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10" aria-label="Navigasi utama">
+                        <a href="{{ route('operator.dashboard') }}" @if ($isDashboard) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isDashboard ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+                            Dashboard
+                        </a>
+                        <a href="{{ route('operator.incoming-items.index') }}" @if ($isMailArea) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isMailArea ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="m5 7 7 5.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Surat & Paket
+                        </a>
+                        <a href="{{ route('operator.tenants.index') }}" @if ($isTenant) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isTenant ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Tenant
+                        </a>
+                        <a href="{{ route('operator.office-boys.index') }}" @if ($isOfficeBoy) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isOfficeBoy ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>
+                            Office Boy
+                        </a>
+                        <a href="{{ route('operator.activity-logs.index') }}" @if ($isActivity) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isActivity ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Activity Log
+                        </a>
+                        <div class="my-2 border-t border-slate-100"></div>
+                        <div class="flex items-center gap-3 px-3 py-2 sm:hidden">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">{{ $userInitial }}</span>
+                            <span class="min-w-0"><span class="block truncate text-xs font-bold text-slate-800">{{ $userName }}</span><span class="text-xs text-slate-400">Operator</span></span>
+                        </div>
+                        <form action="{{ route('logout') }}" method="POST" class="sm:hidden">
+                            @csrf
+                            <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-red-600 hover:bg-red-50">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" stroke-linecap="round"/></svg>
+                                Keluar
+                            </button>
+                        </form>
+                    </nav>
+                </details>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <main class="mx-auto w-full max-w-screen-2xl px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
-            @if (session('status'))
-                <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-                    {{ session('status') }}
-                </div>
-            @endif
+    <main class="mx-auto min-h-[calc(100vh-140px)] w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 ui-page-frame">
+        @if (session('status'))
+            <div class="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+                <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ session('status') }}</span>
+            </div>
+        @endif
 
+        <div class="ui-page-root">
             @yield('content')
-        </main>
+        </div>
+    </main>
 
-        <footer class="border-t border-slate-200 bg-white px-4 py-5 text-center sm:px-6 lg:px-8">
-            <p class="text-xs text-slate-400">
-                SURAT TERPUSAT &copy; {{ date('Y') }}. Sistem Pengelolaan Surat dan Paket Perusahaan.
-            </p>
-        </footer>
-    </div>
+    <footer class="border-t border-slate-200/80 bg-white px-4 py-4 text-center sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+            <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" class="h-5 w-auto max-w-[96px] object-contain">
+            <span class="text-xs text-slate-400">&copy; {{ date('Y') }} · Sistem Pengelolaan Surat dan Paket</span>
+        </div>
+    </footer>
 </body>
 </html>

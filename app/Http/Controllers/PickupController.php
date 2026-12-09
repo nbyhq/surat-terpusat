@@ -18,53 +18,12 @@ use Throwable;
 
 class PickupController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'search' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', Rule::in(['pending', 'picked_up'])],
-        ]);
-
-        // Secara default, tampilkan antrean yang belum diambil.
-        $status = $validated['status'] ?? 'pending';
-
-        $query = IncomingItem::with([
-            'employee',
-            'tenant',
-            'pickupRecord.officeBoy',
-        ])->where('status', $status);
-
-        if (! empty($validated['search'])) {
-            $keyword = '%' . $validated['search'] . '%';
-
-            $query->where(function ($builder) use ($keyword) {
-                $builder
-                    ->where('reference_no', 'like', $keyword)
-                    ->orWhere('tracking_number', 'like', $keyword)
-                    ->orWhere('sender_name', 'like', $keyword)
-                    ->orWhere('recipient_name_snapshot', 'like', $keyword)
-                    ->orWhere('title', 'like', $keyword);
-            });
-        }
-
-        return view('handovers.index', [
-            'items' => $query
-                ->orderByDesc('arrived_at')
-                ->orderByDesc('id')
-                ->paginate(10)
-                ->withQueryString(),
-
-            'stats' => [
-                'total' => IncomingItem::count(),
-                'pending' => IncomingItem::where('status', 'pending')->count(),
-                'picked_up' => IncomingItem::where('status', 'picked_up')->count(),
-            ],
-
-            'filters' => [
-                'search' => $validated['search'] ?? '',
-                'status' => $status,
-            ],
-        ]);
+        return redirect()->route(
+            'operator.incoming-items.index',
+            $request->query()
+        );
     }
 
     public function show(IncomingItem $incomingItem)
@@ -236,7 +195,7 @@ class PickupController extends Controller
         );
 
         return redirect()
-            ->route('operator.handovers.index')
+            ->route('operator.incoming-items.index', ['status' => 'picked_up'])
             ->with('success', 'Serah terima berhasil dikonfirmasi dan bukti foto tersimpan.');
     }
 

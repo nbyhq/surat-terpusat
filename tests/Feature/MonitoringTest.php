@@ -76,7 +76,7 @@ class MonitoringTest extends TestCase
         $this->actingAs($operator)
             ->get(route('operator.incoming-items.index'))
             ->assertOk()
-            ->assertSee('Monitoring Surat Datang');
+            ->assertSee('Surat & Paket');
     }
 
     public function test_operator_can_search_by_tracking_number(): void
@@ -115,4 +115,31 @@ class MonitoringTest extends TestCase
             ->assertDontSee('MON-RESI-003')
             ->assertDontSee('MON-RESI-005');
     }
+
+    public function test_operator_can_filter_by_category(): void
+    {
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+
+        $this->createItem(
+            $operator, $employee,
+            'MON-CAT-001', 'MON-RESI-CAT-001', 'letter', 'pending'
+        );
+
+        $nonOfficialItem = $this->createItem(
+            $operator, $employee,
+            'MON-CAT-002', 'MON-RESI-CAT-002', 'package', 'pending'
+        );
+
+        $nonOfficialItem->update(['category' => 'non_official']);
+
+        $this->actingAs($operator)
+            ->get(route('operator.incoming-items.index', [
+                'category' => 'non_official',
+            ]))
+            ->assertOk()
+            ->assertSee('MON-RESI-CAT-002')
+            ->assertDontSee('MON-RESI-CAT-001');
+    }
+
 }
