@@ -17,43 +17,28 @@ class DashboardController extends Controller
 
     private function dashboardData(): array
     {
-        $total = IncomingItem::count();
-        $pending = IncomingItem::where('status', 'pending')->count();
-        $pickedUp = IncomingItem::where('status', 'picked_up')->count();
-
-        $letters = IncomingItem::where('item_type', 'letter')->count();
-        $packages = IncomingItem::where('item_type', 'package')->count();
-
-        $official = IncomingItem::where('category', 'official')->count();
-        $nonOfficial = IncomingItem::where('category', 'non_official')->count();
+        // Seluruh angka ringkasan diambil dalam satu query.
+        $stats = IncomingItem::overviewStats();
 
         return [
-            'stats' => [
-                'total' => $total,
-                'pending' => $pending,
-                'picked_up' => $pickedUp,
-                'today' => IncomingItem::whereDate('arrived_at', today())->count(),
-
-                'letters' => $letters,
-                'packages' => $packages,
-                'official' => $official,
-                'non_official' => $nonOfficial,
-
+            'stats' => $stats + [
                 'active_tenants' => Tenant::where('is_active', true)->count(),
 
-                'pickup_rate' => $total > 0
-                    ? (int) round(($pickedUp / $total) * 100)
+                'pickup_rate' => $stats['total'] > 0
+                    ? (int) round(($stats['picked_up'] / $stats['total']) * 100)
                     : 0,
             ],
 
+            // Hanya kolom yang dipakai form (incoming-items/partials/form).
+            // Tambahkan kolom di sini bila form butuh lebih.
             'employees' => Employee::active()
                 ->orderBy('name')
-                ->get(),
+                ->get(['nipeg', 'name']),
 
             'tenants' => Tenant::query()
                 ->where('is_active', true)
                 ->orderBy('name')
-                ->get(),
+                ->get(['id', 'name', 'location']),
 
             'latestItems' => IncomingItem::with([
                     'employee',
