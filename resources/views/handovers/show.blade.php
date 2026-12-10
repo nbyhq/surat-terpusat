@@ -890,6 +890,186 @@
                     startCamera();
                 });
 
+                // Custom confirmation modal for handover.
+                let handoverConfirmed = false;
+
+                const confirmationModal = document.createElement('div');
+                confirmationModal.id = 'handover-confirmation-modal';
+                confirmationModal.className =
+                    'fixed inset-0 z-[100] hidden grid-cols-1 place-items-center bg-slate-950/50 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-200';
+                confirmationModal.setAttribute('aria-hidden', 'true');
+
+                confirmationModal.innerHTML = `
+                    <button
+                        type="button"
+                        class="absolute inset-0 h-full w-full cursor-default"
+                        data-modal-backdrop
+                        aria-label="Tutup dialog"
+                    ></button>
+
+                    <section
+                        class="relative z-10 w-full max-w-md translate-y-3 scale-[0.98] rounded-2xl border border-slate-200 bg-white p-6 opacity-0 shadow-2xl transition-all duration-200 sm:p-7"
+                        data-modal-panel
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="handover-modal-title"
+                        aria-describedby="handover-modal-description"
+                    >
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/>
+                                    <path d="m3.3 7.8 8.7 5 8.7-5"/>
+                                    <path d="M12 22v-9.2"/>
+                                    <path d="m8.5 5.2 9 5"/>
+                                </svg>
+                            </div>
+
+                            <div class="min-w-0 flex-1 pt-0.5">
+                                <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700">
+                                    Konfirmasi Serah Terima
+                                </p>
+                                <h2 id="handover-modal-title" class="mt-1.5 text-lg font-bold tracking-tight text-slate-900">
+                                    Barang sudah diserahkan?
+                                </h2>
+                            </div>
+                        </div>
+
+                        <p id="handover-modal-description" class="mt-5 text-sm leading-6 text-slate-600">
+                            Pastikan barang fisik benar-benar telah diserahkan kepada pengambil sebelum melanjutkan proses konfirmasi.
+                        </p>
+
+                        <div class="mt-4 flex gap-3 rounded-xl border border-amber-100 bg-amber-50 p-3.5">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 8v4m0 4h.01"/>
+                            </svg>
+                            <p class="text-xs leading-5 text-amber-800">
+                                Setelah dikonfirmasi, status kiriman akan berubah menjadi sudah diambil.
+                            </p>
+                        </div>
+
+                        <div class="mt-7 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+                            <button
+                                type="button"
+                                data-modal-cancel
+                                class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200"
+                            >
+                                Batal
+                            </button>
+
+                            <button
+                                type="button"
+                                data-modal-confirm
+                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/20"
+                            >
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="m5 12 4 4L19 6"/>
+                                </svg>
+                                Ya, Konfirmasi
+                            </button>
+                        </div>
+                    </section>
+                `;
+
+                document.body.appendChild(confirmationModal);
+
+                const modalPanel = confirmationModal.querySelector('[data-modal-panel]');
+                const modalCancelButton = confirmationModal.querySelector('[data-modal-cancel]');
+                const modalConfirmButton = confirmationModal.querySelector('[data-modal-confirm]');
+                let previouslyFocusedElement = null;
+                let modalCloseTimer = null;
+
+                function openHandoverConfirmation() {
+                    window.clearTimeout(modalCloseTimer);
+                    previouslyFocusedElement = document.activeElement;
+
+                    confirmationModal.classList.remove('hidden');
+                    confirmationModal.classList.add('grid');
+                    confirmationModal.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('overflow-hidden');
+
+                    requestAnimationFrame(() => {
+                        confirmationModal.classList.remove('opacity-0');
+                        confirmationModal.classList.add('opacity-100');
+                        modalPanel.classList.remove('translate-y-3', 'scale-[0.98]', 'opacity-0');
+                        modalPanel.classList.add('translate-y-0', 'scale-100', 'opacity-100');
+                    });
+
+                    modalCancelButton.focus();
+                }
+
+                function closeHandoverConfirmation() {
+                    confirmationModal.classList.remove('opacity-100');
+                    confirmationModal.classList.add('opacity-0');
+                    modalPanel.classList.remove('translate-y-0', 'scale-100', 'opacity-100');
+                    modalPanel.classList.add('translate-y-3', 'scale-[0.98]', 'opacity-0');
+                    confirmationModal.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('overflow-hidden');
+
+                    window.clearTimeout(modalCloseTimer);
+                    modalCloseTimer = window.setTimeout(() => {
+                        confirmationModal.classList.add('hidden');
+                        confirmationModal.classList.remove('grid');
+
+                        if (previouslyFocusedElement && previouslyFocusedElement.isConnected) {
+                            previouslyFocusedElement.focus();
+                        }
+                    }, 200);
+                }
+
+                modalCancelButton.addEventListener('click', closeHandoverConfirmation);
+
+                confirmationModal.querySelector('[data-modal-backdrop]')
+                    .addEventListener('click', closeHandoverConfirmation);
+
+                confirmationModal.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        closeHandoverConfirmation();
+                        return;
+                    }
+
+                    if (event.key === 'Tab') {
+                        const focusable = [modalCancelButton, modalConfirmButton]
+                            .filter(button => !button.disabled);
+
+                        if (event.shiftKey && document.activeElement === focusable[0]) {
+                            event.preventDefault();
+                            focusable[focusable.length - 1].focus();
+                        } else if (!event.shiftKey &&
+                            document.activeElement === focusable[focusable.length - 1]) {
+                            event.preventDefault();
+                            focusable[0].focus();
+                        }
+                    }
+                });
+
+                modalConfirmButton.addEventListener('click', () => {
+                    // Run native form validation before allowing final submission.
+                    if (!form.reportValidity()) {
+                        return;
+                    }
+
+                    handoverConfirmed = true;
+                    modalConfirmButton.disabled = true;
+                    modalCancelButton.disabled = true;
+                    modalConfirmButton.textContent = 'Memproses...';
+
+                    closeHandoverConfirmation();
+
+                    // Resubmit the same form so the existing backend flow is preserved.
+                    form.requestSubmit();
+                });
+
                 form.addEventListener('submit', event => {
                     if (!photoInput.files.length) {
                         event.preventDefault();
@@ -898,12 +1078,9 @@
                         return;
                     }
 
-                    const confirmed = window.confirm(
-                        'Pastikan barang fisik telah diserahkan kepada pengambil. Lanjutkan konfirmasi serah terima?'
-                    );
-
-                    if (!confirmed) {
+                    if (!handoverConfirmed) {
                         event.preventDefault();
+                        openHandoverConfirmation();
                         return;
                     }
 

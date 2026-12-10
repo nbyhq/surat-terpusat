@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <title>Masuk | Portal Operasional</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/surat-terpusat-icon.png') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 </head>
 
 <body class="st-login-page">
@@ -29,8 +29,8 @@
                 <div class="st-login-visual-glow st-login-visual-glow--one" aria-hidden="true"></div>
                 <div class="st-login-visual-glow st-login-visual-glow--two" aria-hidden="true"></div>
 
-                <a href="{{ route('login') }}" class="st-login-brand st-login-brand--wordmark" aria-label="Logo Surat Terpusat">
-                    <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" class="st-login-brand-image">
+                <a href="{{ route('login') }}" class="st-login-brand st-login-brand--official" aria-label="Logo INTI SURAT TERPUSAT">
+                    <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-brand-image">
                 </a>
 
                 <div class="st-login-hero-copy">
@@ -76,7 +76,7 @@
             <div class="st-login-content">
                 <div class="st-login-content-inner">
                     <div class="st-login-mobile-brand">
-                        <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" class="st-login-mobile-brand-image">
+                        <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-mobile-brand-image">
                     </div>
 
                     <div class="st-login-heading">
@@ -189,7 +189,7 @@
                 </div>
 
                 <div class="st-login-content-footer">
-                    <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" class="st-login-footer-logo">
+                    <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-footer-logo">
                     <span>Sistem Pengelolaan Surat dan Paket</span>
                 </div>
             </div>

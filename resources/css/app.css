@@ -313,3 +313,32 @@ main .overflow-x-auto { max-width: 100%; }
     main .rounded-xl.border.bg-white > .border-b { padding-inline: 16px !important; }
 }
 /* SURAT-TERPUSAT PROFESSIONAL UI — END */
+
+
+/* STACKED INTI SURAT TERPUSAT APPLICATION BRAND */
+.st-app-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    border-radius: 12px;
+}
+.st-app-brand-image {
+    display: block;
+    width: auto;
+    height: 54px;
+    max-width: min(100px, 18vw);
+    object-fit: contain;
+}
+.st-app-footer-logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    max-width: 82px;
+    object-fit: contain;
+}
+@media (max-width: 640px) {
+    .st-app-brand-image { height: 48px; max-width: 88px; }
+    .st-app-footer-logo { height: 34px; }
+}

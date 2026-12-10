@@ -298,7 +298,7 @@
 
         @if ($logs->hasPages())
             <div class="border-t border-slate-100 px-6 py-4">
-                {{ $logs->links() }}
+                {{ $logs->links('vendor.pagination.surat-terpusat') }}
             </div>
         @endif
     </section>
