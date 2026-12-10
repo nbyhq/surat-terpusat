@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <title>@yield('title', 'Dashboard') | Portal Operasional</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/surat-terpusat-icon.png') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 </head>
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
     @php
@@ -25,16 +25,15 @@
 
     <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgba(15,23,42,0.03)] backdrop-blur">
         <div class="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-            {{-- Official SURAT TERPUSAT wordmark --}}
+            {{-- Official INTI / SURAT TERPUSAT logo --}}
+            {{-- Official stacked INTI / SURAT TERPUSAT logo --}}
             <a href="{{ route('operator.dashboard') }}"
-               class="st-brand-wordmark flex min-w-0 shrink-0 items-center rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/10"
-               aria-label="Logo Surat Terpusat - Dashboard">
-                <img
-                    src="{{ asset('images/surat-terpusat-wordmark.png') }}"
-                    alt="Logo Surat Terpusat"
-                    class="h-10 w-auto max-w-[172px] object-contain sm:h-11 sm:max-w-[188px]"
-                    fetchpriority="high"
-                >
+               class="st-app-brand focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+               aria-label="Logo INTI SURAT TERPUSAT - Dashboard">
+                <img src="{{ asset('images/surat-terpusat-logo.png') }}"
+                     alt="INTI SURAT TERPUSAT"
+                     class="st-app-brand-image"
+                     fetchpriority="high">
             </a>
 
             {{-- Desktop navigation --}}
@@ -181,8 +180,8 @@
     </main>
 
     <footer class="border-t border-slate-200/80 bg-white px-4 py-4 text-center sm:px-6 lg:px-8">
-        <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
-            <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" class="h-5 w-auto max-w-[96px] object-contain">
+        <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-center gap-2">
+            <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-app-footer-logo">
             <span class="text-xs text-slate-400">&copy; {{ date('Y') }} · Sistem Pengelolaan Surat dan Paket</span>
         </div>
     </footer>

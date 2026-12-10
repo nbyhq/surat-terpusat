@@ -15,8 +15,8 @@
 <body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b;">
     <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
         <div style="padding:24px;background:#1e40af;color:#ffffff;">
-            <div style="display:inline-block;padding:8px 12px;background:#ffffff;border-radius:10px;">
-                <img src="{{ asset('images/surat-terpusat-wordmark.png') }}" alt="Logo Surat Terpusat" width="184" style="display:block;width:184px;max-width:100%;height:auto;border:0;">
+            <div style="display:inline-block;padding:7px 9px;background:#ffffff;border-radius:10px;line-height:0;">
+                <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" width="104" style="display:block;width:104px;max-width:100%;height:auto;border:0;">
             </div>
             <p style="margin:8px 0 0;font-size:13px;color:#dbeafe;">Pemberitahuan Surat dan Paket</p>
         </div>
