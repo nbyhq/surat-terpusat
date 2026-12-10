@@ -6,16 +6,19 @@ use App\Models\ActivityLog;
 use App\Models\Employee;
 use App\Models\IncomingItem;
 use App\Models\Tenant;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function operator(): View
+    public function operator(Request $request): View
     {
-        return view('dashboard.operator', $this->dashboardData());
+        return view('dashboard.operator', $this->dashboardData(
+            withFormOptions: $request->query('tab') === 'create'
+        ));
     }
 
-    private function dashboardData(): array
+    private function dashboardData(bool $withFormOptions = false): array
     {
         // Seluruh angka ringkasan diambil dalam satu query.
         $stats = IncomingItem::overviewStats();
@@ -31,14 +34,13 @@ class DashboardController extends Controller
 
             // Hanya kolom yang dipakai form (incoming-items/partials/form).
             // Tambahkan kolom di sini bila form butuh lebih.
-            'employees' => Employee::active()
-                ->orderBy('name')
-                ->get(['nipeg', 'name']),
+            'employees' => $withFormOptions
+                ? Employee::active()->orderBy('name')->get(['nipeg', 'name'])
+                : collect(),
 
-            'tenants' => Tenant::query()
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get(['id', 'name', 'location']),
+            'tenants' => $withFormOptions
+                ? Tenant::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'location'])
+                : collect(),
 
             'latestItems' => IncomingItem::with([
                     'employee',
