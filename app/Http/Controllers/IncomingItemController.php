@@ -79,11 +79,7 @@ class IncomingItemController extends Controller
                 ->paginate(10)
                 ->withQueryString(),
 
-            'stats' => [
-                'total' => IncomingItem::count(),
-                'pending' => IncomingItem::where('status', 'pending')->count(),
-                'picked_up' => IncomingItem::where('status', 'picked_up')->count(),
-            ],
+            'stats' => IncomingItem::overviewStats(),
 
             'filters' => [
                 'search' => $validated['search'] ?? '',
@@ -97,11 +93,12 @@ class IncomingItemController extends Controller
     public function create(): View
     {
         return view('incoming-items.create', [
-            'employees' => Employee::active()->orderBy('name')->get(),
+            // Hanya kolom yang dipakai form. Tambahkan kolom di sini bila form butuh lebih.
+            'employees' => Employee::active()->orderBy('name')->get(['nipeg', 'name']),
             'tenants' => Tenant::query()
                 ->where('is_active', true)
                 ->orderBy('name')
-                ->get(),
+                ->get(['id', 'name', 'location']),
         ]);
     }
 
