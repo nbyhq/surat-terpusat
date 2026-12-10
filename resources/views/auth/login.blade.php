@@ -3,98 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f7fc">
-    <meta name="description" content="Portal internal untuk pengelolaan surat dan paket perusahaan.">
+    <meta name="theme-color" content="#f3f6fb">
+    <meta name="description" content="Portal internal PT INTI untuk pengelolaan surat dan paket.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <title>Masuk | Portal Operasional</title>
-@vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <title>Masuk | SURAT TERPUSAT</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="icon" type="image/png" href="{{ asset('images/surat-terpusat-favicon.png') }}">
 </head>
 
 <body class="st-login-page">
-    <div class="st-login-backdrop" aria-hidden="true">
-        <span class="st-login-backdrop-orb st-login-backdrop-orb--one"></span>
-        <span class="st-login-backdrop-orb st-login-backdrop-orb--two"></span>
-        <span class="st-login-backdrop-grid"></span>
-    </div>
+    <div class="st-login-backdrop" aria-hidden="true"></div>
 
     <main class="st-login-shell">
         <section class="st-login-card" aria-label="Login SURAT TERPUSAT">
-            {{-- Brand and product introduction --}}
             <aside class="st-login-visual">
-                <div class="st-login-visual-glow st-login-visual-glow--one" aria-hidden="true"></div>
-                <div class="st-login-visual-glow st-login-visual-glow--two" aria-hidden="true"></div>
+                <img
+                    class="st-login-visual-image"
+                    src="{{ asset('images/gedung-inti-login.webp') }}"
+                    alt="Gedung PT Industri Telekomunikasi Indonesia (Persero)"
+                    fetchpriority="high"
+                >
+                <div class="st-login-visual-overlay" aria-hidden="true"></div>
 
-                <a href="{{ route('login') }}" class="st-login-brand st-login-brand--official" aria-label="Logo INTI SURAT TERPUSAT">
-                    <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-brand-image">
-                </a>
+                <div class="st-login-visual-content">
+                    <span class="st-login-kicker">
+                        <span aria-hidden="true"></span>
+                        PORTAL INTERNAL PT INTI
+                    </span>
 
-                <div class="st-login-hero-copy">
-                    <span class="st-login-kicker"><span></span> PORTAL OPERASIONAL</span>
-                    <h1>Semua kiriman,<br><em>dalam satu</em><br>sistem terpusat.</h1>
-                    <p>Kelola pencatatan surat, paket, dan proses serah terima dengan alur kerja yang lebih tertata.</p>
-                </div>
-
-                {{-- Decorative illustration --}}
-                <div class="st-login-art" aria-hidden="true">
-                    <div class="st-login-art-orbit st-login-art-orbit--outer"></div>
-                    <div class="st-login-art-orbit st-login-art-orbit--inner"></div>
-                    <div class="st-login-art-paper">
-                        <div class="st-login-art-paper-top"><span></span><span></span><span></span></div>
-                        <div class="st-login-art-envelope">
-                            <svg viewBox="0 0 160 112" fill="none">
-                                <rect x="8" y="10" width="144" height="92" rx="13" fill="#F8FBFF"/>
-                                <path d="M13 22 80 70l67-48" stroke="#B7CCF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="m13 94 48-39M147 94 99 55" stroke="#D8E4FA" stroke-width="6" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <div class="st-login-art-lines"><span></span><span></span><span></span></div>
-                    </div>
-                    <div class="st-login-art-parcel">
-                        <svg viewBox="0 0 100 100" fill="none">
-                            <path d="m12 31 38-20 38 20v42L50 94 12 73V31Z" fill="#D7E5FF"/>
-                            <path d="m12 31 38 21 38-21M50 52v42" stroke="#6D96E8" stroke-width="3" stroke-linejoin="round"/>
-                            <path d="m37 18 38 21v16" stroke="#6D96E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M50 52 88 31" stroke="#6D96E8" stroke-width="3"/>
-                        </svg>
-                    </div>
-                    <div class="st-login-art-spark st-login-art-spark--one"></div>
-                    <div class="st-login-art-spark st-login-art-spark--two"></div>
+                    <h1>Pengelolaan surat dan paket <em>dalam satu alur.</em></h1>
+                    <p>
+                        Satu portal untuk mencatat kiriman, memantau pengambilan,
+                        dan mengelola proses serah terima dengan lebih tertata.
+                    </p>
                 </div>
 
                 <div class="st-login-visual-footer">
-                    <span class="st-login-footer-dot"></span>
-                    <span>PENCATATAN</span><i></i><span>MONITORING</span><i></i><span>SERAH TERIMA</span>
+                    <span class="st-login-footer-mark" aria-hidden="true"></span>
+                    <span>PENCATATAN</span>
+                    <i aria-hidden="true"></i>
+                    <span>MONITORING</span>
+                    <i aria-hidden="true"></i>
+                    <span>SERAH TERIMA</span>
                 </div>
             </aside>
 
-            {{-- Login form --}}
-            <div class="st-login-content">
+            <section class="st-login-content" aria-labelledby="login-title">
                 <div class="st-login-content-inner">
-                    <div class="st-login-mobile-brand">
-                        <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-mobile-brand-image">
+                    <div class="st-login-content-brand">
+                        <a href="{{ route('login') }}" aria-label="SURAT TERPUSAT oleh INTI">
+                            <img
+                                src="{{ asset('images/surat-terpusat-logo.png') }}"
+                                alt="Logo INTI SURAT TERPUSAT"
+                                class="st-login-content-brand-image"
+                                width="1314"
+                                height="717"
+                                fetchpriority="high"
+                            >
+                        </a>
                     </div>
 
                     <div class="st-login-heading">
-                        <span class="st-login-eyebrow">AKSES OPERATOR</span>
-                        <h2>Selamat datang kembali</h2>
-                        <p>Masuk untuk melanjutkan pengelolaan surat dan paket.</p>
+
                     </div>
 
                     @if (session('status'))
                         <div class="st-login-alert st-login-alert--success" role="status">
-                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                             <span>{{ session('status') }}</span>
                         </div>
                     @endif
 
                     @if ($errors->any())
                         <div class="st-login-alert st-login-alert--error" role="alert">
-                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.5M10 13.5v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M10 6v4.5M10 13.5v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
                             <span>{{ $errors->first() }}</span>
                         </div>
                     @endif
@@ -126,9 +117,7 @@
                         </div>
 
                         <div class="st-login-field">
-                            <div class="st-login-label-row">
-                                <label for="password">Password</label>
-                            </div>
+                            <label for="password">Password</label>
                             <div class="st-login-input-wrap">
                                 <svg class="st-login-input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <rect x="4.5" y="10" width="15" height="10" rx="2.2" stroke="currentColor" stroke-width="1.7"/>
@@ -188,14 +177,13 @@
                     </div>
                 </div>
 
-                <div class="st-login-content-footer">
-                    <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-login-footer-logo">
-                    <span>Sistem Pengelolaan Surat dan Paket</span>
-                </div>
-            </div>
+                <footer class="st-login-content-footer">
+                    <span>© {{ date('Y') }} SURAT TERPUSAT</span>
+                    <span>PT Industri Telekomunikasi Indonesia (Persero)</span>
+                </footer>
+            </section>
         </section>
 
-        <p class="st-login-bottom-caption">PLATFORM PENGELOLAAN KIRIMAN</p>
     </main>
 </body>
 </html>

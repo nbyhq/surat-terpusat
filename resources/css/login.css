@@ -1,5 +1,10 @@
-/* SURAT TERPUSAT — dedicated login experience */
+/* SURAT TERPUSAT — corporate editorial login */
 body.st-login-page {
+    --login-navy: #123765;
+    --login-blue: #174b8b;
+    --login-cyan: #08aee0;
+    --login-ink: #172b45;
+    --login-muted: #738196;
     position: relative;
     display: flex;
     min-height: 100vh;
@@ -8,366 +13,959 @@ body.st-login-page {
     justify-content: center;
     overflow-x: hidden;
     margin: 0;
-    padding: 34px 22px;
-    background: #f4f7fc !important;
-    color: #26364d !important;
+    padding: 32px 24px;
+    background: #eef2f7 !important;
+    color: var(--login-ink) !important;
     font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
     font-size: 14px;
     line-height: 1.5;
 }
 
-.st-login-backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-.st-login-backdrop-orb { position: absolute; display: block; border-radius: 999px; filter: blur(1px); }
-.st-login-backdrop-orb--one { top: -260px; right: -140px; width: 620px; height: 620px; background: radial-gradient(circle, rgb(211 225 250 / 58%) 0%, rgb(211 225 250 / 0%) 70%); }
-.st-login-backdrop-orb--two { bottom: -340px; left: -180px; width: 680px; height: 680px; background: radial-gradient(circle, rgb(225 233 247 / 70%) 0%, rgb(225 233 247 / 0%) 70%); }
-.st-login-backdrop-grid { position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgb(148 163 184 / 10%) 1px, transparent 1px), linear-gradient(90deg, rgb(148 163 184 / 10%) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, #000, transparent 80%); }
+.st-login-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgb(208 223 244 / 55%), transparent 32%),
+        radial-gradient(ellipse at 92% 86%, rgb(219 229 243 / 72%), transparent 34%),
+        #eef2f7;
+}
 
-.st-login-page main.st-login-shell {
+body.st-login-page main.st-login-shell {
     position: relative;
     z-index: 1;
-    width: min(1120px, 100%);
-    max-width: 1120px !important;
-    margin: 0 auto;
+    width: min(1160px, 100%) !important;
+    max-width: 1160px !important;
+    margin: 0 auto !important;
     padding: 0 !important;
 }
+
 .st-login-card {
     display: grid;
-    min-height: 650px;
-    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    min-height: 680px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
     overflow: hidden;
-    border: 1px solid #e2e8f2;
-    border-radius: 26px;
+    border: 1px solid #e0e7f0;
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 28px 80px rgb(30 53 91 / 11%), 0 4px 14px rgb(30 53 91 / 5%);
+    box-shadow: 0 28px 80px rgb(24 46 78 / 12%), 0 5px 18px rgb(24 46 78 / 5%);
 }
 
-/* Left brand panel */
+/* Image-led company panel */
 .st-login-visual {
     position: relative;
     display: flex;
     min-width: 0;
+    min-height: 680px;
     flex-direction: column;
+    justify-content: space-between;
     overflow: hidden;
-    padding: 42px 44px 30px;
-    background: linear-gradient(145deg, #142f59 0%, #173c73 48%, #20549a 100%);
-    color: #fff;
     isolation: isolate;
+    padding: 34px 38px 28px;
+    background: #163b6b;
+    color: #fff;
 }
-.st-login-visual::before {
+
+.st-login-visual-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 36%;
+    transform: scale(1.01);
+}
+
+.st-login-visual-overlay {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: radial-gradient(circle at 78% 78%, rgb(91 145 238 / 35%), transparent 34%), linear-gradient(135deg, transparent 40%, rgb(255 255 255 / 3%));
-    content: "";
-}
-.st-login-visual-glow { position: absolute; z-index: -1; border: 1px solid rgb(255 255 255 / 10%); border-radius: 999px; }
-.st-login-visual-glow--one { top: 22%; right: -180px; width: 460px; height: 460px; }
-.st-login-visual-glow--two { top: 29%; right: -115px; width: 330px; height: 330px; border-color: rgb(255 255 255 / 7%); }
-.st-login-brand { display: inline-flex; width: fit-content; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
-.st-login-brand-mark { display: inline-flex; width: 46px; height: 46px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid rgb(255 255 255 / 24%); border-radius: 14px; background: rgb(255 255 255 / 12%); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 8px 18px rgb(5 20 48 / 12%); }
-.st-login-brand-mark svg { width: 29px; height: 29px; }
-.st-login-brand-copy { display: flex; flex-direction: column; gap: 3px; }
-.st-login-brand-copy strong { color: inherit; font-size: 13px; font-weight: 800; letter-spacing: .09em; line-height: 1.2; }
-.st-login-brand-copy small { color: rgb(227 237 255 / 67%); font-size: 8px; font-weight: 650; letter-spacing: .16em; line-height: 1.2; }
-.st-login-hero-copy { position: relative; z-index: 2; max-width: 410px; margin-top: 76px; }
-.st-login-kicker { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgb(199 220 255 / 20%); border-radius: 999px; background: rgb(255 255 255 / 8%); padding: 8px 12px; color: #d7e6ff; font-size: 9px; font-weight: 750; letter-spacing: .15em; }
-.st-login-kicker span { width: 6px; height: 6px; border-radius: 99px; background: #75e0bc; box-shadow: 0 0 0 4px rgb(117 224 188 / 12%); }
-.st-login-page .st-login-hero-copy h1 { margin: 22px 0 15px; color: #fff !important; font-size: clamp(33px, 3.4vw, 43px) !important; font-weight: 750 !important; line-height: 1.16 !important; letter-spacing: -.055em !important; }
-.st-login-hero-copy h1 em { color: #a9c8ff; font-style: normal; }
-.st-login-hero-copy p { max-width: 360px; margin: 0; color: rgb(229 238 253 / 76%); font-size: 13px; font-weight: 400; line-height: 1.8; }
-
-/* Abstract letter and parcel artwork */
-.st-login-art { position: relative; width: 100%; max-width: 390px; height: 205px; margin: auto auto 8px; }
-.st-login-art-orbit { position: absolute; border: 1px solid rgb(214 230 255 / 15%); border-radius: 50%; transform: rotate(-17deg); }
-.st-login-art-orbit--outer { top: 5px; left: 39px; width: 290px; height: 160px; }
-.st-login-art-orbit--inner { top: 28px; left: 65px; width: 245px; height: 116px; border-color: rgb(214 230 255 / 10%); }
-.st-login-art-paper { position: absolute; top: 24px; left: 76px; width: 170px; height: 154px; transform: rotate(-7deg); border: 1px solid rgb(255 255 255 / 45%); border-radius: 14px; background: linear-gradient(145deg, #fff 0%, #eaf1fc 100%); box-shadow: 0 22px 42px rgb(7 24 56 / 28%); }
-.st-login-art-paper-top { display: flex; gap: 4px; padding: 12px 13px 0; }
-.st-login-art-paper-top span { width: 4px; height: 4px; border-radius: 99px; background: #9cb5e4; }
-.st-login-art-envelope { position: absolute; top: 26px; left: 4px; width: 160px; height: 112px; }
-.st-login-art-envelope svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgb(30 64 120 / 10%)); }
-.st-login-art-lines { position: absolute; bottom: 9px; left: 19px; display: flex; width: 100px; flex-direction: column; gap: 4px; }
-.st-login-art-lines span { height: 3px; border-radius: 9px; background: #d2def1; }
-.st-login-art-lines span:nth-child(1) { width: 74%; }
-.st-login-art-lines span:nth-child(2) { width: 100%; }
-.st-login-art-lines span:nth-child(3) { width: 53%; }
-.st-login-art-parcel { position: absolute; right: 39px; bottom: 5px; display: grid; width: 88px; height: 88px; place-items: center; transform: rotate(8deg); border: 1px solid rgb(255 255 255 / 28%); border-radius: 22px; background: linear-gradient(145deg, rgb(255 255 255 / 24%), rgb(255 255 255 / 8%)); box-shadow: 0 18px 30px rgb(5 20 48 / 22%); backdrop-filter: blur(10px); }
-.st-login-art-parcel svg { width: 70px; height: 70px; }
-.st-login-art-spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #9ec2ff; box-shadow: 0 0 18px 4px rgb(158 194 255 / 25%); }
-.st-login-art-spark--one { top: 15px; right: 92px; }
-.st-login-art-spark--two { bottom: 39px; left: 40px; width: 5px; height: 5px; background: #8ce3c4; }
-.st-login-visual-footer { position: relative; z-index: 2; display: flex; align-items: center; gap: 9px; color: rgb(224 236 255 / 64%); font-size: 8px; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
-.st-login-visual-footer i { width: 3px; height: 3px; border-radius: 50%; background: rgb(224 236 255 / 42%); }
-.st-login-footer-dot { width: 6px; height: 6px; border-radius: 50%; background: #75e0bc; box-shadow: 0 0 0 4px rgb(117 224 188 / 10%); }
-
-/* Right form panel */
-.st-login-content { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; padding: 58px 65px 28px; background: #fff; }
-.st-login-content-inner { width: 100%; max-width: 390px; margin: auto; }
-.st-login-mobile-brand { display: none; }
-.st-login-heading { margin-bottom: 31px; }
-.st-login-eyebrow { display: block; margin-bottom: 12px; color: #3268ca; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
-.st-login-page .st-login-heading h2 { margin: 0; color: #192b45 !important; font-size: 28px !important; font-weight: 750 !important; line-height: 1.22 !important; letter-spacing: -.045em !important; }
-.st-login-heading p { margin: 9px 0 0; color: #7a8799; font-size: 12.5px; line-height: 1.65; }
-.st-login-alert { display: flex; align-items: flex-start; gap: 10px; margin: -10px 0 22px; border: 1px solid; border-radius: 11px; padding: 11px 13px; font-size: 11.5px; line-height: 1.55; }
-.st-login-alert svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
-.st-login-alert--success { border-color: #b9e8d0; background: #f0fbf5; color: #17734d; }
-.st-login-alert--error { border-color: #f3c7c7; background: #fff5f5; color: #b42332; }
-.st-login-form { display: flex; flex-direction: column; gap: 21px; }
-.st-login-field { min-width: 0; }
-.st-login-field > label,
-.st-login-label-row label { display: block; margin: 0 0 8px; color: #34445c; font-size: 11.5px; font-weight: 700; line-height: 1.4; }
-.st-login-input-wrap { position: relative; width: 100%; }
-.st-login-input-icon { position: absolute; z-index: 1; top: 50%; left: 15px; width: 17px; height: 17px; transform: translateY(-50%); color: #93a1b4; pointer-events: none; }
-.st-login-page .st-login-input {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    height: 48px;
-    min-height: 48px;
-    margin: 0;
-    border: 1px solid #dce4ef;
-    border-radius: 11px;
-    outline: none;
-    background: #fbfcfe;
-    padding: 0 44px 0 44px;
-    color: #243650;
-    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-    font-size: 12.5px;
-    font-weight: 500;
-    line-height: 1.4;
-    box-shadow: 0 1px 2px rgb(20 42 75 / 3%);
-    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-.st-login-page .st-login-input::placeholder { color: #a1adbd; opacity: 1; }
-.st-login-page .st-login-input:hover { border-color: #c5d2e4; background: #fff; }
-.st-login-page .st-login-input:focus { border-color: #4a7ee0; background: #fff; box-shadow: 0 0 0 4px rgb(49 105 209 / 11%); }
-.st-login-page .st-login-input--password { padding-right: 48px; }
-.st-login-password-toggle { position: absolute; top: 50%; right: 9px; display: grid; width: 31px; height: 31px; transform: translateY(-50%); place-items: center; border: 0; border-radius: 8px; background: transparent; color: #8a98ab; cursor: pointer; transition: background .15s ease, color .15s ease; }
-.st-login-password-toggle:hover { background: #eef3fb; color: #345f9f; }
-.st-login-password-toggle:focus-visible { outline: 3px solid rgb(49 105 209 / 20%); outline-offset: 1px; }
-.st-login-password-toggle svg { width: 17px; height: 17px; }
-.st-login-password-toggle [hidden],
-.st-login-submit [hidden] { display: none !important; }
-.st-login-options { display: flex; align-items: center; justify-content: space-between; margin-top: -2px; }
-.st-login-remember { display: inline-flex; align-items: center; gap: 9px; color: #66758a; font-size: 11.5px; font-weight: 550; cursor: pointer; user-select: none; }
-.st-login-remember input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-.st-login-checkbox { position: relative; display: inline-flex; width: 17px; height: 17px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid #cbd6e4; border-radius: 5px; background: #fff; transition: background .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.st-login-checkbox::after { width: 8px; height: 4px; transform: rotate(-45deg) translate(1px, -1px); border-bottom: 1.7px solid #fff; border-left: 1.7px solid #fff; content: ""; opacity: 0; }
-.st-login-remember input:checked + .st-login-checkbox { border-color: #2864e8; background: #2864e8; }
-.st-login-remember input:checked + .st-login-checkbox::after { opacity: 1; }
-.st-login-remember input:focus-visible + .st-login-checkbox { outline: 3px solid rgb(40 100 232 / 18%); outline-offset: 2px; }
-.st-login-submit { position: relative; display: flex; width: 100%; min-height: 49px; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; border: 1px solid #245bd2; border-radius: 11px; background: linear-gradient(135deg, #3473ec 0%, #2864e8 58%, #2258d2 100%); padding: 0 18px; color: #fff; font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 12.5px; font-weight: 750; letter-spacing: .005em; box-shadow: 0 5px 12px rgb(40 100 232 / 18%), inset 0 1px 0 rgb(255 255 255 / 16%); cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
-.st-login-submit:hover { transform: translateY(-1px); background: linear-gradient(135deg, #2e68dd 0%, #2057d1 100%); box-shadow: 0 8px 18px rgb(40 100 232 / 22%); }
-.st-login-submit:active { transform: translateY(0); }
-.st-login-submit:focus-visible { outline: 3px solid rgb(40 100 232 / 22%); outline-offset: 3px; }
-.st-login-submit:disabled { transform: none; cursor: wait; opacity: .82; }
-.st-login-submit-arrow { position: absolute; right: 17px; width: 17px; height: 17px; }
-.st-login-spinner { width: 15px; height: 15px; border: 2px solid rgb(255 255 255 / 35%); border-top-color: #fff; border-radius: 50%; animation: st-login-spin .7s linear infinite; }
-@keyframes st-login-spin { to { transform: rotate(360deg); } }
-.st-login-security-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; color: #929eae; font-size: 10.5px; line-height: 1.5; text-align: center; }
-.st-login-security-note svg { width: 16px; height: 16px; flex: 0 0 auto; color: #8b9bb0; }
-.st-login-content-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #edf1f6; padding-top: 18px; color: #a0aabb; font-size: 9px; font-weight: 550; }
-.st-login-bottom-caption { margin: 18px 0 0; color: #9aa6b7; font-size: 8px; font-weight: 750; letter-spacing: .14em; text-align: center; }
-.st-login-bottom-caption span { padding-inline: 5px; color: #c1cad7; }
-
-@media (max-width: 980px) {
-    body.st-login-page { padding: 24px 18px; }
-    .st-login-card { min-height: 610px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-    .st-login-visual { padding-inline: 32px; }
-    .st-login-content { padding-inline: 42px; }
-    .st-login-hero-copy { margin-top: 62px; }
-    .st-login-art { transform: scale(.92); transform-origin: center bottom; }
-}
-@media (max-width: 760px) {
-    body.st-login-page { display: block; padding: 18px 14px 24px; }
-    .st-login-page main.st-login-shell { width: min(480px, 100%); }
-    .st-login-card { display: flex; min-height: 0; flex-direction: column; border-radius: 22px; }
-    .st-login-visual { min-height: 238px; padding: 24px 25px 23px; }
-    .st-login-brand { gap: 10px; }
-    .st-login-brand-mark { width: 40px; height: 40px; border-radius: 12px; }
-    .st-login-brand-mark svg { width: 26px; height: 26px; }
-    .st-login-hero-copy { max-width: 340px; margin-top: 34px; }
-    .st-login-kicker { padding: 6px 9px; font-size: 8px; }
-    .st-login-page .st-login-hero-copy h1 { margin: 13px 0 7px; font-size: 27px !important; line-height: 1.17 !important; }
-    .st-login-hero-copy p { max-width: 320px; font-size: 11px; line-height: 1.55; }
-    .st-login-art { position: absolute; right: -32px; bottom: -34px; width: 190px; height: 130px; margin: 0; transform: scale(.7); transform-origin: right bottom; opacity: .68; }
-    .st-login-art-orbit--outer { left: 0; }
-    .st-login-art-orbit--inner { left: 27px; }
-    .st-login-art-paper { left: 38px; }
-    .st-login-art-parcel { right: 5px; }
-    .st-login-visual-footer { display: none; }
-    .st-login-content { padding: 34px 28px 20px; }
-    .st-login-mobile-brand { display: none; }
-    .st-login-content-inner { max-width: 420px; }
-    .st-login-heading { margin-bottom: 25px; }
-    .st-login-page .st-login-heading h2 { font-size: 24px !important; }
-    .st-login-content-footer { margin-top: 34px; padding-top: 15px; }
-    .st-login-bottom-caption { margin-top: 14px; font-size: 7px; }
-}
-@media (max-width: 420px) {
-    body.st-login-page { padding: 10px; }
-    .st-login-visual { min-height: 220px; padding: 20px 20px 19px; }
-    .st-login-hero-copy { margin-top: 29px; }
-    .st-login-page .st-login-hero-copy h1 { font-size: 25px !important; }
-    .st-login-content { padding: 29px 21px 18px; }
-    .st-login-content-footer { flex-direction: column; gap: 4px; }
-    .st-login-art { right: -48px; opacity: .5; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .st-login-page *, .st-login-page *::before, .st-login-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    background:
+        linear-gradient(180deg, rgb(8 27 52 / 28%) 0%, rgb(8 27 52 / 8%) 34%, rgb(8 27 52 / 32%) 58%, rgb(7 24 48 / 91%) 100%),
+        linear-gradient(90deg, rgb(7 24 48 / 14%) 0%, transparent 70%);
 }
 
-
-/* Login input icon spacing fix: override the shared main input padding. */
-.st-login-page main .st-login-input {
-    box-sizing: border-box !important;
-    padding: 0 44px 0 46px !important;
-    text-indent: 0 !important;
-}
-
-.st-login-page main .st-login-input--password {
-    padding-right: 48px !important;
-    padding-left: 46px !important;
-}
-
-.st-login-page .st-login-input-wrap {
-    position: relative;
-    min-width: 0;
-}
-
-.st-login-page .st-login-input-icon {
+.st-login-visual::after {
     position: absolute;
-    z-index: 2;
-    top: 50%;
-    left: 15px;
-    width: 17px;
-    height: 17px;
-    transform: translateY(-50%);
+    z-index: -1;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 8%);
+    content: "";
     pointer-events: none;
 }
 
-
-/* FINAL LOGIN INPUT SPACING OVERRIDE */
-body.st-login-page main.st-login-shell
-.st-login-input-wrap > input.st-login-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
-    box-sizing: border-box !important;
-    padding-top: 0 !important;
-    padding-right: 18px !important;
-    padding-bottom: 0 !important;
-    padding-left: 48px !important;
-    text-indent: 0 !important;
-}
-
-body.st-login-page main.st-login-shell
-.st-login-input-wrap > input.st-login-input--password:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
-    padding-right: 52px !important;
-    padding-left: 48px !important;
-}
-
-
-/* OFFICIAL SURAT TERPUSAT WORDMARK */
-.st-login-brand.st-login-brand--wordmark {
+.st-login-brand {
     display: inline-flex;
     width: fit-content;
     max-width: 100%;
     align-items: center;
     justify-content: center;
-    padding: 8px 11px;
-    border: 1px solid rgb(255 255 255 / 72%);
-    border-radius: 14px;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 15px;
     background: #fff;
-    box-shadow: 0 10px 28px rgb(3 15 36 / 18%);
-    text-decoration: none;
-}
-.st-login-brand-image { display: block; width: 205px; max-width: 100%; height: auto; object-fit: contain; }
-.st-login-mobile-brand-image { display: block; width: 168px; max-width: 100%; height: auto; object-fit: contain; }
-.st-login-content-footer { align-items: center; }
-.st-login-footer-logo { display: block; width: 96px; max-width: 36%; height: auto; object-fit: contain; }
-@media (max-width: 760px) {
-    .st-login-brand.st-login-brand--wordmark { padding: 7px 9px; border-radius: 12px; }
-    .st-login-brand-image { width: 185px; }
-    .st-login-mobile-brand-image { width: 152px; }
-    .st-login-footer-logo { width: 88px; }
-}
-
-
-/* OFFICIAL INTI SURAT TERPUSAT LOGO */
-.st-login-brand.st-login-brand--official {
-    display: inline-flex;
-    width: fit-content;
-    max-width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    border: 1px solid rgb(255 255 255 / 78%);
-    border-radius: 17px;
-    background: #fff;
-    box-shadow: 0 12px 30px rgb(3 15 36 / 20%);
-    text-decoration: none;
-}
-.st-login-brand-image { display: block; width: 184px; max-width: 100%; height: auto; object-fit: contain; }
-.st-login-mobile-brand-image { display: block; width: 168px; max-width: 100%; height: auto; object-fit: contain; }
-.st-login-content-footer { align-items: center; }
-.st-login-footer-logo { display: block; width: 104px; max-width: 38%; height: auto; object-fit: contain; }
-.st-login-hero-copy { margin-top: 44px; }
-@media (max-width: 760px) {
-    .st-login-brand.st-login-brand--official { padding: 6px; border-radius: 13px; }
-    .st-login-brand-image { width: 142px; }
-    .st-login-mobile-brand-image { width: 148px; }
-    .st-login-visual { min-height: 300px; }
-    .st-login-hero-copy { margin-top: 22px; }
-    .st-login-footer-logo { width: 92px; }
-}
-@media (max-width: 480px) {
-    .st-login-visual { min-height: 292px; }
-    .st-login-brand-image { width: 136px; }
-    .st-login-hero-copy { margin-top: 18px; }
-}
-
-
-/* STACKED INTI SURAT TERPUSAT LOGO SIZING */
-.st-login-brand.st-login-brand--official {
-    display: inline-flex;
-    width: fit-content;
-    max-width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 7px;
-    border: 1px solid rgb(255 255 255 / 82%);
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 10px 24px rgb(3 15 36 / 18%);
+    padding: 7px 10px;
+    box-shadow: 0 12px 30px rgb(4 18 40 / 20%);
     line-height: 0;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
 }
+
+.st-login-brand:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px rgb(4 18 40 / 25%);
+}
+
 .st-login-brand-image {
     display: block;
-    width: 150px;
+    width: 152px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
 }
-.st-login-mobile-brand-image {
-    display: block;
-    width: 112px;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
+
+.st-login-visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 485px;
+    margin-top: auto;
+    padding-top: 90px;
+    padding-bottom: 36px;
 }
-.st-login-footer-logo {
-    display: block;
-    width: 82px;
-    max-width: 36%;
-    height: auto;
-    object-fit: contain;
+
+.st-login-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid rgb(226 239 255 / 28%);
+    border-radius: 999px;
+    background: rgb(9 31 59 / 36%);
+    padding: 8px 12px;
+    color: #eff6ff;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .14em;
+    backdrop-filter: blur(10px);
 }
-.st-login-hero-copy { margin-top: 30px; }
+
+.st-login-kicker > span {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #4de0b2;
+    box-shadow: 0 0 0 4px rgb(77 224 178 / 15%);
+}
+
+.st-login-page .st-login-visual-content h1 {
+    max-width: 470px;
+    margin: 21px 0 13px;
+    color: #fff !important;
+    font-size: clamp(32px, 3.25vw, 43px) !important;
+    font-weight: 750 !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.052em !important;
+    text-wrap: balance;
+}
+
+.st-login-visual-content h1 em {
+    color: #8fe2f6;
+    font-style: normal;
+}
+
+.st-login-visual-content p {
+    max-width: 405px;
+    margin: 0;
+    color: rgb(241 246 255 / 83%);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.st-login-visual-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(237 244 255 / 78%);
+    font-size: 8px;
+    font-weight: 750;
+    letter-spacing: .13em;
+    white-space: nowrap;
+}
+
+.st-login-visual-footer i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgb(237 244 255 / 58%);
+}
+
+.st-login-footer-mark {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #4de0b2;
+    box-shadow: 0 0 0 4px rgb(77 224 178 / 13%);
+    margin-right: 2px;
+}
+
+/* Form panel */
+.st-login-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    padding: 62px 62px 26px;
+}
+
+.st-login-content-inner {
+    width: 100%;
+    max-width: 385px;
+    margin: auto;
+}
+
+.st-login-heading {
+    margin-bottom: 34px;
+}
+
+.st-login-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #2864c9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.st-login-page .st-login-heading h2 {
+    margin: 0;
+    color: #182b43 !important;
+    font-size: clamp(25px, 2.2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.045em !important;
+}
+
+.st-login-heading p {
+    max-width: 340px;
+    margin: 11px 0 0;
+    color: #7b8798;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.st-login-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: -12px 0 23px;
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.st-login-alert svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin-top: 1px;
+}
+
+.st-login-alert--success {
+    border-color: #b9e8d0;
+    background: #f0fbf5;
+    color: #17734d;
+}
+
+.st-login-alert--error {
+    border-color: #f3c7c7;
+    background: #fff5f5;
+    color: #b42332;
+}
+
+.st-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.st-login-field {
+    min-width: 0;
+}
+
+.st-login-field > label,
+.st-login-label-row label {
+    display: block;
+    margin: 0 0 9px;
+    color: #34445c;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.st-login-input-wrap {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.st-login-input-icon {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    color: #8b9bb0;
+    pointer-events: none;
+}
+
+body.st-login-page main.st-login-shell .st-login-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    display: block;
+    box-sizing: border-box !important;
+    width: 100%;
+    height: 52px !important;
+    min-height: 52px !important;
+    margin: 0;
+    border: 1px solid #d9e1eb !important;
+    border-radius: 12px !important;
+    outline: none !important;
+    background: #f9fbfd !important;
+    padding: 0 46px 0 49px !important;
+    color: #20334c !important;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.4 !important;
+    text-indent: 0 !important;
+    box-shadow: 0 1px 2px rgb(20 42 75 / 3%) !important;
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+body.st-login-page main.st-login-shell .st-login-input--password {
+    padding-right: 52px !important;
+}
+
+.st-login-page .st-login-input::placeholder {
+    color: #a0adbd;
+    opacity: 1;
+}
+
+.st-login-page .st-login-input:hover {
+    border-color: #c3d0e0 !important;
+    background: #fff !important;
+}
+
+.st-login-page .st-login-input:focus {
+    border-color: #4c7fdb !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgb(46 105 210 / 11%) !important;
+}
+
+.st-login-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #8493a8;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+.st-login-password-toggle:hover {
+    background: #edf3fa;
+    color: #315d99;
+}
+
+.st-login-password-toggle:focus-visible {
+    outline: 3px solid rgb(49 105 209 / 20%);
+    outline-offset: 1px;
+}
+
+.st-login-password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.st-login-password-toggle [hidden],
+.st-login-submit [hidden] {
+    display: none !important;
+}
+
+.st-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -1px;
+}
+
+.st-login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #66758a;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    user-select: none;
+}
+
+.st-login-remember input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.st-login-checkbox {
+    position: relative;
+    display: inline-flex;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd6e4;
+    border-radius: 5px;
+    background: #fff;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.st-login-checkbox::after {
+    width: 8px;
+    height: 4px;
+    transform: rotate(-45deg) translate(1px, -1px);
+    border-bottom: 1.7px solid #fff;
+    border-left: 1.7px solid #fff;
+    content: "";
+    opacity: 0;
+}
+
+.st-login-remember input:checked + .st-login-checkbox {
+    border-color: #2864e8;
+    background: #2864e8;
+}
+
+.st-login-remember input:checked + .st-login-checkbox::after {
+    opacity: 1;
+}
+
+.st-login-remember input:focus-visible + .st-login-checkbox {
+    outline: 3px solid rgb(40 100 232 / 18%);
+    outline-offset: 2px;
+}
+
+.st-login-submit {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 3px;
+    border: 1px solid #245bd2;
+    border-radius: 12px;
+    background: linear-gradient(115deg, #2864d8 0%, #2458c5 100%);
+    padding: 0 18px;
+    color: #fff;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .005em;
+    box-shadow: 0 6px 15px rgb(40 100 216 / 17%), inset 0 1px 0 rgb(255 255 255 / 16%);
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.st-login-submit:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(115deg, #245bc9 0%, #1c4cac 100%);
+    box-shadow: 0 9px 20px rgb(40 100 216 / 22%);
+}
+
+.st-login-submit:active {
+    transform: translateY(0);
+}
+
+.st-login-submit:focus-visible {
+    outline: 3px solid rgb(40 100 216 / 22%);
+    outline-offset: 3px;
+}
+
+.st-login-submit:disabled {
+    transform: none;
+    cursor: wait;
+    opacity: .82;
+}
+
+.st-login-submit-arrow {
+    position: absolute;
+    right: 18px;
+    width: 17px;
+    height: 17px;
+}
+
+.st-login-spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgb(255 255 255 / 35%);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: st-login-spin .7s linear infinite;
+}
+
+@keyframes st-login-spin {
+    to { transform: rotate(360deg); }
+}
+
+.st-login-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 27px;
+    color: #909daf;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.st-login-security-note svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    color: #8798ad;
+}
+
+.st-login-content-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #edf1f6;
+    padding-top: 17px;
+    color: #9aa6b6;
+    font-size: 9px;
+    font-weight: 550;
+    line-height: 1.5;
+}
+
+/* Medium laptop screens */
+@media (max-width: 1020px) and (min-width: 761px) {
+    .st-login-card {
+        min-height: 640px;
+        grid-template-columns: minmax(0, 1fr) minmax(380px, .95fr);
+    }
+
+    .st-login-visual {
+        min-height: 640px;
+        padding-inline: 30px;
+    }
+
+    .st-login-content {
+        padding-inline: 42px;
+    }
+
+    .st-login-visual-content {
+        padding-top: 55px;
+    }
+
+    .st-login-page .st-login-visual-content h1 {
+        font-size: 35px !important;
+    }
+}
+
+/* Tablet and mobile */
 @media (max-width: 760px) {
-    .st-login-brand-image { width: 128px; }
-    .st-login-mobile-brand-image { width: 104px; }
-    .st-login-footer-logo { width: 74px; }
-    .st-login-hero-copy { margin-top: 20px; }
+    body.st-login-page {
+        display: block;
+        padding: 18px 14px 24px;
+    }
+
+    body.st-login-page main.st-login-shell {
+        width: min(500px, 100%) !important;
+    }
+
+    .st-login-card {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        border-radius: 20px;
+    }
+
+    .st-login-visual {
+        min-height: 300px;
+        padding: 22px 23px 19px;
+    }
+
+    .st-login-visual-image {
+        object-position: center 25%;
+    }
+
+    .st-login-brand {
+        border-radius: 12px;
+        padding: 6px 8px;
+    }
+
+    .st-login-brand-image {
+        width: 122px;
+    }
+
+    .st-login-visual-content {
+        max-width: 410px;
+        padding-top: 42px;
+        padding-bottom: 21px;
+    }
+
+    .st-login-kicker {
+        padding: 7px 10px;
+        font-size: 8px;
+    }
+
+    .st-login-page .st-login-visual-content h1 {
+        max-width: 390px;
+        margin: 14px 0 8px;
+        font-size: 29px !important;
+        line-height: 1.14 !important;
+    }
+
+    .st-login-visual-content p {
+        max-width: 365px;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .st-login-visual-footer {
+        gap: 8px;
+        font-size: 7px;
+    }
+
+    .st-login-content {
+        min-height: 0;
+        padding: 37px 34px 21px;
+    }
+
+    .st-login-content-inner {
+        max-width: 430px;
+    }
+
+    .st-login-heading {
+        margin-bottom: 27px;
+    }
+
+    .st-login-page .st-login-heading h2 {
+        font-size: 25px !important;
+    }
+
+    .st-login-content-footer {
+        margin-top: 38px;
+    }
 }
-@media (max-width: 480px) {
-    .st-login-brand-image { width: 118px; }
-    .st-login-hero-copy { margin-top: 16px; }
+
+@media (max-width: 430px) {
+    body.st-login-page {
+        padding: 10px;
+    }
+
+    .st-login-card {
+        border-radius: 17px;
+    }
+
+    .st-login-visual {
+        min-height: 272px;
+        padding: 17px 18px 16px;
+    }
+
+    .st-login-brand-image {
+        width: 108px;
+    }
+
+    .st-login-visual-content {
+        padding-top: 32px;
+        padding-bottom: 17px;
+    }
+
+    .st-login-page .st-login-visual-content h1 {
+        font-size: 26px !important;
+    }
+
+    .st-login-content {
+        padding: 31px 21px 18px;
+    }
+
+    .st-login-form {
+        gap: 18px;
+    }
+
+    .st-login-content-footer {
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-login-page *,
+    .st-login-page *::before,
+    .st-login-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* LOGIN POLISH V3 — move the official logo above the welcome heading. */
+.st-login-content {
+    padding: 42px 62px 25px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgb(234 242 255 / 42%), transparent 34%),
+        #fff;
+}
+
+.st-login-content-inner {
+    width: 100%;
+    max-width: 392px;
+    margin: auto;
+}
+
+.st-login-content-brand {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0 0 25px;
+}
+
+.st-login-content-brand a {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    padding: 0;
+    line-height: 0;
+    text-decoration: none;
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.st-login-content-brand a:hover {
+    opacity: .92;
+    transform: translateY(-1px);
+}
+
+.st-login-content-brand a:focus-visible {
+    outline: 3px solid rgb(40 100 232 / 22%);
+    outline-offset: 6px;
+}
+
+.st-login-content-brand-image {
+    display: block;
+    width: 166px;
+    max-width: min(48vw, 100%);
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.st-login-heading {
+    margin-bottom: 29px;
+}
+
+.st-login-eyebrow {
+    margin-bottom: 11px;
+}
+
+.st-login-page .st-login-heading h2 {
+    font-size: clamp(27px, 2.25vw, 31px) !important;
+    letter-spacing: -.05em !important;
+}
+
+.st-login-heading p {
+    max-width: 350px;
+    margin-top: 9px;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.st-login-form {
+    gap: 19px;
+}
+
+.st-login-security-note {
+    margin-top: 23px;
+    padding-top: 2px;
+}
+
+.st-login-content-footer {
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 9px;
+}
+
+.st-login-content-footer span:first-child {
+    color: #8290a3;
+    font-weight: 650;
+    letter-spacing: .015em;
+}
+
+.st-login-content-footer span:last-child {
+    color: #98a4b5;
+    text-align: right;
+}
+
+/* Keep the company photo panel uncluttered now that the logo sits with the form. */
+.st-login-visual-content {
+    padding-bottom: 30px;
+}
+
+.st-login-bottom-caption {
+    display: none !important;
+}
+
+@media (max-width: 1020px) and (min-width: 761px) {
+    .st-login-content {
+        padding: 38px 42px 23px;
+    }
+
+    .st-login-content-brand {
+        margin-bottom: 21px;
+    }
+
+    .st-login-content-brand-image {
+        width: 154px;
+    }
+}
+
+@media (max-width: 760px) {
+    .st-login-content {
+        padding: 31px 34px 21px;
+        background: #fff;
+    }
+
+    .st-login-content-brand {
+        margin-bottom: 21px;
+    }
+
+    .st-login-content-brand-image {
+        width: 148px;
+        max-height: 82px;
+    }
+
+    .st-login-heading {
+        margin-bottom: 25px;
+    }
+
+    .st-login-page .st-login-heading h2 {
+        font-size: 25px !important;
+    }
+
+    .st-login-content-footer {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 430px) {
+    .st-login-content {
+        padding: 27px 21px 18px;
+    }
+
+    .st-login-content-brand {
+        margin-bottom: 18px;
+    }
+
+    .st-login-content-brand-image {
+        width: 136px;
+        max-height: 75px;
+    }
+
+    .st-login-heading {
+        margin-bottom: 23px;
+    }
+
+    .st-login-content-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-top: 26px;
+    }
+
+    .st-login-content-footer span:last-child {
+        text-align: left;
+    }
+}
+
+/* ==================================================
+   LOGIN LOGO - FORCE CENTER ALIGNMENT
+   ================================================== */
+
+body.st-login-page main.st-login-shell
+.st-login-content .st-login-content-inner
+.st-login-content-brand {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+body.st-login-page main.st-login-shell
+.st-login-content .st-login-content-inner
+.st-login-content-brand > a {
+    display: flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+body.st-login-page main.st-login-shell
+.st-login-content .st-login-content-inner
+.st-login-content-brand-image {
+    display: block !important;
+    width: 166px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+
+/* Tablet */
+@media (max-width: 760px) {
+    body.st-login-page .st-login-content-brand-image {
+        width: 148px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 430px) {
+    body.st-login-page .st-login-content-brand-image {
+        width: 136px !important;
+    }
 }
