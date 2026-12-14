@@ -104,6 +104,10 @@ class ActivityLogController extends Controller
                     ->whereDate('created_at', $today)
                     ->count(),
 
+                'last_7_days' => ActivityLog::query()
+                    ->where('created_at', '>=', now()->subDays(6)->startOfDay())
+                    ->count(),
+
                 'this_month' => ActivityLog::query()
                     ->whereBetween('created_at', [
                         now()->startOfMonth(),

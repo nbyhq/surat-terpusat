@@ -40,6 +40,9 @@ class TenantController extends Controller
             'total' => Tenant::count(),
             'active' => Tenant::where('is_active', true)->count(),
             'inactive' => Tenant::where('is_active', false)->count(),
+            'email_registered' => Tenant::whereNotNull('pic_email')
+                ->where('pic_email', '!=', '')
+                ->count(),
         ];
 
         return view('tenants.index', [

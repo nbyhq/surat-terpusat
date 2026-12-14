@@ -16,7 +16,7 @@
 
         <a
             href="{{ route('operator.office-boys.create') }}"
-            class="st-primary-action inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+            class="st-primary-action"
         >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M5 12h14"/>
@@ -26,31 +26,16 @@
     </section>
 
     @include('office-boys.partials.alerts')
+<x-inline-stat-summary :items="[
+            ['label' => 'Total OB', 'value' => number_format($stats['total']), 'icon' => 'user', 'tone' => 'blue'],
+            ['label' => 'OB Aktif', 'value' => number_format($stats['active']), 'icon' => 'check', 'tone' => 'emerald'],
+            ['label' => 'OB Nonaktif', 'value' => number_format($stats['inactive']), 'icon' => 'minus', 'tone' => 'slate'],
+            ['label' => 'Unit Terisi', 'value' => number_format($stats['unit_assigned']), 'icon' => 'building', 'tone' => 'indigo'],
+        ]" />
 
-    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik Office Boy">
-        <x-stat-card label="Total OB" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 21a8 8 0 0 1 16 0"/>
-            </svg>
-        </x-stat-card>
+    <section class="st-filter-panel st-inline-summary-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
 
-        <x-stat-card label="OB Aktif" :value="number_format($stats['active'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m5 12 4 4L19 6"/>
-                <circle cx="12" cy="12" r="9"/>
-            </svg>
-        </x-stat-card>
 
-        <x-stat-card label="OB Nonaktif" :value="number_format($stats['inactive'])" icon-background="bg-slate-100" icon-color="text-slate-500">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M8 12h8"/>
-            </svg>
-        </x-stat-card>
-    </section>
-
-    <section class="st-filter-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
         <form action="{{ route('operator.office-boys.index') }}" method="GET">
             <div class="st-filter-grid st-filter-grid--master">
                 <div>

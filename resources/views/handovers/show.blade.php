@@ -4,6 +4,8 @@
 @section('topbar-title', 'Verifikasi Serah Terima Barang')
 
 @section('content')
+    <div class="st-page-shell">
+
 
     <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -1114,4 +1116,6 @@
 </script>
 
 @endif
+
+    </div>
 @endsection

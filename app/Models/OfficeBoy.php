@@ -12,6 +12,7 @@ class OfficeBoy extends Model
 
     protected $fillable = [
         'name',
+        'phone',
         'unit',
         'is_active',
     ];

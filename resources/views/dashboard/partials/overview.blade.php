@@ -33,7 +33,7 @@
         @if ($showCreateAction ?? false)
             <a
                 href="{{ route('operator.incoming-items.create') }}"
-                class="st-primary-action inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/20"
+                class="st-primary-action"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -45,215 +45,116 @@
         @endif
     </section>
 
-    {{-- Statistik utama --}}
-    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik surat dan paket">
-        <x-stat-card label="Total Transaksi" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="m3 7 9 6 9-6"/>
-            </svg>
-        </x-stat-card>
-
-        <x-stat-card label="Belum Diambil" :value="number_format($stats['pending'])" icon-background="bg-amber-50" icon-color="text-amber-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 2"/>
-            </svg>
-        </x-stat-card>
-
-        <x-stat-card label="Sudah Diambil" :value="number_format($stats['picked_up'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m16 16 2 2 4-4"/>
-                <path d="M21 12V7.5a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0"/>
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
-            </svg>
-        </x-stat-card>
-    </section>
-
     {{-- Filter status --}}
     <nav class="st-status-tabs flex flex-wrap items-center gap-2" aria-label="Filter status kiriman">
         <a
             href="{{ route('operator.incoming-items.index') }}"
             @class([
-                'st-status-tab inline-flex h-10 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition',
+                'st-status-tab inline-flex h-9 items-center rounded-lg border px-3.5 text-sm font-semibold transition',
                 'border-blue-600 bg-blue-50 text-blue-700' => request()->routeIs('operator.dashboard'),
                 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50' => ! request()->routeIs('operator.dashboard'),
             ])
         >
             Semua
-            <span class="rounded-full bg-white/80 px-2 py-0.5 text-xs font-bold text-blue-700">
-                {{ number_format($stats['total']) }}
-            </span>
         </a>
 
         <a
             href="{{ route('operator.incoming-items.index', ['status' => 'pending']) }}"
-            class="st-status-tab inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+            class="st-status-tab inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
         >
             Menunggu Pengambilan
-            <span class="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">
-                {{ number_format($stats['pending']) }}
-            </span>
         </a>
 
         <a
             href="{{ route('operator.incoming-items.index', ['status' => 'picked_up']) }}"
-            class="st-status-tab inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+            class="st-status-tab inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
         >
             Sudah Diserahkan
-            <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">
-                {{ number_format($stats['picked_up']) }}
-            </span>
         </a>
     </nav>
 
-    {{-- Distribusi kiriman --}}
-    <section class="grid gap-4 xl:grid-cols-5">
+    {{-- Statistik dashboard menggunakan komponen bersama --}}
+    <x-inline-stat-summary :items="[
+        ['label' => 'Total Transaksi', 'value' => number_format($stats['total']), 'icon' => 'mail', 'tone' => 'blue'],
+        ['label' => 'Belum Diambil', 'value' => number_format($stats['pending']), 'icon' => 'clock', 'tone' => 'amber'],
+        ['label' => 'Sudah Diambil', 'value' => number_format($stats['picked_up']), 'icon' => 'package', 'tone' => 'emerald'],
+        ['label' => 'Kiriman Hari Ini', 'value' => number_format($stats['today']), 'icon' => 'today', 'tone' => 'indigo'],
+    ]" />
 
-        <article class="st-panel rounded-xl border border-slate-200 bg-white shadow-sm xl:col-span-3 p-5">
-            <div>
-                <h2 class="font-semibold text-slate-900">Distribusi Kiriman</h2>
-                <p class="mt-1 text-sm text-slate-500">
-                    Komposisi surat dan paket berdasarkan kategori
-                </p>
-            </div>
-
-            <div class="mt-6 grid gap-7 sm:grid-cols-2">
-
-                {{-- Jenis kiriman --}}
-                <div>
-                    <p class="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Berdasarkan jenis
-                    </p>
-
-                    <div class="mb-5">
-                        <div class="mb-2 flex items-center justify-between text-sm">
-                            <span class="font-medium text-slate-700">Surat</span>
-                            <span class="font-semibold text-slate-900">
-                                {{ number_format($stats['letters']) }}
-                            </span>
-                        </div>
-
-                        <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                            <div class="h-full rounded-full bg-blue-600"
-                                style="width: {{ $letterPercent }}%"></div>
-                        </div>
-
-                        <p class="mt-1.5 text-xs text-slate-400">
-                            {{ $letterPercent }}% dari seluruh kiriman
-                        </p>
-                    </div>
-
-                    <div>
-                        <div class="mb-2 flex items-center justify-between text-sm">
-                            <span class="font-medium text-slate-700">Paket</span>
-                            <span class="font-semibold text-slate-900">
-                                {{ number_format($stats['packages']) }}
-                            </span>
-                        </div>
-
-                        <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                            <div class="h-full rounded-full bg-sky-400"
-                                style="width: {{ $packagePercent }}%"></div>
-                        </div>
-
-                        <p class="mt-1.5 text-xs text-slate-400">
-                            {{ $packagePercent }}% dari seluruh kiriman
-                        </p>
-                    </div>
-                </div>
-
-                {{-- Kategori --}}
-                <div>
-                    <p class="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Berdasarkan kategori
-                    </p>
-
-                    <div class="mb-5">
-                        <div class="mb-2 flex items-center justify-between text-sm">
-                            <span class="font-medium text-slate-700">Dinas</span>
-                            <span class="font-semibold text-slate-900">
-                                {{ number_format($stats['official']) }}
-                            </span>
-                        </div>
-
-                        <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                            <div class="h-full rounded-full bg-indigo-500"
-                                style="width: {{ $officialPercent }}%"></div>
-                        </div>
-
-                        <p class="mt-1.5 text-xs text-slate-400">
-                            {{ $officialPercent }}% dari seluruh kiriman
-                        </p>
-                    </div>
-
-                    <div>
-                        <div class="mb-2 flex items-center justify-between text-sm">
-                            <span class="font-medium text-slate-700">Non Dinas</span>
-                            <span class="font-semibold text-slate-900">
-                                {{ number_format($stats['non_official']) }}
-                            </span>
-                        </div>
-
-                        <div class="h-2 overflow-hidden rounded-full bg-slate-100">
-                            <div class="h-full rounded-full bg-violet-400"
-                                style="width: {{ $nonOfficialPercent }}%"></div>
-                        </div>
-
-                        <p class="mt-1.5 text-xs text-slate-400">
-                            {{ $nonOfficialPercent }}% dari seluruh kiriman
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </article>
-
-        {{-- Tingkat pengambilan --}}
-        <article class="st-panel rounded-xl flex flex-col justify-between border border-slate-200 bg-white shadow-sm xl:col-span-2 p-5">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                    Ringkasan Serah Terima
-                </p>
-
-                <h2 class="mt-2 text-lg font-semibold text-slate-900">
-                    Tingkat Pengambilan
+    <section aria-labelledby="distribution-title">
+        <article class="st-panel overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-4 py-3 sm:px-5">
+                <h2 id="distribution-title" class="font-semibold text-slate-900">
+                    Distribusi Kiriman
                 </h2>
-
-                <p class="mt-1 text-sm text-slate-500">
-                    Persentase kiriman yang telah diserahkan kepada penerima.
+                <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">
+                    Ringkasan jumlah dan komposisi surat maupun paket.
                 </p>
-
-                <div class="mt-7 flex items-end gap-2">
-                    <span class="text-5xl font-bold tracking-tight text-slate-900">
-                        {{ $stats['pickup_rate'] }}
-                    </span>
-                    <span class="mb-1 text-xl font-semibold text-slate-400">%</span>
-                </div>
-
-                <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-100">
-                    <div class="h-full rounded-full bg-blue-600 transition-all"
-                        style="width: {{ $stats['pickup_rate'] }}%"></div>
-                </div>
             </div>
 
-            <div class="mt-7 grid grid-cols-2 gap-3">
-                <div class="rounded-xl bg-emerald-50 p-3">
-                    <p class="text-xs text-emerald-700">Sudah diambil</p>
-                    <p class="mt-1 text-xl font-bold text-emerald-800">
-                        {{ number_format($stats['picked_up']) }}
+
+
+            {{-- Rincian komposisi kiriman --}}
+            <div class="grid gap-5 border-t border-slate-100 px-4 py-4 sm:grid-cols-2 sm:gap-8 sm:px-5">
+                {{-- Berdasarkan jenis --}}
+                <div>
+                    <p class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Berdasarkan Jenis
                     </p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between text-sm">
+                                <span class="font-medium text-slate-700">Surat</span>
+                                <span class="font-semibold tabular-nums text-slate-900">{{ number_format($stats['letters']) }}</span>
+                            </div>
+                            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                                <div class="h-full rounded-full bg-blue-600" style="width: {{ $letterPercent }}%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between text-sm">
+                                <span class="font-medium text-slate-700">Paket</span>
+                                <span class="font-semibold tabular-nums text-slate-900">{{ number_format($stats['packages']) }}</span>
+                            </div>
+                            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                                <div class="h-full rounded-full bg-sky-400" style="width: {{ $packagePercent }}%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="rounded-xl bg-amber-50 p-3">
-                    <p class="text-xs text-amber-700">Belum diambil</p>
-                    <p class="mt-1 text-xl font-bold text-amber-800">
-                        {{ number_format($stats['pending']) }}
+                {{-- Berdasarkan kategori --}}
+                <div>
+                    <p class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Berdasarkan Kategori
                     </p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between text-sm">
+                                <span class="font-medium text-slate-700">Dinas</span>
+                                <span class="font-semibold tabular-nums text-slate-900">{{ number_format($stats['official']) }}</span>
+                            </div>
+                            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                                <div class="h-full rounded-full bg-indigo-500" style="width: {{ $officialPercent }}%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between text-sm">
+                                <span class="font-medium text-slate-700">Non Dinas</span>
+                                <span class="font-semibold tabular-nums text-slate-900">{{ number_format($stats['non_official']) }}</span>
+                            </div>
+                            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                                <div class="h-full rounded-full bg-violet-400" style="width: {{ $nonOfficialPercent }}%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </article>
-
     </section>
 
     {{-- Transaksi dan aktivitas --}}

@@ -342,3 +342,76 @@ main .overflow-x-auto { max-width: 100%; }
     .st-app-brand-image { height: 48px; max-width: 88px; }
     .st-app-footer-logo { height: 34px; }
 }
+
+/* SURAT TERPUSAT — COMPACT DETAIL PAGES */
+/* Compact summary cards on Office Boy and Tenant detail pages. */
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 68px !important;
+    padding: 12px 16px !important;
+    text-align: left !important;
+}
+
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) > p:first-child {
+    margin: 0 !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+}
+
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) > p:nth-child(2) {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    color: #1e293b !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-align: right !important;
+}
+
+/* Make detail information panels denser while keeping readable grouping. */
+main .st-detail-info-card {
+    padding: 16px 18px !important;
+}
+
+main .st-detail-info-card > h2 {
+    margin: 0 !important;
+}
+
+main .st-detail-info-card .st-detail-fields {
+    margin-top: 14px !important;
+    row-gap: 14px !important;
+    column-gap: 24px !important;
+}
+
+main .st-detail-info-card .st-detail-fields > div > p:first-child {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+main .st-detail-info-card .st-detail-fields > div > p:nth-child(2) {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+@media (max-width: 639px) {
+    main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) {
+        min-height: 62px !important;
+        padding: 10px 12px !important;
+    }
+
+    main .st-detail-info-card {
+        padding: 14px !important;
+    }
+}

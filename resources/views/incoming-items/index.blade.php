@@ -46,33 +46,7 @@
             </p>
         </div>
     @endif
-
-    {{-- Statistik --}}
-    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik surat dan paket">
-        <x-stat-card label="Total Transaksi" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="m3 7 9 6 9-6"/>
-            </svg>
-        </x-stat-card>
-
-        <x-stat-card label="Belum Diambil" :value="number_format($stats['pending'])" icon-background="bg-amber-50" icon-color="text-amber-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 2"/>
-            </svg>
-        </x-stat-card>
-
-        <x-stat-card label="Sudah Diambil" :value="number_format($stats['picked_up'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m16 16 2 2 4-4"/>
-                <path d="M21 12V7.5a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0"/>
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
-            </svg>
-        </x-stat-card>
-    </section>
-
-    {{-- Tab status kiriman --}}
+{{-- Tab status kiriman --}}
     @php
         $activeStatus = $filters['status'] ?? '';
         $tabQuery = request()->except(['status', 'page']);
@@ -83,38 +57,33 @@
         <a href="{{ route('operator.incoming-items.index', $tabQuery) }}"
             class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === '' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
             Semua
-            <span class="rounded-full bg-white/80 px-2 py-0.5 text-xs">
-                {{ number_format($stats['total']) }}
-            </span>
         </a>
 
         <a href="{{ route('operator.incoming-items.index', array_merge($tabQuery, ['status' => 'pending'])) }}"
             class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === 'pending' ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
             Menunggu Pengambilan
-            <span class="rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700">
-                {{ number_format($stats['pending']) }}
-            </span>
         </a>
 
         <a href="{{ route('operator.incoming-items.index', array_merge($tabQuery, ['status' => 'picked_up'])) }}"
             class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === 'picked_up' ? 'border-emerald-300 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
             Sudah Diserahkan
-            <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-                {{ number_format($stats['picked_up']) }}
-            </span>
         </a>
 
     </nav>
 
     {{-- Pencarian dan filter --}}
-    <section class="st-filter-panel rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+    <x-inline-stat-summary :items="[
+            ['label' => 'Surat', 'value' => number_format($stats['letters']), 'icon' => 'mail', 'tone' => 'blue'],
+            ['label' => 'Paket', 'value' => number_format($stats['packages']), 'icon' => 'package', 'tone' => 'slate'],
+            ['label' => 'Belum Diambil', 'value' => number_format($stats['pending']), 'icon' => 'clock', 'tone' => 'amber'],
+            ['label' => 'Sudah Diambil', 'value' => number_format($stats['picked_up']), 'icon' => 'check', 'tone' => 'emerald'],
+        ]" />
 
-        <div class="mb-5">
-            <h2 class="font-semibold text-slate-900">Pencarian & Filter</h2>
-            <p class="mt-1 text-sm text-slate-500">
-                Gunakan kata kunci atau filter untuk menemukan kiriman.
-            </p>
-        </div>
+    <section class="st-filter-panel st-inline-summary-panel rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+
+
+
+
 
         <form action="{{ route('operator.incoming-items.index') }}" method="GET">
             <input type="hidden" name="status" value="{{ $filters['status'] ?? '' }}">
@@ -231,7 +200,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="st-data-table w-full min-w-[1050px] text-left text-sm">
+            <table class="st-data-table st-data-table--compact w-full min-w-[1050px] text-left text-sm">
 
                 <thead class="bg-slate-50 text-xs text-slate-500">
                     <tr>
@@ -240,7 +209,7 @@
                         <th class="px-4 py-3 font-semibold">Penerima</th>
                         <th class="px-4 py-3 font-semibold">Tanggal Masuk</th>
                         <th class="px-4 py-3 font-semibold">Nomor Resi</th>
-                        <th class="px-4 py-3 font-semibold">Status</th>
+                        <th class="px-4 py-3 text-center font-semibold">Status</th>
                         <th class="px-4 py-3 text-right font-semibold">Aksi</th>
                     </tr>
                 </thead>
@@ -289,17 +258,16 @@
                             <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-600">
                                 {{ $item->tracking_number ?: '-' }}
                             </td>
-
-                            <td class="whitespace-nowrap px-4 py-3">
+                            <td class="st-status-cell whitespace-nowrap px-4 py-3 text-center">
                                 @if ($item->status === 'pending')
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                                        Belum Diambil
+                                    <span class="st-status-badge st-status-badge--pending">
+                                        <span class="st-status-indicator" aria-hidden="true"></span>
+                                        <span>Belum Diambil</span>
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                        Sudah Diambil
+                                    <span class="st-status-badge st-status-badge--picked-up">
+                                        <span class="st-status-indicator" aria-hidden="true"></span>
+                                        <span>Sudah Diambil</span>
                                     </span>
                                 @endif
                             </td>
