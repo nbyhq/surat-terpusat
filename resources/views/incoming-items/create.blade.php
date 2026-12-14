@@ -5,7 +5,7 @@
 
 @section('content')
 
-<div class="space-y-4">
+<div class="st-page-shell">
 
     {{-- Header --}}
     <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

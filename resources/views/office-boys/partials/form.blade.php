@@ -17,7 +17,7 @@
     <div class="mb-6">
         <h2 class="font-semibold text-slate-900">Informasi Office Boy</h2>
         <p class="mt-1 text-sm text-slate-500">
-            Lengkapi nama dan unit atau lantai kerja Office Boy.
+            Lengkapi identitas, nomor telepon, dan unit kerja Office Boy.
         </p>
     </div>
 
@@ -37,6 +37,27 @@
                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
             >
             @error('name')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="phone" class="mb-2 block text-sm font-medium text-slate-700">
+                Nomor Telepon
+            </label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ old('phone', $officeBoy->phone) }}"
+                maxlength="30"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="Contoh: 081234567890"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
+            >
+            {{-- <p class="mt-1 text-xs text-slate-400">Opsional. Gunakan angka, awalan +, spasi, atau tanda hubung.</p> --}}
+            @error('phone')
                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror
         </div>

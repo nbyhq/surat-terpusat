@@ -18,6 +18,7 @@ class OfficeBoyController extends Controller
         if ($search !== '') {
             $query->where(function ($builder) use ($search) {
                 $builder->where('name', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
                     ->orWhere('unit', 'like', "%{$search}%");
             });
         }
@@ -37,6 +38,9 @@ class OfficeBoyController extends Controller
             'total' => OfficeBoy::count(),
             'active' => OfficeBoy::where('is_active', true)->count(),
             'inactive' => OfficeBoy::where('is_active', false)->count(),
+            'unit_assigned' => OfficeBoy::whereNotNull('unit')
+                ->where('unit', '!=', '')
+                ->count(),
         ];
 
         return view('office-boys.index', [
@@ -119,6 +123,7 @@ class OfficeBoyController extends Controller
     {
         return [
             'name' => ['required', 'string', 'max:150'],
+            'phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s().-]{6,28}$/'],
             'unit' => ['nullable', 'string', 'max:150'],
             'is_active' => ['required', 'boolean'],
         ];

@@ -34,32 +34,18 @@
     </section>
 
     @include('tenants.partials.alerts')
+{{-- Search dan filter dalam satu baris --}}
+    <x-inline-stat-summary :items="[
+            ['label' => 'Total Tenant', 'value' => number_format($stats['total']), 'icon' => 'building', 'tone' => 'blue'],
+            ['label' => 'Tenant Aktif', 'value' => number_format($stats['active']), 'icon' => 'check', 'tone' => 'emerald'],
+            ['label' => 'Tenant Nonaktif', 'value' => number_format($stats['inactive']), 'icon' => 'minus', 'tone' => 'slate'],
+            ['label' => 'Email PIC Terisi', 'value' => number_format($stats['email_registered']), 'icon' => 'mail', 'tone' => 'indigo'],
+        ]" />
 
-    {{-- Statistik --}}
-    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik tenant">
-        <x-stat-card label="Total Tenant" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/>
-            </svg>
-        </x-stat-card>
+    <section class="st-filter-panel st-inline-summary-panel rounded-xl border border-slate-200 bg-white shadow-sm p-5">
 
-        <x-stat-card label="Tenant Aktif" :value="number_format($stats['active'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m5 12 4 4L19 6"/>
-                <circle cx="12" cy="12" r="9"/>
-            </svg>
-        </x-stat-card>
 
-        <x-stat-card label="Tenant Nonaktif" :value="number_format($stats['inactive'])" icon-background="bg-slate-100" icon-color="text-slate-500">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M8 12h8"/>
-            </svg>
-        </x-stat-card>
-    </section>
 
-    {{-- Search dan filter dalam satu baris --}}
-    <section class="st-filter-panel rounded-xl border border-slate-200 bg-white shadow-sm p-5">
 
         <form action="{{ route('operator.tenants.index') }}" method="GET">
 

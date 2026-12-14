@@ -11,7 +11,7 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
     @php
         $currentUser = auth()->user();
         $userName = $currentUser?->name ?? 'Operator';
@@ -20,10 +20,11 @@
         $isMailArea = request()->routeIs('operator.incoming-items.*', 'operator.handovers.*');
         $isTenant = request()->routeIs('operator.tenants.*');
         $isOfficeBoy = request()->routeIs('operator.office-boys.*');
+        $isMasterData = $isTenant || $isOfficeBoy;
         $isActivity = request()->routeIs('operator.activity-logs.*');
     @endphp
 
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgba(15,23,42,0.03)] backdrop-blur">
+    <header class="sticky top-0 z-40 shrink-0 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgba(15,23,42,0.03)] backdrop-blur">
         <div class="mx-auto flex min-h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             {{-- Official INTI / SURAT TERPUSAT logo --}}
             {{-- Official stacked INTI / SURAT TERPUSAT logo --}}
@@ -60,27 +61,37 @@
                     Surat & Paket
                 </a>
 
-                <a
-                    href="{{ route('operator.tenants.index') }}"
-                    @if ($isTenant) aria-current="page" @endif
-                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isTenant ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
-                >
-                    <svg class="h-4 w-4 shrink-0 {{ $isTenant ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8h.5m-.5 3h.5m-.5 3h.5m6.5-1h.5m-.5 3h.5" stroke-linecap="round"/>
-                    </svg>
-                    Tenant
-                </a>
+                <details class="st-master-data-menu {{ $isMasterData ? 'is-active' : '' }}" data-master-data-menu>
+                    <summary class="st-master-data-trigger {{ $isMasterData ? 'is-active' : '' }}" aria-label="Buka menu Master Data">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8.5 8h.5m-.5 3h.5m-.5 3h.5m6.5-1h.5m-.5 3h.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Master Data</span>
+                        <svg class="st-master-data-chevron h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m7 10 5 5 5-5"/>
+                        </svg>
+                    </summary>
 
-                <a
-                    href="{{ route('operator.office-boys.index') }}"
-                    @if ($isOfficeBoy) aria-current="page" @endif
-                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isOfficeBoy ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
-                >
-                    <svg class="h-4 w-4 shrink-0 {{ $isOfficeBoy ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/>
-                    </svg>
-                    Office Boy
-                </a>
+                    <div class="st-master-data-dropdown" aria-label="Menu Master Data">
+                        <a href="{{ route('operator.tenants.index') }}"
+                           @if ($isTenant) aria-current="page" @endif
+                           class="st-master-data-link {{ $isTenant ? 'is-active' : '' }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Data Tenant
+                        </a>
+                        <a href="{{ route('operator.office-boys.index') }}"
+                           @if ($isOfficeBoy) aria-current="page" @endif
+                           class="st-master-data-link {{ $isOfficeBoy ? 'is-active' : '' }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/>
+                            </svg>
+                            Data Office Boy
+                        </a>
+                    </div>
+                </details>
 
                 <a
                     href="{{ route('operator.activity-logs.index') }}"
@@ -136,14 +147,35 @@
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="m5 7 7 5.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Surat & Paket
                         </a>
-                        <a href="{{ route('operator.tenants.index') }}" @if ($isTenant) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isTenant ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            Tenant
-                        </a>
-                        <a href="{{ route('operator.office-boys.index') }}" @if ($isOfficeBoy) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isOfficeBoy ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>
-                            Office Boy
-                        </a>
+                        <details class="st-mobile-master-data-menu {{ $isMasterData ? 'is-active' : '' }}" data-master-data-menu>
+                            <summary class="st-mobile-master-data-trigger {{ $isMasterData ? 'is-active' : '' }}">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Master Data</span>
+                                <svg class="st-master-data-chevron ml-auto h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m7 10 5 5 5-5"/>
+                                </svg>
+                            </summary>
+                            <div class="st-mobile-master-data-items">
+                                <a href="{{ route('operator.tenants.index') }}"
+                                   @if ($isTenant) aria-current="page" @endif
+                                   class="st-master-data-link {{ $isTenant ? 'is-active' : '' }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path d="M3.5 20.5h17M5.5 20.5V5.8l6.5-2.3v17M18.5 20.5V10l-6.5-2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Data Tenant
+                                </a>
+                                <a href="{{ route('operator.office-boys.index') }}"
+                                   @if ($isOfficeBoy) aria-current="page" @endif
+                                   class="st-master-data-link {{ $isOfficeBoy ? 'is-active' : '' }}">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/>
+                                    </svg>
+                                    Data Office Boy
+                                </a>
+                            </div>
+                        </details>
                         <a href="{{ route('operator.activity-logs.index') }}" @if ($isActivity) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isActivity ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Activity Log
@@ -166,7 +198,7 @@
         </div>
     </header>
 
-    <main class="mx-auto min-h-[calc(100vh-140px)] w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 ui-page-frame">
+    <main class="mx-auto flex-1 w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 ui-page-frame">
         @if (session('status'))
             <div class="mb-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
                 <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -179,7 +211,7 @@
         </div>
     </main>
 
-    <footer class="border-t border-slate-200/80 bg-white px-4 py-4 text-center sm:px-6 lg:px-8">
+    <footer class="mt-auto shrink-0 border-t border-slate-200/80 bg-white px-4 py-4 text-center sm:px-6 lg:px-8">
         <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-center gap-2">
             <img src="{{ asset('images/surat-terpusat-logo.png') }}" alt="INTI SURAT TERPUSAT" class="st-app-footer-logo">
             <span class="text-xs text-slate-400">&copy; {{ date('Y') }} · Sistem Pengelolaan Surat dan Paket</span>

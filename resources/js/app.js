@@ -100,4 +100,38 @@ document.addEventListener('DOMContentLoaded', () => {
         recipientType.addEventListener('change', updateRecipientFields);
         updateRecipientFields();
     }
+
+    // Master Data dropdown: close when clicking outside or pressing Escape.
+    const masterDataMenus = Array.from(document.querySelectorAll('[data-master-data-menu]'));
+
+    if (masterDataMenus.length) {
+        document.addEventListener('click', (event) => {
+            masterDataMenus.forEach((menu) => {
+                if (menu.open && !menu.contains(event.target)) {
+                    menu.open = false;
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+
+            masterDataMenus.forEach((menu) => {
+                if (menu.open) {
+                    menu.open = false;
+                    menu.querySelector('summary')?.focus();
+                }
+            });
+        });
+
+        masterDataMenus.forEach((menu) => {
+            menu.addEventListener('toggle', () => {
+                if (!menu.open) return;
+
+                masterDataMenus.forEach((otherMenu) => {
+                    if (otherMenu !== menu) otherMenu.open = false;
+                });
+            });
+        });
+    }
 });

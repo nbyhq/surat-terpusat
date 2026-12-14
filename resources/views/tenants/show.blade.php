@@ -4,7 +4,9 @@
 @section('topbar-title', 'Detail Tenant')
 
 @section('content')
-    <div class="mb-7">
+    <div class="st-page-shell">
+
+    <div class="mb-5">
         <p class="mb-2 text-sm font-semibold tracking-wide text-blue-700">MASTER DATA</p>
 
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -16,13 +18,13 @@
             <div class="flex flex-wrap gap-3">
                 <a
                     href="{{ route('operator.tenants.index') }}"
-                    class="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                 >
                     Kembali
                 </a>
                 <a
                     href="{{ route('operator.tenants.edit', $tenant) }}"
-                    class="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
                     Edit Tenant
                 </a>
@@ -32,15 +34,15 @@
 
     @include('tenants.partials.alerts')
 
-    <div class="mb-6 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+    <div class="st-detail-summary-grid mb-4 grid gap-3 sm:grid-cols-3">
+        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
             <p class="text-sm text-slate-500">Total Transaksi</p>
             <p class="mt-2 text-3xl font-bold text-slate-900">
                 {{ number_format($tenant->incoming_items_count) }}
             </p>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
             <p class="text-sm text-slate-500">Status Tenant</p>
             <p class="mt-3">
                 @if ($tenant->is_active)
@@ -55,7 +57,7 @@
             </p>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
+        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
             <p class="text-sm text-slate-500">Terdaftar Sejak</p>
             <p class="mt-2 text-lg font-bold text-slate-900">
                 {{ $tenant->created_at?->format('d M Y') ?? '—' }}
@@ -63,10 +65,10 @@
         </div>
     </div>
 
-    <section class="rounded-xl mb-7 border border-slate-200 bg-white shadow-sm p-5">
+    <section class="st-detail-info-card rounded-xl mb-5 border border-slate-200 bg-white shadow-sm p-4 sm:p-5">
         <h2 class="font-semibold text-slate-900">Informasi Tenant</h2>
 
-        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="st-detail-fields mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
             <div>
                 <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Nama Tenant</p>
                 <p class="mt-1 font-medium text-slate-800">{{ $tenant->name }}</p>
@@ -102,27 +104,27 @@
             <table class="w-full min-w-[850px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
-                        <th class="px-6 py-4 font-semibold">Referensi</th>
-                        <th class="px-6 py-4 font-semibold">Tanggal</th>
-                        <th class="px-6 py-4 font-semibold">Pengirim</th>
-                        <th class="px-6 py-4 font-semibold">Jenis</th>
-                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-4 py-3 font-semibold">Referensi</th>
+                        <th class="px-4 py-3 font-semibold">Tanggal</th>
+                        <th class="px-4 py-3 font-semibold">Pengirim</th>
+                        <th class="px-4 py-3 font-semibold">Jenis</th>
+                        <th class="px-4 py-3 font-semibold">Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($incomingItems as $item)
                         <tr>
-                            <td class="px-6 py-4 font-medium text-slate-800">
+                            <td class="px-4 py-3 font-medium text-slate-800">
                                 {{ $item->reference_no ?: '—' }}
                             </td>
-                            <td class="px-6 py-4 text-slate-600">
+                            <td class="px-4 py-3 text-slate-600">
                                 {{ $item->arrived_at?->format('d M Y H:i') ?? '—' }}
                             </td>
-                            <td class="px-6 py-4 text-slate-600">{{ $item->sender_name }}</td>
-                            <td class="px-6 py-4 text-slate-600">
+                            <td class="px-4 py-3 text-slate-600">{{ $item->sender_name }}</td>
+                            <td class="px-4 py-3 text-slate-600">
                                 {{ $item->item_type === 'letter' ? 'Surat' : 'Paket' }}
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-4 py-3">
                                 @if ($item->status === 'picked_up')
                                     <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                                         Sudah Diambil
@@ -151,4 +153,6 @@
             </div>
         @endif
     </section>
+
+    </div>
 @endsection

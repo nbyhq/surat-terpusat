@@ -45,33 +45,17 @@
         </p>
         </div>
     </section>
+{{-- Pencarian dan Filter --}}
+    <x-inline-stat-summary :items="[
+            ['label' => 'Total Aktivitas', 'value' => number_format($stats['total']), 'icon' => 'activity', 'tone' => 'blue'],
+            ['label' => 'Hari Ini', 'value' => number_format($stats['today']), 'icon' => 'today', 'tone' => 'emerald'],
+            ['label' => '7 Hari Terakhir', 'value' => number_format($stats['last_7_days']), 'icon' => 'clock', 'tone' => 'amber'],
+            ['label' => 'Bulan Ini', 'value' => number_format($stats['this_month']), 'icon' => 'calendar', 'tone' => 'indigo'],
+        ]" />
 
-    {{-- Statistik --}}
-    <section class="st-stats-grid grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Statistik aktivitas">
-        <x-stat-card label="Total Aktivitas" :value="number_format($stats['total'])" icon-background="bg-blue-50" icon-color="text-blue-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h7l5 5v13H5V3z"/>
-                <path d="M14 3v5h5M8 13h8M8 17h8"/>
-            </svg>
-        </x-stat-card>
+    <section class="st-filter-panel st-inline-summary-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
 
-        <x-stat-card label="Aktivitas Hari Ini" :value="number_format($stats['today'])" icon-background="bg-emerald-50" icon-color="text-emerald-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2"/>
-                <path d="M16 3v4M8 3v4M3 10h18m-11 5 2 2 4-4"/>
-            </svg>
-        </x-stat-card>
 
-        <x-stat-card label="Aktivitas Bulan Ini" :value="number_format($stats['this_month'])" icon-background="bg-indigo-50" icon-color="text-indigo-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2"/>
-                <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/>
-            </svg>
-        </x-stat-card>
-    </section>
-
-    {{-- Pencarian dan Filter --}}
-    <section class="st-filter-panel rounded-xl mb-6 border border-slate-200 bg-white shadow-sm p-5">
         <form action="{{ route('operator.activity-logs.index') }}" method="GET">
             <div class="st-filter-grid st-filter-grid--activity">
                 <div>

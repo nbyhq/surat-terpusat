@@ -50,7 +50,7 @@
     };
 @endphp
 
-<article class="group relative isolate flex min-h-[164px] flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-5 pb-5 pt-5 text-center shadow-[0_8px_26px_-20px_rgba(15,23,42,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_38px_-22px_rgba(15,23,42,0.28)]">
+<article class="group st-stat-card relative isolate flex min-h-[132px] flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white px-4 pb-3 pt-3 text-center shadow-[0_8px_26px_-20px_rgba(15,23,42,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_18px_38px_-22px_rgba(15,23,42,0.28)]">
     {{-- Soft gradient surface and colored accent --}}
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br {{ $theme['wash'] }}"></div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r {{ $theme['accent'] }}"></div>
@@ -58,22 +58,22 @@
     <div aria-hidden="true" class="pointer-events-none absolute -bottom-12 -left-8 h-24 w-24 rounded-full {{ $theme['glow'] }} opacity-30 blur-2xl"></div>
 
     {{-- Label --}}
-    <div class="relative flex min-h-[18px] items-center justify-center gap-2">
+    <div class="relative flex min-h-[16px] items-center justify-center gap-1.5">
         <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full {{ $theme['dot'] }} shadow-[0_0_0_3px_rgba(148,163,184,0.10)]"></span>
-        <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+        <p class="text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
             {{ $label }}
         </p>
     </div>
 
     {{-- Main statistic --}}
-    <p class="relative mt-2 text-[2rem] font-bold leading-none tracking-[-0.045em] tabular-nums text-slate-900">
+    <p class="relative mt-1.5 text-[1.75rem] font-bold leading-none tracking-[-0.045em] tabular-nums text-slate-900">
         {{ $value }}
     </p>
 
-    <span aria-hidden="true" class="relative mt-3 h-[3px] w-9 rounded-full bg-gradient-to-r {{ $theme['line'] }} opacity-90"></span>
+    <span aria-hidden="true" class="relative mt-2 h-[2px] w-7 rounded-full bg-gradient-to-r {{ $theme['line'] }} opacity-90"></span>
 
     {{-- Icon badge --}}
-    <span aria-hidden="true" class="relative mt-3.5 flex h-11 w-11 items-center justify-center rounded-2xl {{ $iconBackground }} {{ $iconColor }} ring-4 ring-white/90 shadow-[0_7px_16px_-9px_rgba(15,23,42,0.45)] transition duration-300 group-hover:scale-105 group-hover:-rotate-3">
+    <span aria-hidden="true" class="relative mt-2.5 flex h-9 w-9 items-center justify-center rounded-xl {{ $iconBackground }} {{ $iconColor }} ring-2 ring-white/90 shadow-[0_5px_12px_-8px_rgba(15,23,42,0.4)] transition duration-300 group-hover:scale-105 group-hover:-rotate-3">
         {{ $slot }}
     </span>
 </article>
