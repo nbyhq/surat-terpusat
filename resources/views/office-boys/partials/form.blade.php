@@ -1,6 +1,18 @@
 @php
     $isEdit = $officeBoy->exists;
     $currentStatus = (string) old('is_active', (int) ($officeBoy->is_active ?? true));
+    $phoneInput = old('phone', $officeBoy->phone_national);
+    $phoneInput = preg_replace('/\D+/', '', (string) $phoneInput);
+
+    if (str_starts_with($phoneInput, '62')) {
+        $phoneInput = substr($phoneInput, 2);
+    }
+
+    if (str_starts_with($phoneInput, '0')) {
+        $phoneInput = substr($phoneInput, 1);
+    }
+
+    $phoneInput = substr($phoneInput, 0, 12);
 @endphp
 
 <form
@@ -45,18 +57,29 @@
             <label for="phone" class="mb-2 block text-sm font-medium text-slate-700">
                 Nomor Telepon
             </label>
-            <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value="{{ old('phone', $officeBoy->phone) }}"
-                maxlength="30"
-                autocomplete="tel"
-                inputmode="tel"
-                placeholder="Contoh: 081234567890"
-                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
-            >
-            {{-- <p class="mt-1 text-xs text-slate-400">Opsional. Gunakan angka, awalan +, spasi, atau tanda hubung.</p> --}}
+            <div class="flex w-full overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-600/10">
+                <span class="inline-flex shrink-0 items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700">
+                    +62
+                </span>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ $phoneInput }}"
+                    maxlength="12"
+                    minlength="9"
+                    pattern="8[0-9]{8,11}"
+                    autocomplete="tel-national"
+                    inputmode="numeric"
+                    data-indonesia-mobile-phone
+                    placeholder="81234567890"
+                    aria-describedby="phone-help"
+                    class="w-full min-w-0 border-0 bg-transparent px-4 py-3 text-sm outline-none ring-0 focus:border-0 focus:ring-0"
+                >
+            </div>
+            <p id="phone-help" class="mt-1.5 text-xs text-slate-400">
+                Masukkan 9–12 digit setelah +62. Maksimal 14 digit termasuk kode negara.
+            </p>
             @error('phone')
                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror

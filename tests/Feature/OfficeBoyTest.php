@@ -27,7 +27,7 @@ class OfficeBoyTest extends TestCase
     {
         return array_merge([
             'name' => 'OB Pengujian',
-            'phone' => '081234567890',
+            'phone' => '81234567890',
             'unit' => 'Gedung A Lantai 2',
             'is_active' => '1',
         ], $overrides);
@@ -80,7 +80,7 @@ class OfficeBoyTest extends TestCase
 
         $this->assertDatabaseHas('office_boys', [
             'name' => 'OB Pengujian',
-            'phone' => '081234567890',
+            'phone' => '+6281234567890',
             'unit' => 'Gedung A Lantai 2',
             'is_active' => true,
         ]);
@@ -120,6 +120,20 @@ class OfficeBoyTest extends TestCase
                 $this->officeBoyData(['phone' => 'nomor-telepon-tidak-valid'])
             )
             ->assertSessionHasErrors(['phone']);
+
+        // 12 national digits + country code 62 = 14 digits total: accepted.
+        $this->post(
+            route('operator.office-boys.store'),
+            $this->officeBoyData(['phone' => '812345678901'])
+        )->assertRedirect();
+
+        // 13 national digits + country code 62 = 15 digits total: rejected.
+        $this->from(route('operator.office-boys.create'))
+            ->post(
+                route('operator.office-boys.store'),
+                $this->officeBoyData(['phone' => '8123456789012'])
+            )
+            ->assertSessionHasErrors(['phone']);
     }
 
     public function test_operator_can_view_office_boy_detail_and_edit_form(): void
@@ -131,7 +145,7 @@ class OfficeBoyTest extends TestCase
         $this->get(route('operator.office-boys.show', $officeBoy))
             ->assertOk()
             ->assertSeeText('OB Pengujian')
-            ->assertSeeText('081234567890');
+            ->assertSeeText('+6281234567890');
 
         $this->get(route('operator.office-boys.edit', $officeBoy))
             ->assertOk()
@@ -149,7 +163,7 @@ class OfficeBoyTest extends TestCase
             route('operator.office-boys.update', $officeBoy),
             $this->officeBoyData([
                 'name' => 'OB Diperbarui',
-                'phone' => '+6281234567890',
+                'phone' => '81234567890',
                 'unit' => 'Gedung B Lantai 3',
                 'is_active' => '0',
             ])

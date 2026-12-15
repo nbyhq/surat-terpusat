@@ -135,3 +135,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Office Boy Indonesian mobile number input normalization
+document.addEventListener('input', (event) => {
+    const input = event.target.closest('[data-indonesia-mobile-phone]');
+
+    if (!input) return;
+
+    let digits = input.value.replace(/\D/g, '');
+
+    if (digits.startsWith('62')) {
+        digits = digits.slice(2);
+    }
+
+    if (digits.startsWith('0')) {
+        digits = digits.slice(1);
+    }
+
+    input.value = digits.slice(0, 12);
+});
