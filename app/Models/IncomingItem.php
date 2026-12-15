@@ -26,6 +26,7 @@ class IncomingItem extends Model
         'category',
         'title',
         'tracking_number',
+        'notes',
         'status',
         'created_by_user_id',
         'legacy_created_by_name',

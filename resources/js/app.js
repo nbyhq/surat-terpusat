@@ -136,12 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Office Boy Indonesian mobile number input normalization
-document.addEventListener('input', (event) => {
-    const input = event.target.closest('[data-indonesia-mobile-phone]');
-
-    if (!input) return;
-
+// Normalize Indonesian mobile numbers for Office Boy and Tenant PIC fields.
+const normalizeIndonesianMobileInput = (input) => {
     let digits = input.value.replace(/\D/g, '');
 
     if (digits.startsWith('62')) {
@@ -153,4 +149,18 @@ document.addEventListener('input', (event) => {
     }
 
     input.value = digits.slice(0, 12);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-indonesia-mobile-phone]').forEach((input) => {
+        normalizeIndonesianMobileInput(input);
+    });
+});
+
+document.addEventListener('input', (event) => {
+    const input = event.target.closest('[data-indonesia-mobile-phone]');
+
+    if (!input) return;
+
+    normalizeIndonesianMobileInput(input);
 });

@@ -5,23 +5,47 @@ namespace App\Http\Controllers;
 use App\Models\ActivityLog;
 use App\Models\Tenant;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class TenantController extends Controller
 {
     public function index(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
+        $phoneSearchDigits = preg_replace('/\D+/', '', $search) ?? '';
+
+        if (str_starts_with($phoneSearchDigits, '62')) {
+            $phoneSearchDigits = substr($phoneSearchDigits, 2);
+        }
+
+        if (str_starts_with($phoneSearchDigits, '0')) {
+            $phoneSearchDigits = substr($phoneSearchDigits, 1);
+        }
+
+        $phoneSearchTerms = $phoneSearchDigits === ''
+            ? []
+            : array_unique([
+                $phoneSearchDigits,
+                '0' . $phoneSearchDigits,
+                '62' . $phoneSearchDigits,
+                '+62' . $phoneSearchDigits,
+            ]);
+
         $status = (string) $request->query('status', '');
 
         $query = Tenant::query()->withCount('incomingItems');
 
         if ($search !== '') {
-            $query->where(function ($builder) use ($search) {
+            $query->where(function ($builder) use ($search, $phoneSearchTerms) {
                 $builder->where('name', 'like', "%{$search}%")
                     ->orWhere('location', 'like', "%{$search}%")
                     ->orWhere('pic_name', 'like', "%{$search}%")
                     ->orWhere('pic_whatsapp', 'like', "%{$search}%")
                     ->orWhere('pic_email', 'like', "%{$search}%");
+
+                foreach ($phoneSearchTerms as $phoneSearchTerm) {
+                    $builder->orWhere('pic_whatsapp', 'like', "%{$phoneSearchTerm}%");
+                }
             });
         }
 
@@ -64,6 +88,7 @@ class TenantController extends Controller
 
     public function store(Request $request)
     {
+        $this->normalizePicWhatsapp($request);
         $data = $request->validate($this->validationRules());
 
         $tenant = Tenant::create($data);
@@ -93,6 +118,7 @@ class TenantController extends Controller
 
     public function update(Request $request, Tenant $tenant)
     {
+        $this->normalizePicWhatsapp($request);
         $data = $request->validate($this->validationRules());
 
         $tenant->update($data);
@@ -115,13 +141,52 @@ class TenantController extends Controller
             ->with('success', 'Data tenant berhasil dihapus.');
     }
 
+    /**
+     * Normalize WhatsApp input to +62 followed by at most 12 national digits.
+     * Accepts local (08...), national (8...), and international (+628...) input.
+     */
+    private function normalizePicWhatsapp(Request $request): void
+    {
+        $raw = trim((string) $request->input('pic_whatsapp', ''));
+
+        if ($raw === '') {
+            $request->merge(['pic_whatsapp' => null]);
+            return;
+        }
+
+        if (! preg_match('/^\\+?[0-9]+$/', $raw)
+            || (str_starts_with($raw, '+') && ! str_starts_with($raw, '+62'))) {
+            throw ValidationException::withMessages([
+                'pic_whatsapp' => 'Nomor WhatsApp hanya boleh berisi angka dan awalan +62.',
+            ]);
+        }
+
+        $digits = ltrim($raw, '+');
+
+        if (str_starts_with($digits, '62')) {
+            $digits = substr($digits, 2);
+        }
+
+        if (str_starts_with($digits, '0')) {
+            $digits = substr($digits, 1);
+        }
+
+        if (! preg_match('/^[1-9][0-9]{0,11}$/', $digits)) {
+            throw ValidationException::withMessages([
+                'pic_whatsapp' => 'Nomor WhatsApp maksimal 12 digit setelah kode negara +62.',
+            ]);
+        }
+
+        $request->merge(['pic_whatsapp' => '+62' . $digits]);
+    }
+
     private function validationRules(): array
     {
         return [
             'name' => ['required', 'string', 'max:150'],
             'location' => ['required', 'string', 'max:150'],
             'pic_name' => ['required', 'string', 'max:150'],
-            'pic_whatsapp' => ['nullable', 'string', 'max:20'],
+            'pic_whatsapp' => ['nullable', 'string', 'max:15', 'regex:/^\+62[1-9][0-9]{0,11}$/'],
             'pic_email' => ['nullable', 'email', 'max:255'],
             'is_active' => ['required', 'boolean'],
         ];

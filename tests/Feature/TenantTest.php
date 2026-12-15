@@ -197,4 +197,65 @@ class TenantTest extends TestCase
             'subject_id' => $tenant->id,
         ]);
     }
+
+
+    public function test_tenant_whatsapp_is_normalized_to_indonesia_country_code_and_displayed(): void
+    {
+        $this->loginOperator();
+
+        $response = $this->post(
+            route('operator.tenants.store'),
+            $this->tenantData(['pic_whatsapp' => '081234567890'])
+        );
+
+        $tenant = Tenant::where('name', 'Tenant Pengujian')->firstOrFail();
+
+        $response->assertRedirect(route('operator.tenants.show', $tenant));
+
+        $this->assertDatabaseHas('tenants', [
+            'id' => $tenant->id,
+            'pic_whatsapp' => '+6281234567890',
+        ]);
+
+        $this->assertSame('+62 81234567890', $tenant->pic_whatsapp);
+
+        $this->get(route('operator.tenants.index'))
+            ->assertOk()
+            ->assertSeeText('+62 81234567890');
+    }
+
+    public function test_tenant_whatsapp_allows_at_most_12_digits_after_country_code(): void
+    {
+        $this->loginOperator();
+
+        // +62 plus 12 national digits = 14 digits in total (excluding the + sign).
+        $this->post(
+            route('operator.tenants.store'),
+            $this->tenantData(['pic_whatsapp' => '812345678901'])
+        )->assertRedirect();
+
+        $this->assertDatabaseHas('tenants', [
+            'pic_whatsapp' => '+62812345678901',
+        ]);
+
+        // A 13th national digit would exceed the application's 14-digit limit.
+        $this->from(route('operator.tenants.create'))
+            ->post(
+                route('operator.tenants.store'),
+                $this->tenantData(['pic_whatsapp' => '8123456789012'])
+            )
+            ->assertSessionHasErrors(['pic_whatsapp']);
+    }
+
+    public function test_tenant_whatsapp_form_has_fixed_indonesia_prefix_and_numeric_limit(): void
+    {
+        $this->loginOperator();
+
+        $this->get(route('operator.tenants.create'))
+            ->assertOk()
+            ->assertSeeText('+62')
+            ->assertSee('data-indonesia-mobile-phone', false)
+            ->assertSee('maxlength="12"', false);
+    }
+
 }

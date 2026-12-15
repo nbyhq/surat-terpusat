@@ -24,7 +24,7 @@
     @endif
 
     <form action="{{ route('operator.incoming-items.store') }}"
-        method="POST" class="space-y-5">
+        method="POST" class="st-incoming-create-form space-y-3">
 
         @csrf
 
@@ -197,6 +197,27 @@
                     @enderror
                 </div>
 
+                {{-- Catatan tambahan --}}
+                <div class="sm:col-span-2">
+                    <label for="notes" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                        Catatan <span class="font-normal text-slate-400">(Opsional)</span>
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Tambahkan informasi atau instruksi khusus terkait kiriman..."
+                        class="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    >{{ old('notes') }}</textarea>
+
+                    @error('notes')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                    <p class="mt-1 text-[11px] text-slate-400">Maksimal 1.000 karakter.</p>
+                </div>
+
             </div>
         </section>
 
@@ -213,10 +234,10 @@
                 </p>
             </div>
 
-            <div class="grid items-start gap-3 p-4 sm:grid-cols-12">
+            <div class="st-incoming-create-recipient-grid grid grid-cols-1 items-end gap-3 p-4 lg:grid-cols-12">
 
                 {{-- Jenis penerima --}}
-                <div class="sm:col-span-4">
+                <div class="lg:col-span-3">
                     <label for="recipient_type" class="mb-1.5 block text-xs font-semibold text-slate-700">
                         Tujuan Kiriman <span class="text-red-500">*</span>
                     </label>
@@ -247,7 +268,7 @@
 
                 {{-- Pegawai --}}
                 <div
-                    class="sm:col-span-8"
+                    class="lg:col-span-6"
                     data-recipient-section="employee"
                     @if (old('recipient_type', 'employee') !== 'employee') hidden @endif
                 >
@@ -285,10 +306,6 @@
                         <p class="mt-1 text-xs text-amber-700">
                             Belum tersedia pegawai aktif. Periksa sinkronisasi ERP.
                         </p>
-                    @else
-                        <p class="mt-1 text-xs text-slate-400">
-                            Data pegawai dikelola melalui ERP.
-                        </p>
                     @endif
 
                     @error('employee_nipeg')
@@ -298,7 +315,7 @@
 
                 {{-- Tenant --}}
                 <div
-                    class="sm:col-span-8"
+                    class="lg:col-span-6"
                     data-recipient-section="tenant"
                     @if (old('recipient_type', 'employee') !== 'tenant') hidden @endif
                 >
@@ -336,10 +353,6 @@
                         <p class="mt-1 text-xs text-amber-700">
                             Belum tersedia tenant aktif. Periksa Data Tenant.
                         </p>
-                    @else
-                        <p class="mt-1 text-xs text-slate-400">
-                            Kontak penerima diambil dari data PIC tenant.
-                        </p>
                     @endif
 
                     @error('tenant_id')
@@ -347,11 +360,27 @@
                     @enderror
                 </div>
 
+            <div class="st-incoming-create-actions lg:col-span-3">
+                <a href="{{ route('operator.incoming-items.index') }}"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                    Batal
+                </a>
+
+                <button type="submit"
+                    class="inline-flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/20">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                    Simpan Kiriman
+                </button>
+            </div>
+
             </div>
         </section>
 
         {{-- Informasi status --}}
-        <section class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-3">
+        <section class="st-incoming-create-status flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-3">
             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1.8">
@@ -370,22 +399,5 @@
                 </p>
             </div>
         </section>
-
-        {{-- Actions --}}
-        <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-3 sm:flex-row sm:justify-end">
-            <a href="{{ route('operator.incoming-items.index') }}"
-                class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
-                Batal
-            </a>
-
-            <button type="submit"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/20">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-                Simpan Kiriman
-            </button>
-        </div>
 
     </form>

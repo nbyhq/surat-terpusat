@@ -845,3 +845,207 @@ main.ui-page-frame {
 .st-data-table tbody td.st-status-cell {
     text-align: center !important;
 }
+
+
+/* INCOMING ITEM CREATE: compact desktop form */
+.st-incoming-create-page {
+    gap: 12px !important;
+}
+
+.st-incoming-create-page > section:first-child {
+    gap: 12px !important;
+}
+
+.st-incoming-create-page > section:first-child h1 {
+    font-size: 25px !important;
+    line-height: 1.15 !important;
+}
+
+.st-incoming-create-page > section:first-child p {
+    margin-top: 4px !important;
+}
+
+.st-incoming-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+}
+
+.st-incoming-create-form > section {
+    border-radius: 12px !important;
+}
+
+.st-incoming-create-form > section > .border-b {
+    min-height: 0 !important;
+    padding: 8px 16px !important;
+}
+
+.st-incoming-create-form > section > .grid {
+    gap: 8px 12px !important;
+    padding: 10px 14px !important;
+}
+
+.st-incoming-create-form label {
+    margin-bottom: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+}
+
+.st-incoming-create-form input:not([type="hidden"]),
+.st-incoming-create-form select {
+    min-height: 36px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    font-size: 12px !important;
+}
+
+.st-incoming-create-form textarea#notes {
+    display: block;
+    min-height: 48px !important;
+    height: 52px;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status {
+    gap: 9px !important;
+    padding: 8px 11px !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status > div:first-child {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status p {
+    margin-top: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+.st-incoming-create-form > div:last-child {
+    padding-top: 8px !important;
+}
+
+.st-incoming-create-form > div:last-child a,
+.st-incoming-create-form > div:last-child button {
+    min-height: 36px !important;
+    padding: 8px 17px !important;
+    font-size: 12px !important;
+}
+
+/* Fit the complete form within a typical desktop viewport without hiding content. */
+@media (min-width: 1024px) and (min-height: 820px) {
+    main.ui-page-frame:has(.st-incoming-create-page) {
+        padding-top: 10px !important;
+        padding-bottom: 12px !important;
+    }
+
+    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
+        gap: 0 !important;
+    }
+
+    .st-incoming-create-page {
+        gap: 10px !important;
+    }
+}
+
+/* On shorter screens and mobile, keep natural scrolling instead of clipping form fields. */
+@media (max-width: 1023px), (max-height: 819px) {
+    .st-incoming-create-form textarea#notes {
+        min-height: 58px !important;
+        height: 58px;
+    }
+}
+
+
+/* INCOMING ITEM CREATE: submit actions inline with recipient selector */
+.st-incoming-create-page {
+    gap: 9px !important;
+}
+
+.st-incoming-create-form {
+    gap: 9px !important;
+}
+
+.st-incoming-create-form > section > .border-b {
+    padding: 9px 16px !important;
+}
+
+.st-incoming-create-form > section > .grid {
+    gap: 9px 13px !important;
+    padding: 11px 15px !important;
+}
+
+.st-incoming-create-form input:not([type="hidden"]),
+.st-incoming-create-form select {
+    min-height: 40px !important;
+}
+
+.st-incoming-create-form textarea#notes {
+    min-height: 76px !important;
+    height: 76px !important;
+    padding: 9px 11px !important;
+    line-height: 1.4 !important;
+}
+
+.st-incoming-create-recipient-grid {
+    align-items: end !important;
+}
+
+.st-incoming-create-actions {
+    display: flex;
+    min-width: 0;
+    align-items: end;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.st-incoming-create-actions > a,
+.st-incoming-create-actions > button {
+    min-height: 40px !important;
+    white-space: nowrap;
+    font-size: 12px !important;
+}
+
+.st-incoming-create-actions > a {
+    flex: 0 0 auto;
+}
+
+.st-incoming-create-actions > button {
+    flex: 1 1 auto;
+}
+
+@media (min-width: 1024px) {
+    main.ui-page-frame:has(.st-incoming-create-page) {
+        padding-top: 10px !important;
+        padding-bottom: 14px !important;
+    }
+
+    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
+        gap: 0 !important;
+    }
+
+    .st-incoming-create-page > section:first-child {
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    .st-incoming-create-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 639px) {
+    .st-incoming-create-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+
+    .st-incoming-create-form textarea#notes {
+        min-height: 76px !important;
+        height: 76px !important;
+    }
+}
