@@ -1,3 +1,4 @@
+import Chart from 'chart.js/auto';
 document.addEventListener('DOMContentLoaded', () => {
     // Sidebar mobile
     const sidebar = document.getElementById('app-sidebar');
@@ -135,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+<<<<<<< Updated upstream
 
 // Normalize Indonesian mobile numbers for Office Boy and Tenant PIC fields.
 const normalizeIndonesianMobileInput = (input) => {
@@ -164,3 +166,6 @@ document.addEventListener('input', (event) => {
 
     normalizeIndonesianMobileInput(input);
 });
+=======
+document.querySelectorAll('canvas[data-chart]').forEach((c) => new Chart(c, JSON.parse(c.dataset.chart)));
+>>>>>>> Stashed changes

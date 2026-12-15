@@ -22,6 +22,7 @@
         $isOfficeBoy = request()->routeIs('operator.office-boys.*');
         $isMasterData = $isTenant || $isOfficeBoy;
         $isActivity = request()->routeIs('operator.activity-logs.*');
+        $isReport = request()->routeIs('operator.reports.*');
     @endphp
 
     <header class="sticky top-0 z-40 shrink-0 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_rgba(15,23,42,0.03)] backdrop-blur">
@@ -103,6 +104,18 @@
                     </svg>
                     Aktivitas
                 </a>
+
+                <a
+                    href="{{ route('operator.reports.index') }}"
+                    @if ($isReport) aria-current="page" @endif
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isReport ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+                    <svg class="h-4 w-4 shrink-0 {{ $isReport ? 'text-blue-700' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9L14 3.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 3.5V9h5.5M8.5 13h7m-7 3.5h4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Laporan
+                </a>
             </nav>
 
             {{-- User and responsive menu --}}
@@ -179,6 +192,13 @@
                         <a href="{{ route('operator.activity-logs.index') }}" @if ($isActivity) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isActivity ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Activity Log
+                        </a>
+                        <a href="{{ route('operator.reports.index') }}" @if ($isReport) aria-current="page" @endif class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold {{ $isReport ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9L14 3.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 3.5V9h5.5M8.5 13h7m-7 3.5h4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Laporan
                         </a>
                         <div class="my-2 border-t border-slate-100"></div>
                         <div class="flex items-center gap-3 px-3 py-2 sm:hidden">
