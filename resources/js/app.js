@@ -135,3 +135,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Normalize Indonesian mobile numbers for Office Boy and Tenant PIC fields.
+const normalizeIndonesianMobileInput = (input) => {
+    let digits = input.value.replace(/\D/g, '');
+
+    if (digits.startsWith('62')) {
+        digits = digits.slice(2);
+    }
+
+    if (digits.startsWith('0')) {
+        digits = digits.slice(1);
+    }
+
+    input.value = digits.slice(0, 12);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-indonesia-mobile-phone]').forEach((input) => {
+        normalizeIndonesianMobileInput(input);
+    });
+});
+
+document.addEventListener('input', (event) => {
+    const input = event.target.closest('[data-indonesia-mobile-phone]');
+
+    if (!input) return;
+
+    normalizeIndonesianMobileInput(input);
+});

@@ -5,7 +5,7 @@
 
 @section('content')
 
-<div class="st-page-shell">
+<div class="st-page-shell st-incoming-create-page">
 
     {{-- Header --}}
     <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

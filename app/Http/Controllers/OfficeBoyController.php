@@ -16,10 +16,23 @@ class OfficeBoyController extends Controller
         $query = OfficeBoy::query();
 
         if ($search !== '') {
-            $query->where(function ($builder) use ($search) {
+            $phoneSearch = preg_replace('/\D+/', '', $search);
+
+            if (str_starts_with($phoneSearch, '62')) {
+                $phoneSearch = substr($phoneSearch, 2);
+            }
+
+            if (str_starts_with($phoneSearch, '0')) {
+                $phoneSearch = substr($phoneSearch, 1);
+            }
+
+            $query->where(function ($builder) use ($search, $phoneSearch) {
                 $builder->where('name', 'like', "%{$search}%")
-                    ->orWhere('phone', 'like', "%{$search}%")
                     ->orWhere('unit', 'like', "%{$search}%");
+
+                if (str_starts_with($phoneSearch, '8')) {
+                    $builder->orWhere('phone', 'like', "%{$phoneSearch}%");
+                }
             });
         }
 
@@ -123,7 +136,7 @@ class OfficeBoyController extends Controller
     {
         return [
             'name' => ['required', 'string', 'max:150'],
-            'phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s().-]{6,28}$/'],
+            'phone' => ['nullable', 'string', 'max:12', 'regex:/^8[0-9]{8,11}$/'],
             'unit' => ['nullable', 'string', 'max:150'],
             'is_active' => ['required', 'boolean'],
         ];

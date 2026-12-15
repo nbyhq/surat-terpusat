@@ -53,7 +53,7 @@
                             name="search"
                             value="{{ $filters['search'] }}"
                             maxlength="100"
-                            placeholder="Nama OB atau lantai/unit..."
+                            placeholder="Nama, nomor telepon, atau lantai/unit..."
                             class="st-search-input w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10">
                     </div>
                 </div>
@@ -99,10 +99,11 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="st-data-table w-full min-w-[750px] text-left text-sm">
+            <table class="st-data-table w-full min-w-[900px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-6 py-4 font-semibold">Nama OB</th>
+                        <th class="px-6 py-4 font-semibold">Nomor Telepon</th>
                         <th class="px-6 py-4 font-semibold">Lantai / Unit</th>
                         <th class="px-6 py-4 font-semibold">Status</th>
                         <th class="px-6 py-4 text-right font-semibold">Aksi</th>
@@ -114,6 +115,10 @@
                         <tr class="transition hover:bg-slate-50/70">
                             <td class="px-6 py-4">
                                 <p class="font-semibold text-slate-900">{{ $officeBoy->name }}</p>
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-slate-600">
+                                {{ $officeBoy->phone_international ?: '—' }}
                             </td>
 
                             <td class="px-6 py-4 text-slate-600">
@@ -167,7 +172,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-6 py-14 text-center">
+                            <td colspan="5" class="px-6 py-14 text-center">
                                 <p class="font-semibold text-slate-700">Data OB belum tersedia</p>
                                 <p class="mt-1 text-sm text-slate-500">
                                     Tambahkan data Office Boy untuk mulai mengelolanya.

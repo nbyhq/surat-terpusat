@@ -83,16 +83,33 @@
             <label for="pic_whatsapp" class="mb-2 block text-sm font-medium text-slate-700">
                 Nomor WhatsApp PIC
             </label>
-            <input
-                type="text"
-                id="pic_whatsapp"
-                name="pic_whatsapp"
-                value="{{ old('pic_whatsapp', $tenant->pic_whatsapp) }}"
-                maxlength="20"
-                inputmode="tel"
-                placeholder="Contoh: 081234567890"
-                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10"
-            >
+            @php
+                $whatsappRaw = old('pic_whatsapp', $tenant->pic_whatsapp);
+                $whatsappDigits = preg_replace('/\D+/', '', (string) $whatsappRaw);
+                if (str_starts_with($whatsappDigits, '62')) {
+                    $whatsappDigits = substr($whatsappDigits, 2);
+                }
+                if (str_starts_with($whatsappDigits, '0')) {
+                    $whatsappDigits = substr($whatsappDigits, 1);
+                }
+                $whatsappDigits = substr($whatsappDigits, 0, 12);
+            @endphp
+            <div class="flex w-full min-w-0 items-stretch overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-600/10">
+                <span aria-hidden="true" class="inline-flex shrink-0 select-none items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-600">+62</span>
+                <input
+                    type="tel"
+                    id="pic_whatsapp"
+                    name="pic_whatsapp"
+                    value="{{ $whatsappDigits }}"
+                    maxlength="12"
+                    autocomplete="tel-national"
+                    inputmode="numeric"
+                    pattern="[0-9]{1,12}"
+                    data-indonesia-mobile-phone
+                    placeholder="81234567890"
+                    class="block min-w-0 w-full flex-1 border-0 bg-transparent px-4 py-3 text-sm outline-none focus:ring-0"
+                >
+            </div>
             @error('pic_whatsapp')
                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror

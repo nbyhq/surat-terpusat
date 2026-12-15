@@ -147,6 +147,8 @@ class IncomingItemController extends Controller
                 'max:100',
             ],
 
+            'notes' => ['nullable', 'string', 'max:1000'],
+
             'return_to' => [
                 'nullable',
                 Rule::in(['dashboard', 'create']),
@@ -201,6 +203,7 @@ class IncomingItemController extends Controller
                 'category' => $validated['category'],
                 'title' => $validated['title'],
                 'tracking_number' => $validated['tracking_number'] ?? null,
+                'notes' => filled($validated['notes'] ?? null) ? trim($validated['notes']) : null,
                 'status' => 'pending',
                 'created_by_user_id' => auth()->id(),
                 'recorded_at' => now(),

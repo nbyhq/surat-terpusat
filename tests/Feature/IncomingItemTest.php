@@ -63,7 +63,9 @@ class IncomingItemTest extends TestCase
             ->assertOk()
             ->assertSee('Penerimaan Surat & Paket')
             ->assertSee('Pegawai Pengujian')
-            ->assertSee('Tenant Pengujian');
+            ->assertSee('Tenant Pengujian')
+            ->assertSee('Catatan')
+            ->assertSee('name="notes"', false);
     }
 
     public function test_guest_cannot_open_input_form(): void
@@ -89,6 +91,7 @@ class IncomingItemTest extends TestCase
                 'category' => 'official',
                 'title' => 'Surat Undangan Rapat',
                 'tracking_number' => 'TEST-RESI-001',
+                'notes' => 'Titipkan di resepsionis lantai 1.',
             ])
             ->assertRedirect(route('operator.incoming-items.create'))
             ->assertSessionHas('status');
@@ -100,6 +103,7 @@ class IncomingItemTest extends TestCase
             'category' => 'official',
             'status' => 'pending',
             'tracking_number' => 'TEST-RESI-001',
+            'notes' => 'Titipkan di resepsionis lantai 1.',
         ]);
 
         $this->assertDatabaseHas('activity_logs', [
@@ -187,6 +191,27 @@ class IncomingItemTest extends TestCase
         ]);
     }
 
+
+    public function test_incoming_item_notes_are_optional_and_limited_to_1000_characters(): void
+    {
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+
+        $this->actingAs($operator)
+            ->post(route('operator.incoming-items.store'), [
+                'arrived_at' => now()->format('Y-m-d\TH:i'),
+                'sender_name' => 'PT Pos Indonesia',
+                'recipient_type' => 'employee',
+                'employee_nipeg' => $employee->nipeg,
+                'item_type' => 'letter',
+                'category' => 'official',
+                'title' => 'Surat dengan catatan terlalu panjang',
+                'notes' => str_repeat('a', 1001),
+            ])
+            ->assertSessionHasErrors(['notes']);
+
+        $this->assertSame(0, IncomingItem::count());
+    }
 
     public function test_incoming_item_requires_sender_and_title(): void
     {
