@@ -6,6 +6,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingItemController;
 use App\Http\Controllers\OfficeBoyController;
 use App\Http\Controllers\PickupController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportPageController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +53,14 @@ Route::middleware('auth')
         Route::get('/activity-logs', [ActivityLogController::class, 'index'])
             ->name('activity-logs.index');
 
+        Route::get('/reports', [ReportPageController::class, 'index'])->name('reports.index');
+        Route::get('/reports/documents', [ReportPageController::class, 'documents'])->name('reports.documents');
+        Route::get('/reports/units', [ReportPageController::class, 'units'])->name('reports.units');
+        Route::get('/reports/preview', [ReportPageController::class, 'preview'])->name('reports.preview');
+
+        Route::get('/reports/export', [ReportController::class, 'export'])
+            ->name('reports.export');
+
         Route::get('/handovers', [PickupController::class, 'index'])
             ->name('handovers.index');
 
@@ -63,3 +73,5 @@ Route::middleware('auth')
         Route::get('/pickup-records/{pickupRecord}/photo', [PickupController::class, 'photo'])
             ->name('pickup-records.photo');
     });
+
+
