@@ -8,7 +8,7 @@
 <div class="st-page-shell">
 
     {{-- Header --}}
-    <section class="st-page-header">
+    <section class="st-page-header st-report-like-header">
         <div class="st-page-heading">
             <p class="st-page-eyebrow">
                 MASTER DATA

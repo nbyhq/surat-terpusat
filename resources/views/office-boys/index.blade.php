@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="st-page-shell">
-    <section class="st-page-header">
+    <section class="st-page-header st-report-like-header">
         <div class="st-page-heading">
             <p class="st-page-eyebrow">MASTER DATA</p>
             <h1 class="st-page-title">Data Office Boy</h1>

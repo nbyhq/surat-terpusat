@@ -92,9 +92,21 @@ class IncomingItemController extends Controller
 
     public function create(): View
     {
+        $employees = Employee::active()
+            ->orderBy('name')
+            ->get(['nipeg', 'name', 'division']);
+
+        $divisions = $employees
+            ->pluck('division')
+            ->map(fn ($division) => trim((string) $division))
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+
         return view('incoming-items.create', [
-            // Hanya kolom yang dipakai form. Tambahkan kolom di sini bila form butuh lebih.
-            'employees' => Employee::active()->orderBy('name')->get(['nipeg', 'name']),
+            'employees' => $employees,
+            'divisions' => $divisions,
             'tenants' => Tenant::query()
                 ->where('is_active', true)
                 ->orderBy('name')
