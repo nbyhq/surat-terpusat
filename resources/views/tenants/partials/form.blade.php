@@ -94,8 +94,8 @@
                 }
                 $whatsappDigits = substr($whatsappDigits, 0, 12);
             @endphp
-            <div class="flex w-full min-w-0 items-stretch overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-600/10">
-                <span aria-hidden="true" class="inline-flex shrink-0 select-none items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-600">+62</span>
+            <div class="st-phone-field">
+                <span aria-hidden="true" class="st-phone-field__prefix">+62</span>
                 <input
                     type="tel"
                     id="pic_whatsapp"
@@ -107,7 +107,7 @@
                     pattern="[0-9]{1,12}"
                     data-indonesia-mobile-phone
                     placeholder="81234567890"
-                    class="block min-w-0 w-full flex-1 border-0 bg-transparent px-4 py-3 text-sm outline-none focus:ring-0"
+                    class="st-phone-field__input"
                 >
             </div>
             @error('pic_whatsapp')

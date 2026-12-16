@@ -57,8 +57,8 @@
             <label for="phone" class="mb-2 block text-sm font-medium text-slate-700">
                 Nomor Telepon
             </label>
-            <div class="flex w-full overflow-hidden rounded-xl border border-slate-300 bg-white transition focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-600/10">
-                <span class="inline-flex shrink-0 items-center border-r border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-700">
+            <div class="st-phone-field">
+                <span class="st-phone-field__prefix">
                     +62
                 </span>
                 <input
@@ -74,7 +74,7 @@
                     data-indonesia-mobile-phone
                     placeholder="81234567890"
                     aria-describedby="phone-help"
-                    class="w-full min-w-0 border-0 bg-transparent px-4 py-3 text-sm outline-none ring-0 focus:border-0 focus:ring-0"
+                    class="st-phone-field__input"
                 >
             </div>
             <p id="phone-help" class="mt-1.5 text-xs text-slate-400">

@@ -236,6 +236,26 @@
 
             <div class="st-incoming-create-recipient-grid grid grid-cols-1 items-end gap-3 p-4 lg:grid-cols-12">
 
+                @php
+                    $oldEmployee = $employees->firstWhere(
+                        'nipeg',
+                        old('employee_nipeg')
+                    );
+
+                    $oldEmployeeDivision = $oldEmployee?->division;
+
+                    $oldDivisionFilter = $oldEmployee
+                        ? (filled($oldEmployeeDivision)
+                            ? trim($oldEmployeeDivision)
+                            : '__NO_DIVISION__')
+                        : '';
+
+                    $hasEmployeesWithoutDivision = $employees->contains(
+                        fn ($employee) => blank($employee->division)
+                    );
+                @endphp
+
+
                 {{-- Jenis penerima --}}
                 <div class="lg:col-span-3">
                     <label for="recipient_type" class="mb-1.5 block text-xs font-semibold text-slate-700">
@@ -266,9 +286,62 @@
                     </div>
                 </div>
 
+
+                {{-- Filter Divisi Pegawai --}}
+                <div
+                    class="lg:col-span-3"
+                    data-recipient-section="employee"
+                    @if (old('recipient_type', 'employee') !== 'employee') hidden @endif
+                >
+                    <label for="employee_division" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                        Pilih Divisi <span class="text-red-500">*</span>
+                    </label>
+
+                    <div class="relative">
+                        <select
+                            id="employee_division"
+                            data-employee-division-filter
+                            @if (old('recipient_type', 'employee') !== 'employee') disabled @endif
+                            class="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        >
+                            <option value="">Pilih divisi</option>
+
+                            @foreach ($divisions as $division)
+                                <option
+                                    value="{{ $division }}"
+                                    @selected($oldDivisionFilter === $division)
+                                >
+                                    {{ $division }}
+                                </option>
+                            @endforeach
+
+                            @if ($hasEmployeesWithoutDivision)
+                                <option
+                                    value="__NO_DIVISION__"
+                                    @selected($oldDivisionFilter === '__NO_DIVISION__')
+                                >
+                                    Tanpa Divisi
+                                </option>
+                            @endif
+                        </select>
+
+                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m7 10 5 5 5-5"/>
+                        </svg>
+                    </div>
+
+                    @if ($divisions->isEmpty() && ! $hasEmployeesWithoutDivision && $employees->isNotEmpty())
+                        <p class="mt-1 text-xs text-amber-700">
+                            Data divisi pegawai belum tersedia dari ERP.
+                        </p>
+                    @endif
+                </div>
+
                 {{-- Pegawai --}}
                 <div
-                    class="lg:col-span-6"
+                    class="lg:col-span-3"
                     data-recipient-section="employee"
                     @if (old('recipient_type', 'employee') !== 'employee') hidden @endif
                 >
@@ -288,6 +361,7 @@
                             @foreach ($employees as $employee)
                                 <option
                                     value="{{ $employee->nipeg }}"
+                                    data-division="{{ filled($employee->division) ? trim($employee->division) : '__NO_DIVISION__' }}"
                                     @selected(old('employee_nipeg') === $employee->nipeg)
                                 >
                                     {{ $employee->name }} — {{ $employee->nipeg }}
@@ -390,10 +464,10 @@
             </div>
 
             <div>
-                <p class="text-sm font-semibold text-blue-900">
+                <p class="text-base font-semibold text-blue-900">
                     Status awal: Belum Diambil
                 </p>
-                <p class="mt-1 text-sm leading-5 text-blue-800">
+                <p class="mt-1 text-base leading-6 text-blue-800">
                     Setelah data disimpan, surat atau paket akan tercatat di halaman Monitoring.
                     Status hanya berubah setelah proses serah terima dengan verifikasi foto dikonfirmasi.
                 </p>

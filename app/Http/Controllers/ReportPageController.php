@@ -13,10 +13,10 @@ use Illuminate\View\View;
 class ReportPageController extends Controller
 {
     private const TYPES = [
-        'letter.official' => ['Surat Dinas', '#134aa8'],
-        'package.official' => ['Paket Dinas', '#06cfcb'],
-        'letter.non_official' => ['Surat Non Dinas', '#f9a13e'],
-        'package.non_official' => ['Paket Non Dinas', '#bb3b3d'],
+        'letter.official' => ['Surat Dinas', 'rgb(52, 120, 246)'],
+        'package.official' => ['Paket Dinas', 'rgb(20, 184, 166)'],
+        'letter.non_official' => ['Surat Non Dinas', 'rgb(245, 178, 66)'],
+        'package.non_official' => ['Paket Non Dinas', 'rgb(240, 107, 122)'],
     ];
 
     public function index(Request $request): View
@@ -32,7 +32,7 @@ class ReportPageController extends Controller
     {
         $data = $this->data($request, false);
         $chart = [
-            'type' => 'pie',
+            'type' => 'doughnut',
             'data' => [
                 'labels' => array_column(self::TYPES, 0),
                 'datasets' => [[

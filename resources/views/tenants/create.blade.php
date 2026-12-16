@@ -6,13 +6,20 @@
 @section('content')
     <div class="st-page-shell">
 
-    <div class="mb-7">
-        <p class="mb-2 text-sm font-semibold tracking-wide text-blue-700">MASTER DATA</p>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Tambah Tenant</h1>
-        <p class="mt-2 text-sm text-slate-500">
-            Tambahkan tenant baru beserta informasi penanggung jawabnya.
-        </p>
-    </div>
+    <section class="st-page-header st-page-header--form">
+        <div class="st-page-heading">
+            <p class="st-page-eyebrow">MASTER DATA</p>
+            <h1 class="st-page-title">Tambah Tenant</h1>
+            <p class="st-page-description">Tambahkan tenant baru beserta informasi penanggung jawabnya.</p>
+        </div>
+
+        <a href="{{ route('operator.tenants.index') }}" class="st-page-header-action">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M19 12H5m7 7-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Kembali ke Data Tenant
+        </a>
+    </section>
 
     @include('tenants.partials.alerts')
     @include('tenants.partials.form', ['tenant' => $tenant])
