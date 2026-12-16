@@ -1,0 +1,417 @@
+@import 'tailwindcss';
+@import './design-system.css';
+@import './ui-consistency.css';
+@import './search-fields.css';
+@import './login.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand-navy: #17345B;
+    --color-brand-primary: #2864E8;
+    --color-brand-soft: #EEF4FF;
+    --color-brand-canvas: #F6F8FC;
+}
+
+@layer base {
+    html {
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        min-width: 320px;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* SURAT-TERPUSAT PROFESSIONAL UI — START */
+:root {
+    --st-brand: #2864e8;
+    --st-brand-hover: #1d4fc0;
+    --st-brand-soft: #edf3ff;
+    --st-ink: #172338;
+    --st-body: #334155;
+    --st-muted: #64748b;
+    --st-subtle: #94a3b8;
+    --st-border: #e2e8f0;
+    --st-border-strong: #cbd5e1;
+    --st-canvas: #f4f7fb;
+    --st-surface: #ffffff;
+    --st-success: #16865b;
+    --st-success-soft: #eaf8f1;
+    --st-warning: #a86612;
+    --st-warning-soft: #fff6e8;
+    --st-danger: #c43d4b;
+    --st-danger-soft: #fff0f1;
+    --st-radius-card: 14px;
+    --st-radius-control: 10px;
+    --st-shadow-card: 0 1px 2px rgb(15 23 42 / 4%), 0 6px 18px rgb(15 23 42 / 3%);
+    --st-content-width: 1440px;
+}
+
+html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--st-canvas) !important;
+    color: var(--st-body) !important;
+    font-family: "Inter", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+main {
+    width: 100%;
+    max-width: var(--st-content-width) !important;
+    margin-inline: auto;
+    padding: 26px 28px 36px !important;
+}
+
+@media (max-width: 767px) {
+    main { padding: 18px 16px 28px !important; }
+}
+
+/* Type scale — one predictable hierarchy on every page. */
+h1 {
+    color: var(--st-ink) !important;
+    font-size: clamp(1.45rem, 1.2rem + .55vw, 1.8rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -.035em !important;
+}
+
+h2 {
+    color: var(--st-ink) !important;
+    font-size: 1.08rem !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -.018em;
+}
+
+h3, h4 {
+    color: var(--st-ink) !important;
+    font-size: .96rem !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+
+p, label, th, td, li, a, button, input, select, textarea {
+    text-wrap: pretty;
+}
+
+/* Centralized brand colors; status colors remain semantic (green/amber/red). */
+.bg-blue-600 { background-color: var(--st-brand) !important; }
+.bg-blue-700, .hover\:bg-blue-700:hover { background-color: var(--st-brand-hover) !important; }
+.text-blue-600, .text-blue-700 { color: var(--st-brand) !important; }
+.text-blue-800, .text-blue-900 { color: #1e3f83 !important; }
+.border-blue-600, .border-blue-500 { border-color: var(--st-brand) !important; }
+
+/* Surface and card geometry. */
+main section.rounded-2xl.border.bg-white,
+main section.rounded-xl.border.bg-white,
+main article.rounded-2xl.border.bg-white,
+main article.rounded-xl.border.bg-white,
+main form.rounded-2xl.border.bg-white,
+main form.rounded-xl.border.bg-white,
+main div.rounded-2xl.border.bg-white,
+main div.rounded-xl.border.bg-white {
+    border-color: var(--st-border) !important;
+    border-radius: var(--st-radius-card) !important;
+    box-shadow: var(--st-shadow-card) !important;
+}
+
+/* Stat cards: same visual height and centered content across data modules. */
+main .grid > div.rounded-2xl.border.bg-white:has(> p + p),
+main .grid > div.rounded-xl.border.bg-white:has(> p + p),
+main .grid > article.rounded-2xl.border.bg-white:has(> div > p),
+main .grid > article.rounded-xl.border.bg-white:has(> div > p) {
+    min-height: 140px;
+}
+
+main .grid > div.rounded-2xl.border.bg-white:has(> p + p),
+main .grid > div.rounded-xl.border.bg-white:has(> p + p) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 18px 20px !important;
+    text-align: center;
+}
+
+/* Panel headers and panel footers use the same rhythm. */
+main .rounded-2xl.border.bg-white > .border-b,
+main .rounded-xl.border.bg-white > .border-b,
+main .rounded-2xl.border.bg-white > .border-t,
+main .rounded-xl.border.bg-white > .border-t {
+    border-color: #edf1f6 !important;
+}
+
+main .rounded-2xl.border.bg-white > .border-b,
+main .rounded-xl.border.bg-white > .border-b {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+/* Form controls: equal height, radius, border, and focus treatment. */
+main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+main select,
+main textarea {
+    min-height: 42px;
+    border: 1px solid var(--st-border-strong) !important;
+    border-radius: var(--st-radius-control) !important;
+    background-color: var(--st-surface);
+    color: var(--st-ink) !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    box-shadow: none !important;
+    transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+main textarea {
+    min-height: 104px;
+    resize: vertical;
+}
+
+main input::placeholder,
+main textarea::placeholder {
+    color: #9aa7b8 !important;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+    border-color: var(--st-brand) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgb(36 94 219 / 12%) !important;
+}
+
+main input[type="checkbox"],
+main input[type="radio"] {
+    accent-color: var(--st-brand);
+}
+
+/* Button scale and styles. Keep semantic colors for destructive and success actions. */
+main button[class*="rounded"],
+main a.inline-flex[class*="rounded"],
+main a[class*="inline-flex"][class*="rounded"] {
+    min-height: 40px;
+    border-radius: var(--st-radius-control) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2;
+    transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+main button.bg-blue-600,
+main a.bg-blue-600 {
+    color: #fff !important;
+    background: var(--st-brand) !important;
+    box-shadow: 0 2px 5px rgb(36 94 219 / 16%);
+}
+
+main button.bg-blue-600:hover,
+main a.bg-blue-600:hover {
+    background: var(--st-brand-hover) !important;
+}
+
+main button:disabled,
+main button[disabled] {
+    cursor: not-allowed;
+    opacity: .58;
+    box-shadow: none !important;
+}
+
+/* Tables: consistent headers, row rhythm, and restrained hover states. */
+main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--st-body);
+    font-size: 13px !important;
+}
+
+main thead th {
+    background: #f8fafc !important;
+    color: #66758a !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+main tbody td {
+    color: #425168;
+    vertical-align: middle;
+}
+
+main tbody tr:hover td {
+    background-color: #f8faff;
+}
+
+/* Typography helpers and labels. */
+main label {
+    color: #41516a !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+main .text-xs { font-size: 12px !important; line-height: 1.45 !important; }
+main .text-sm { font-size: 13px !important; line-height: 1.5 !important; }
+main .text-base { font-size: 14px !important; line-height: 1.5 !important; }
+main .text-lg { font-size: 16px !important; line-height: 1.4 !important; }
+
+main .text-slate-900 { color: var(--st-ink) !important; }
+main .text-slate-800 { color: #26364d !important; }
+main .text-slate-700 { color: #41516a !important; }
+main .text-slate-600 { color: #596a82 !important; }
+main .text-slate-500 { color: var(--st-muted) !important; }
+main .text-slate-400 { color: var(--st-subtle) !important; }
+main .border-slate-100,
+main .border-slate-200 { border-color: var(--st-border) !important; }
+main .bg-slate-50 { background-color: #f8fafc !important; }
+
+/* Icon consistency without replacing SVG artwork or event hooks. */
+main svg.h-4.w-4, main svg.w-4.h-4 { width: 16px; height: 16px; }
+main svg.h-5.w-5, main svg.w-5.h-5 { width: 20px; height: 20px; }
+main svg[stroke="currentColor"] { stroke-width: 1.8; }
+
+/* Alert surfaces remain clear but restrained. */
+main [role="alert"] {
+    border-radius: var(--st-radius-control);
+}
+
+/* Keep long pages and wide tables usable on smaller screens. */
+main .overflow-x-auto { max-width: 100%; }
+@media (max-width: 640px) {
+    main .grid { row-gap: 14px; }
+    main .rounded-2xl.border.bg-white > .border-b,
+    main .rounded-xl.border.bg-white > .border-b { padding-inline: 16px !important; }
+}
+/* SURAT-TERPUSAT PROFESSIONAL UI — END */
+
+
+/* STACKED INTI SURAT TERPUSAT APPLICATION BRAND */
+.st-app-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    border-radius: 12px;
+}
+.st-app-brand-image {
+    display: block;
+    width: auto;
+    height: 54px;
+    max-width: min(100px, 18vw);
+    object-fit: contain;
+}
+.st-app-footer-logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    max-width: 82px;
+    object-fit: contain;
+}
+@media (max-width: 640px) {
+    .st-app-brand-image { height: 48px; max-width: 88px; }
+    .st-app-footer-logo { height: 34px; }
+}
+
+/* SURAT TERPUSAT — COMPACT DETAIL PAGES */
+/* Compact summary cards on Office Boy and Tenant detail pages. */
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 68px !important;
+    padding: 12px 16px !important;
+    text-align: left !important;
+}
+
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) > p:first-child {
+    margin: 0 !important;
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+}
+
+main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) > p:nth-child(2) {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    color: #1e293b !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-align: right !important;
+}
+
+/* Make detail information panels denser while keeping readable grouping. */
+main .st-detail-info-card {
+    padding: 16px 18px !important;
+}
+
+main .st-detail-info-card > h2 {
+    margin: 0 !important;
+}
+
+main .st-detail-info-card .st-detail-fields {
+    margin-top: 14px !important;
+    row-gap: 14px !important;
+    column-gap: 24px !important;
+}
+
+main .st-detail-info-card .st-detail-fields > div > p:first-child {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+main .st-detail-info-card .st-detail-fields > div > p:nth-child(2) {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+@media (max-width: 639px) {
+    main .grid.st-detail-summary-grid > div.st-detail-summary-card.rounded-xl.border.bg-white:has(> p + p) {
+        min-height: 62px !important;
+        padding: 10px 12px !important;
+    }
+
+    main .st-detail-info-card {
+        padding: 14px !important;
+    }
+}

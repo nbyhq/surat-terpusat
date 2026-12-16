@@ -1,0 +1,2429 @@
+/* SURAT TERPUSAT — Unified page system (all five operator workspaces) */
+:root {
+    --st-ui-canvas: #f4f7fb;
+    --st-ui-surface: #ffffff;
+    --st-ui-surface-soft: #f8faff;
+    --st-ui-border: #e5eaf2;
+    --st-ui-border-strong: #d4dce8;
+    --st-ui-ink: #18243a;
+    --st-ui-body: #46556b;
+    --st-ui-muted: #7b899d;
+    --st-ui-blue: #2864e8;
+    --st-ui-blue-dark: #1f55ce;
+    --st-ui-blue-soft: #eef4ff;
+    --st-ui-radius: 16px;
+    --st-ui-control-radius: 11px;
+    --st-ui-shadow: 0 1px 2px rgb(16 24 40 / 4%), 0 8px 24px rgb(32 54 92 / 4%);
+    --st-ui-shadow-hover: 0 14px 30px rgb(32 54 92 / 9%);
+    --st-ui-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html { color-scheme: light; }
+body {
+    background: var(--st-ui-canvas) !important;
+    color: var(--st-ui-body) !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 13.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Main frame and shared vertical rhythm */
+main.ui-page-frame {
+    width: 100%;
+    max-width: 1480px !important;
+    padding: 28px clamp(16px, 2.4vw, 34px) 42px !important;
+}
+main .ui-page-root {
+    width: 100%;
+    color: var(--st-ui-body);
+    font-family: var(--st-ui-font);
+    font-size: 13.5px;
+}
+.st-page-shell {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 22px;
+}
+.st-page-shell > * { min-width: 0; margin-block: 0 !important; }
+
+/* One header system for Dashboard, Surat & Paket, Tenant, Office Boy and Activity Log */
+.st-page-header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.st-page-heading { min-width: 0; }
+.st-page-eyebrow {
+    margin: 0 0 7px !important;
+    color: #3568cf !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: .17em !important;
+    text-transform: uppercase;
+}
+.st-page-title,
+main .ui-page-root .st-page-title {
+    margin: 0 !important;
+    color: var(--st-ui-ink) !important;
+    font-size: clamp(25px, 2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.04em !important;
+}
+.st-page-description {
+    margin: 7px 0 0 !important;
+    max-width: 720px;
+    color: var(--st-ui-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+.st-primary-action {
+    display: inline-flex;
+    min-height: 42px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #245bd2 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(180deg, #3472eb 0%, #2864e8 100%) !important;
+    padding: 0 17px !important;
+    color: #fff !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 3px 8px rgb(40 100 232 / 18%), inset 0 1px 0 rgb(255 255 255 / 16%);
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.st-primary-action:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #2b65dc 0%, #1f55ce 100%) !important;
+    box-shadow: 0 7px 16px rgb(40 100 232 / 22%);
+}
+.st-primary-action:focus-visible,
+.st-btn-primary:focus-visible {
+    outline: 3px solid rgb(40 100 232 / 22%);
+    outline-offset: 2px;
+}
+
+/* Stat cards use the premium shared Blade component */
+.st-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px !important;
+}
+.st-stats-grid > article {
+    min-height: 164px !important;
+    border-radius: 17px !important;
+}
+
+/* Panels, filters and data surfaces */
+.st-panel,
+.st-filter-panel,
+.st-table-panel {
+    min-width: 0;
+    border: 1px solid var(--st-ui-border) !important;
+    border-radius: var(--st-ui-radius) !important;
+    background: var(--st-ui-surface) !important;
+    box-shadow: var(--st-ui-shadow) !important;
+}
+.st-panel { overflow: hidden; }
+.st-filter-panel {
+    padding: 20px !important;
+}
+.st-panel > .border-b,
+.st-table-panel > .border-b {
+    min-height: 66px;
+    border-color: var(--st-ui-border) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    padding: 15px 20px !important;
+}
+.st-panel > .border-t,
+.st-table-panel > .border-t {
+    border-color: var(--st-ui-border) !important;
+}
+.st-panel h2,
+.st-table-panel h2 {
+    margin: 0;
+    color: var(--st-ui-ink) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -.02em;
+}
+.st-panel p,
+.st-table-panel p { line-height: 1.5; }
+
+/* Unified labels and form controls */
+.st-page-shell label {
+    display: block;
+    margin-bottom: 7px !important;
+    color: #485870 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+.st-page-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+.st-page-shell select,
+.st-page-shell textarea {
+    min-height: 42px;
+    border: 1px solid var(--st-ui-border-strong) !important;
+    border-radius: var(--st-ui-control-radius) !important;
+    background-color: #fff !important;
+    color: var(--st-ui-ink) !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 2%) !important;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+.st-page-shell textarea { min-height: 100px; }
+.st-page-shell input::placeholder,
+.st-page-shell textarea::placeholder { color: #9aa6b8 !important; }
+.st-page-shell input:focus,
+.st-page-shell select:focus,
+.st-page-shell textarea:focus {
+    border-color: var(--st-ui-blue) !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 3px rgb(40 100 232 / 12%) !important;
+}
+.st-page-shell input[type="checkbox"],
+.st-page-shell input[type="radio"] { accent-color: var(--st-ui-blue); }
+
+/* Filter and action buttons */
+.st-btn-primary {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #245bd2 !important;
+    border-radius: 11px !important;
+    background: var(--st-ui-blue) !important;
+    padding: 0 16px !important;
+    color: #fff !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgb(40 100 232 / 14%);
+    transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.st-btn-primary:hover { background: var(--st-ui-blue-dark) !important; box-shadow: 0 5px 12px rgb(40 100 232 / 18%); }
+.st-filter-panel a:not(.st-btn-primary),
+.st-filter-panel button:not(.st-btn-primary) {
+    min-height: 42px;
+    border-radius: 11px !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+}
+
+/* Dashboard/list status tabs */
+.st-status-tabs { display: flex; flex-wrap: wrap; gap: 8px !important; }
+.st-status-tab {
+    min-height: 40px;
+    border-radius: 11px !important;
+    border-color: var(--st-ui-border-strong) !important;
+    background: #fff;
+    padding: 0 14px !important;
+    color: #526176;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.st-status-tab:hover { border-color: #b9c9e7 !important; background: #f8faff !important; color: #285cc4 !important; }
+.st-status-tab[class*="border-blue-600"] { border-color: #7da4f1 !important; background: #eef4ff !important; color: #245bd2 !important; }
+
+/* Tables: shared density, header hierarchy, cell spacing and hover */
+.st-table-panel { overflow: hidden; }
+.st-table-panel > .overflow-x-auto { max-width: 100%; }
+.st-data-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    color: var(--st-ui-body) !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 12.5px !important;
+    font-variant-numeric: tabular-nums;
+}
+.st-data-table thead th {
+    height: 46px;
+    border-bottom: 1px solid var(--st-ui-border);
+    background: #f7f9fd !important;
+    padding: 12px 16px !important;
+    color: #748198 !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .075em !important;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.st-data-table tbody td {
+    min-height: 54px;
+    border-bottom: 1px solid #edf1f6;
+    background: #fff;
+    padding: 13px 16px !important;
+    color: #4b5a70 !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    vertical-align: middle;
+}
+.st-data-table tbody tr:last-child td { border-bottom-color: transparent; }
+.st-data-table tbody tr:hover td { background: #f8faff !important; }
+.st-data-table tbody td p { margin-block: 0; }
+.st-data-table tbody td p + p { margin-top: 4px; }
+.st-data-table tbody td > span[class*="rounded-full"] {
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: .01em;
+}
+.st-data-table tbody td a,
+.st-data-table tbody td button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.st-data-table tbody td form { display: inline-flex; margin: 0; }
+.st-data-table td[colspan] { padding-block: 44px !important; text-align: center; }
+
+/* Small metadata and links */
+.st-page-shell .text-slate-900 { color: var(--st-ui-ink) !important; }
+.st-page-shell .text-slate-800 { color: #27364c !important; }
+.st-page-shell .text-slate-700 { color: #43536a !important; }
+.st-page-shell .text-slate-600 { color: #56667d !important; }
+.st-page-shell .text-slate-500 { color: #748198 !important; }
+.st-page-shell .text-slate-400 { color: #8b98aa !important; }
+.st-page-shell .border-slate-100,
+.st-page-shell .border-slate-200 { border-color: var(--st-ui-border) !important; }
+.st-page-shell .bg-slate-50 { background-color: #f7f9fd !important; }
+.st-page-shell a:not(.st-primary-action):not(.st-status-tab) { text-underline-offset: 3px; }
+.st-page-shell [role="alert"],
+.st-page-shell .rounded-xl[class*="bg-emerald-50"] { border-radius: 12px; }
+
+/* Pagination controls */
+.st-table-panel nav[role="navigation"] a,
+.st-table-panel nav[role="navigation"] span {
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* Responsive behaviour */
+@media (max-width: 767px) {
+    main.ui-page-frame { padding: 20px 15px 30px !important; }
+    .st-page-shell { gap: 17px; }
+    .st-page-header { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .st-page-title { font-size: 25px !important; }
+    .st-primary-action { width: 100%; }
+    .st-stats-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .st-stats-grid > article { min-height: 150px !important; }
+    .st-filter-panel { padding: 15px !important; }
+    .st-data-table thead th,
+    .st-data-table tbody td { padding-inline: 13px !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .st-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    main.ui-page-frame { padding-inline: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+/* FILTER ROW ALIGNMENT — shared controls for Surat & Paket, Tenant, Office Boy and Activity Log */
+.st-search-control {
+    position: relative;
+    min-width: 0;
+}
+.st-search-control > svg {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 13px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #8b98aa;
+}
+/* The global `main input` rule uses !important padding and previously overrode pl-10. */
+.st-page-shell .st-search-control input.st-search-input {
+    width: 100%;
+    min-width: 0;
+    padding-left: 46px !important;
+    padding-right: 14px !important;
+}
+.st-filter-grid {
+    display: grid;
+    min-width: 0;
+    align-items: end;
+    gap: 13px 14px;
+}
+.st-filter-grid > div { min-width: 0; }
+.st-filter-grid--items {
+    grid-template-columns: minmax(240px, 2fr) minmax(155px, 1.05fr) minmax(155px, 1.05fr) auto;
+}
+.st-filter-grid--master {
+    grid-template-columns: minmax(270px, 1.8fr) minmax(180px, 1fr) auto;
+}
+.st-filter-grid--activity {
+    grid-template-columns: minmax(210px, 1.55fr) minmax(170px, 1.2fr) minmax(140px, .95fr) minmax(140px, .95fr) auto;
+}
+.st-filter-actions {
+    display: flex;
+    min-width: max-content;
+    min-height: 42px;
+    align-items: end;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+}
+.st-filter-actions .st-filter-reset,
+.st-filter-actions .st-filter-submit {
+    display: inline-flex;
+    min-height: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px !important;
+    padding: 0 14px !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none;
+}
+.st-filter-actions .st-filter-reset {
+    min-width: 76px;
+    border: 1px solid var(--st-ui-border-strong) !important;
+    background: #fff !important;
+    color: #596a82 !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 3%);
+    transition: background .16s ease, border-color .16s ease;
+}
+.st-filter-actions .st-filter-reset:hover {
+    border-color: #bdcbe0 !important;
+    background: #f7f9fd !important;
+}
+.st-filter-actions .st-filter-submit {
+    min-width: 142px;
+    border: 1px solid #245bd2 !important;
+    background: linear-gradient(180deg, #3472eb 0%, #2864e8 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgb(40 100 232 / 16%);
+}
+.st-filter-actions .st-filter-submit:hover {
+    background: #1f55ce !important;
+    box-shadow: 0 5px 12px rgb(40 100 232 / 18%);
+}
+.st-filter-actions .st-filter-submit:focus-visible,
+.st-filter-actions .st-filter-reset:focus-visible {
+    outline: 3px solid rgb(40 100 232 / 18%);
+    outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+    .st-filter-grid--items,
+    .st-filter-grid--master,
+    .st-filter-grid--activity {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .st-filter-grid--items .st-filter-actions,
+    .st-filter-grid--master .st-filter-actions,
+    .st-filter-grid--activity .st-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+@media (max-width: 600px) {
+    .st-filter-grid--items,
+    .st-filter-grid--master,
+    .st-filter-grid--activity {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .st-filter-grid--items .st-filter-actions,
+    .st-filter-grid--master .st-filter-actions,
+    .st-filter-grid--activity .st-filter-actions {
+        grid-column: auto;
+        display: grid;
+        grid-template-columns: minmax(88px, .75fr) minmax(0, 1.5fr);
+    }
+    .st-filter-actions .st-filter-reset,
+    .st-filter-actions .st-filter-submit { width: 100%; }
+}
+
+
+/* COMPACT STAT CARDS — reduce vertical footprint while preserving the premium look. */
+.ui-page-root .st-stats-grid > article.st-stat-card {
+    min-height: 132px !important;
+    height: 132px;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+/* MASTER DATA NAVIGATION — shared desktop and mobile dropdown styling. */
+.st-master-data-menu,
+.st-mobile-master-data-menu {
+    position: relative;
+    min-width: 0;
+}
+.st-master-data-trigger,
+.st-mobile-master-data-trigger {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 0 12px;
+    color: #59677d;
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+.st-master-data-trigger::-webkit-details-marker,
+.st-mobile-master-data-trigger::-webkit-details-marker { display: none; }
+.st-master-data-trigger::marker,
+.st-mobile-master-data-trigger::marker { content: ""; }
+.st-master-data-trigger:hover,
+.st-mobile-master-data-trigger:hover {
+    border-color: #e6edf7;
+    background: #f8faff;
+    color: #263b5a;
+}
+.st-master-data-trigger.is-active,
+.st-mobile-master-data-trigger.is-active {
+    border-color: #dce8ff;
+    background: #eef4ff;
+    color: #245bd2;
+}
+.st-master-data-trigger:focus-visible,
+.st-mobile-master-data-trigger:focus-visible {
+    outline: 3px solid rgb(40 100 232 / 18%);
+    outline-offset: 2px;
+}
+.st-master-data-chevron {
+    transition: transform .16s ease;
+}
+.st-master-data-menu[open] .st-master-data-chevron,
+.st-mobile-master-data-menu[open] .st-master-data-chevron {
+    transform: rotate(180deg);
+}
+.st-master-data-dropdown {
+    position: absolute;
+    z-index: 70;
+    top: calc(100% + 9px);
+    left: 0;
+    display: grid;
+    width: 224px;
+    gap: 4px;
+    padding: 7px;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 38px rgb(15 23 42 / 12%), 0 3px 8px rgb(15 23 42 / 5%);
+    animation: st-master-data-enter .14s ease-out;
+}
+.st-master-data-link {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 11px;
+    border-radius: 9px;
+    padding: 0 11px;
+    color: #526176;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background .14s ease, color .14s ease;
+}
+.st-master-data-link:hover {
+    background: #f5f8fd;
+    color: #245bd2;
+}
+.st-master-data-link.is-active {
+    background: #eef4ff;
+    color: #245bd2;
+    font-weight: 700;
+}
+.st-master-data-link svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    color: #8997aa;
+}
+.st-master-data-link.is-active svg,
+.st-master-data-link:hover svg { color: #2864e8; }
+
+.st-mobile-master-data-menu {
+    border-radius: 11px;
+}
+.st-mobile-master-data-trigger {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 0 12px;
+    font-size: 13px;
+}
+.st-mobile-master-data-items {
+    display: grid;
+    gap: 3px;
+    margin: 4px 0 7px 27px;
+    border-left: 1px solid #e4eaf3;
+    padding: 2px 0 2px 10px;
+}
+.st-mobile-master-data-items .st-master-data-link {
+    min-height: 39px;
+    font-size: 12px;
+}
+@keyframes st-master-data-enter {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-master-data-dropdown { animation: none; }
+}
+
+
+/* UNIFIED PRIMARY ACTION SIZING — Catat / Tambah buttons */
+/* Shared dimensions for Catat Kiriman and other primary page actions. */
+.st-primary-action {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: auto;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 0 18px !important;
+    border-radius: 11px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    vertical-align: middle;
+}
+
+.st-primary-action > svg {
+    display: block;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    min-height: 16px;
+    flex: 0 0 16px !important;
+}
+
+@media (max-width: 767px) {
+    .st-page-shell .st-primary-action {
+        width: 100% !important;
+    }
+}
+
+
+/* INLINE SUMMARY COMPACT V2 */
+.st-filter-panel.st-inline-summary-panel {
+    padding: 12px 16px !important;
+}
+
+
+/* SHARED COMPACT METRIC CARDS — used by Dashboard and all list pages. */
+.st-metric-grid {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    gap: 16px !important;
+    margin: 0 !important;
+}
+
+.st-metric-card {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 60px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    border: 1px solid var(--st-ui-border) !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 3%), 0 3px 10px rgb(15 23 42 / 2%) !important;
+    text-align: left !important;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.st-metric-card:hover {
+    border-color: #cbd6e6 !important;
+    box-shadow: 0 4px 12px rgb(15 23 42 / 5%) !important;
+}
+
+.st-metric-card__icon {
+    display: inline-flex !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 9px !important;
+}
+
+.st-metric-card__icon svg {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+}
+
+.st-metric-card__text {
+    display: inline-flex !important;
+    min-width: 0 !important;
+    flex: 0 1 auto;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+}
+
+.st-metric-card__label {
+    color: #64748b !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.st-metric-card__value {
+    color: #172338 !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* One shared page frame and vertical rhythm for every authenticated screen. */
+main.ui-page-frame {
+    width: 100%;
+    max-width: 1480px !important;
+    padding: 26px clamp(16px, 2.4vw, 34px) 36px !important;
+}
+
+.ui-page-root {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px !important;
+}
+
+.ui-page-root > * {
+    min-width: 0;
+    margin-block: 0 !important;
+}
+
+.st-page-shell {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px !important;
+}
+
+.st-page-shell > * {
+    min-width: 0;
+    margin-block: 0 !important;
+}
+
+@media (max-width: 1023px) {
+    .st-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    main.ui-page-frame {
+        padding: 18px 16px 28px !important;
+    }
+
+    .st-filter-panel.st-inline-summary-panel {
+        padding: 11px 13px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .st-metric-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+
+/* SURAT TERPUSAT — refined table status badges */
+.st-data-table--compact tbody td {
+    min-height: 48px;
+    padding: 10px 16px !important;
+    line-height: 1.4 !important;
+}
+.st-data-table--compact thead th {
+    height: 42px;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+.st-data-table tbody td .st-status-badge {
+    display: inline-flex !important;
+    min-width: 132px;
+    min-height: 28px;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 5px 11px !important;
+    border: 1px solid transparent;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: .005em;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+.st-data-table tbody td .st-status-indicator {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    min-height: 7px !important;
+    flex: 0 0 7px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+}
+.st-data-table tbody td .st-status-badge--pending {
+    border-color: #f3dfb4;
+    background: #fff8e9;
+    color: #99620d !important;
+}
+.st-data-table tbody td .st-status-badge--pending .st-status-indicator {
+    background: #d8951b;
+}
+.st-data-table tbody td .st-status-badge--picked-up {
+    border-color: #c7e8d6;
+    background: #effaf4;
+    color: #187349 !important;
+}
+.st-data-table tbody td .st-status-badge--picked-up .st-status-indicator {
+    background: #249b66;
+}
+.st-data-table tbody td.st-status-cell {
+    text-align: center !important;
+}
+
+
+/* INCOMING ITEM CREATE: compact desktop form */
+.st-incoming-create-page {
+    gap: 12px !important;
+}
+
+.st-incoming-create-page > section:first-child {
+    gap: 12px !important;
+}
+
+.st-incoming-create-page > section:first-child h1 {
+    font-size: 25px !important;
+    line-height: 1.15 !important;
+}
+
+.st-incoming-create-page > section:first-child p {
+    margin-top: 4px !important;
+}
+
+.st-incoming-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+}
+
+.st-incoming-create-form > section {
+    border-radius: 12px !important;
+}
+
+.st-incoming-create-form > section > .border-b {
+    min-height: 0 !important;
+    padding: 8px 16px !important;
+}
+
+.st-incoming-create-form > section > .grid {
+    gap: 8px 12px !important;
+    padding: 10px 14px !important;
+}
+
+.st-incoming-create-form label {
+    margin-bottom: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+}
+
+.st-incoming-create-form input:not([type="hidden"]),
+.st-incoming-create-form select {
+    min-height: 36px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    font-size: 12px !important;
+}
+
+.st-incoming-create-form textarea#notes {
+    display: block;
+    min-height: 48px !important;
+    height: 52px;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status {
+    gap: 9px !important;
+    padding: 8px 11px !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status > div:first-child {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status p {
+    margin-top: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status > div:last-child > p:first-child {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+}
+
+.st-incoming-create-form .st-incoming-create-status > div:last-child > p + p {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+.st-incoming-create-form > div:last-child {
+    padding-top: 8px !important;
+}
+
+.st-incoming-create-form > div:last-child a,
+.st-incoming-create-form > div:last-child button {
+    min-height: 36px !important;
+    padding: 8px 17px !important;
+    font-size: 12px !important;
+}
+
+/* Fit the complete form within a typical desktop viewport without hiding content. */
+@media (min-width: 1024px) and (min-height: 820px) {
+    main.ui-page-frame:has(.st-incoming-create-page) {
+        padding-top: 10px !important;
+        padding-bottom: 12px !important;
+    }
+
+    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
+        gap: 0 !important;
+    }
+
+    .st-incoming-create-page {
+        gap: 10px !important;
+    }
+}
+
+/* On shorter screens and mobile, keep natural scrolling instead of clipping form fields. */
+@media (max-width: 1023px), (max-height: 819px) {
+    .st-incoming-create-form textarea#notes {
+        min-height: 58px !important;
+        height: 58px;
+    }
+}
+
+
+/* INCOMING ITEM CREATE: submit actions inline with recipient selector */
+.st-incoming-create-page {
+    gap: 9px !important;
+}
+
+.st-incoming-create-form {
+    gap: 9px !important;
+}
+
+.st-incoming-create-form > section > .border-b {
+    padding: 9px 16px !important;
+}
+
+.st-incoming-create-form > section > .grid {
+    gap: 9px 13px !important;
+    padding: 11px 15px !important;
+}
+
+.st-incoming-create-form input:not([type="hidden"]),
+.st-incoming-create-form select {
+    min-height: 40px !important;
+}
+
+.st-incoming-create-form textarea#notes {
+    min-height: 76px !important;
+    height: 76px !important;
+    padding: 9px 11px !important;
+    line-height: 1.4 !important;
+}
+
+.st-incoming-create-recipient-grid {
+    align-items: end !important;
+}
+
+.st-incoming-create-actions {
+    display: flex;
+    min-width: 0;
+    align-items: end;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.st-incoming-create-actions > a,
+.st-incoming-create-actions > button {
+    min-height: 40px !important;
+    white-space: nowrap;
+    font-size: 12px !important;
+}
+
+.st-incoming-create-actions > a {
+    flex: 0 0 auto;
+}
+
+.st-incoming-create-actions > button {
+    flex: 1 1 auto;
+}
+
+@media (min-width: 1024px) {
+    main.ui-page-frame:has(.st-incoming-create-page) {
+        padding-top: 10px !important;
+        padding-bottom: 14px !important;
+    }
+
+    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
+        gap: 0 !important;
+    }
+
+    .st-incoming-create-page > section:first-child {
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    .st-incoming-create-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 639px) {
+    .st-incoming-create-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+
+    .st-incoming-create-form textarea#notes {
+        min-height: 76px !important;
+        height: 76px !important;
+    }
+}
+
+/* ==========================================================
+   SURAT TERPUSAT — REPORTS PAGE REFINEMENT
+   Scoped styles: only the reporting workspace and preview.
+   ========================================================== */
+.st-report-page {
+    gap: 16px !important;
+    color: #34445c;
+}
+.st-report-hero {
+    display: flex;
+    min-width: 0;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 22px 24px;
+    border: 1px solid #e2e9f3;
+    border-radius: 18px;
+    background: linear-gradient(118deg, #ffffff 0%, #f8faff 65%, #f0f5ff 100%);
+    box-shadow: 0 2px 8px rgb(24 48 84 / 4%), 0 12px 28px rgb(24 48 84 / 3%);
+}
+.st-report-hero-copy { min-width: 0; max-width: 760px; }
+.st-report-kicker {
+    margin: 0 0 7px !important;
+    color: #386bd0 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .16em !important;
+    line-height: 1.4 !important;
+}
+.st-report-title {
+    margin: 0 !important;
+    color: #172944 !important;
+    font-size: clamp(25px, 2.2vw, 31px) !important;
+    font-weight: 760 !important;
+    letter-spacing: -.045em !important;
+    line-height: 1.15 !important;
+}
+.st-report-description {
+    max-width: 680px;
+    margin: 8px 0 0 !important;
+    color: #718097 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+.st-report-hero-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    gap: 10px;
+}
+.st-report-period {
+    display: flex;
+    min-height: 42px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 12px;
+    border-left: 1px solid #dce5f2;
+}
+.st-report-period span {
+    color: #8a98ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.st-report-period strong {
+    color: #344b70;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+.st-report-export,
+.st-report-apply {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #245bd2;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #3472eb 0%, #2864e8 100%);
+    padding: 0 15px;
+    color: #fff !important;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgb(40 100 232 / 17%), inset 0 1px 0 rgb(255 255 255 / 16%);
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    cursor: pointer;
+}
+.st-report-export:hover,
+.st-report-apply:hover {
+    transform: translateY(-1px);
+    background: #1f55ce;
+    box-shadow: 0 6px 14px rgb(40 100 232 / 20%);
+}
+.st-report-export svg,
+.st-report-apply svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+.st-report-toolbar {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 13px;
+    border: 1px solid #e3e9f2;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgb(24 48 84 / 3%);
+}
+.st-report-tabs {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #edf1f7;
+    border-radius: 12px;
+    background: #f6f8fc;
+}
+.st-report-tab {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 0 12px;
+    color: #65748b !important;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.st-report-tab:hover { color: #285fcf !important; background: #fff; }
+.st-report-tab.is-active {
+    border-color: #e4ebf6;
+    background: #fff;
+    color: #245bd2 !important;
+    box-shadow: 0 1px 3px rgb(24 48 84 / 7%);
+}
+.st-report-filter {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0;
+}
+.st-report-date-field {
+    display: flex;
+    min-width: 132px;
+    flex-direction: column;
+    gap: 4px;
+}
+.st-report-date-field label {
+    margin: 0 !important;
+    color: #7b899e !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+.st-report-date-field input {
+    width: 145px;
+    min-height: 36px !important;
+    height: 36px;
+    border: 1px solid #dce4ef !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    padding: 0 9px !important;
+    color: #34445c !important;
+    font-family: inherit !important;
+    font-size: 11.5px !important;
+    box-shadow: none !important;
+}
+.st-report-date-field input:focus {
+    border-color: #4b7fe5 !important;
+    box-shadow: 0 0 0 3px rgb(40 100 232 / 10%) !important;
+}
+.st-report-date-separator {
+    padding-bottom: 9px;
+    color: #9aa6b7;
+    font-size: 11px;
+}
+.st-report-apply { min-height: 36px; border-radius: 9px; padding: 0 12px; font-size: 11px; }
+.st-report-apply svg { width: 14px; height: 14px; }
+.st-report-error {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 9px;
+    border: 1px solid #f2c9cc;
+    border-radius: 11px;
+    background: #fff5f5;
+    padding: 10px 13px;
+    color: #a73540;
+    font-size: 12px;
+}
+
+.st-report-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.st-report-kpi-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-report-kpi {
+    display: flex;
+    min-width: 0;
+    min-height: 112px;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #e4eaf3;
+    border-radius: 15px;
+    background: #fff;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgb(24 48 84 / 3%);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.st-report-kpi:hover {
+    transform: translateY(-2px);
+    border-color: #d7e2f2;
+    box-shadow: 0 8px 18px rgb(24 48 84 / 7%);
+}
+.st-report-kpi-icon {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf3ff;
+    color: #2f67d4;
+}
+.st-report-kpi-icon svg { width: 21px; height: 21px; }
+.st-report-kpi[data-tone="indigo"] .st-report-kpi-icon { background: #f0efff; color: #6961c7; }
+.st-report-kpi[data-tone="teal"] .st-report-kpi-icon { background: #eaf8f6; color: #168b82; }
+.st-report-kpi[data-tone="amber"] .st-report-kpi-icon { background: #fff5e8; color: #bd7a1b; }
+.st-report-kpi[data-tone="rose"] .st-report-kpi-icon { background: #fff0f2; color: #c45b6c; }
+.st-report-kpi-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
+.st-report-kpi-copy > span {
+    color: #748198;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.st-report-kpi-copy > strong {
+    display: block;
+    margin-top: 4px;
+    color: #1d2e49;
+    font-size: 25px;
+    font-weight: 780;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.st-report-kpi-copy > small {
+    display: block;
+    margin-top: 5px;
+    color: #97a3b4;
+    font-size: 10.5px;
+    line-height: 1.35;
+}
+
+.st-report-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e3e9f2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 2px 9px rgb(24 48 84 / 3%);
+}
+.st-report-panel-header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #edf1f6;
+    padding: 17px 20px;
+}
+.st-report-panel-header > div { min-width: 0; }
+.st-report-panel-header h2 {
+    margin: 0 !important;
+    color: #20324e !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -.015em;
+}
+.st-report-panel-header p {
+    margin: 4px 0 0 !important;
+    color: #8794a8 !important;
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+}
+.st-report-panel-badge {
+    display: inline-flex;
+    min-height: 27px;
+    flex: 0 0 auto;
+    align-items: center;
+    border: 1px solid #dfe9fb;
+    border-radius: 999px;
+    background: #f2f6ff;
+    padding: 0 10px;
+    color: #3866bb;
+    font-size: 10.5px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+.st-report-chart-scroll { max-width: 100%; overflow-x: auto; padding: 17px 19px 20px; }
+.st-report-chart-area { position: relative; width: 100%; height: 350px; min-width: 0; padding: 10px; }
+.st-report-chart-area--wide { min-width: 690px; height: 370px; }
+.st-report-chart-area--donut { max-width: 760px; height: 365px; margin: 0 auto; padding: 16px 10px 20px; }
+.st-report-chart-area--units { min-width: 690px; padding: 10px 12px 10px 4px; }
+.st-report-empty {
+    display: flex;
+    min-height: 240px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 28px 18px;
+    text-align: center;
+}
+.st-report-empty-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 15px;
+    background: #f1f5fb;
+    color: #8091aa;
+}
+.st-report-empty-icon svg { width: 23px; height: 23px; }
+.st-report-empty strong { color: #394a63; font-size: 13px; font-weight: 750; }
+.st-report-empty > span:last-child { color: #909caf; font-size: 11.5px; }
+
+.st-report-table-scroll { width: 100%; overflow-x: auto; }
+.st-report-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #4b5a70;
+    font-size: 11.5px;
+}
+.st-report-table thead th {
+    border-bottom: 1px solid #e7edf5;
+    background: #f7f9fd;
+    padding: 12px 13px;
+    color: #738199;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.st-report-table tbody td {
+    border-bottom: 1px solid #edf1f6;
+    padding: 12px 13px;
+    color: #53627a;
+    line-height: 1.5;
+    vertical-align: top;
+}
+.st-report-table tbody tr:hover td { background: #fafcff; }
+.st-report-table tbody tr:last-child td { border-bottom: 0; }
+.st-report-table-primary {
+    display: block;
+    color: #293d5b;
+    font-size: 11.5px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+.st-report-table-secondary {
+    display: block;
+    margin-top: 3px;
+    color: #8a97aa;
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+.st-report-status {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 9.5px;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.st-report-status.is-complete { border-color: #ccebd9; background: #effaf4; color: #19764e; }
+.st-report-status.is-pending { border-color: #f2dfb8; background: #fff8e9; color: #9a6714; }
+.st-report-table-empty { padding: 48px 16px !important; color: #8996aa !important; text-align: center; }
+.st-report-preview-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #edf1f6;
+    padding: 13px 18px;
+}
+.st-report-back-link {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: #fff;
+    padding: 0 12px;
+    color: #53647e !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+.st-report-back-link:hover { background: #f7f9fd; }
+.st-report-preview-footer > span { color: #8c99ac; font-size: 10.5px; }
+
+@media (max-width: 1100px) {
+    .st-report-toolbar { align-items: flex-start; flex-direction: column; }
+    .st-report-filter { justify-content: flex-start; }
+    .st-report-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .st-report-hero { align-items: flex-start; flex-direction: column; padding: 18px; }
+    .st-report-hero-actions { width: 100%; align-items: stretch; flex-direction: column; }
+    .st-report-period { border-left: 0; border-top: 1px solid #e4ebf5; padding: 10px 0 0; }
+    .st-report-export { width: 100%; }
+    .st-report-toolbar { padding: 10px; }
+    .st-report-tabs { width: 100%; }
+    .st-report-tab { flex: 1 1 auto; padding-inline: 8px; font-size: 10.5px; }
+    .st-report-filter { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
+    .st-report-date-field input { width: 100%; }
+    .st-report-date-separator { padding-bottom: 10px; }
+    .st-report-apply { grid-column: 1 / -1; width: 100%; }
+    .st-report-kpi-grid,
+    .st-report-kpi-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .st-report-kpi { min-height: 100px; gap: 9px; padding: 12px 10px; }
+    .st-report-kpi-icon { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; }
+    .st-report-kpi-icon svg { width: 18px; height: 18px; }
+    .st-report-kpi-copy > strong { font-size: 21px; }
+    .st-report-kpi-copy > small { font-size: 9.5px; }
+    .st-report-panel-header { align-items: flex-start; flex-direction: column; padding: 14px 15px; }
+    .st-report-chart-scroll { padding: 10px 12px 14px; }
+    .st-report-chart-area--donut { height: 310px; }
+}
+@media (max-width: 380px) {
+    .st-report-kpi-grid,
+    .st-report-kpi-grid--two { grid-template-columns: minmax(0, 1fr); }
+    .st-report-tab { font-size: 10px; }
+}
+/* REPORT TYPOGRAPHY + CHART POLISH — align with the core application UI. */
+.st-report-page,
+.st-report-preview {
+    font-family: var(--st-ui-font, Inter, ui-sans-serif, system-ui, sans-serif) !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: #46556b !important;
+    letter-spacing: normal;
+}
+.st-report-page *,
+.st-report-preview * { font-family: inherit; }
+.st-report-title {
+    font-size: clamp(25px, 2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.04em !important;
+}
+.st-report-kicker {
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: .17em !important;
+}
+.st-report-description { font-size: 13px !important; line-height: 1.55 !important; }
+.st-report-period span,
+.st-report-date-field label { font-size: 11px !important; font-weight: 650 !important; line-height: 1.4 !important; }
+.st-report-period strong { font-size: 12.5px !important; font-weight: 700 !important; }
+.st-report-tab { font-size: 12px !important; font-weight: 650 !important; }
+.st-report-date-field input { font-size: 12.5px !important; }
+.st-report-export,
+.st-report-apply { font-size: 12.5px !important; font-weight: 700 !important; }
+.st-report-kpi-copy > span { font-size: 12px !important; font-weight: 650 !important; line-height: 1.4 !important; }
+.st-report-kpi-copy > strong { font-size: 25px !important; font-weight: 750 !important; line-height: 1.15 !important; letter-spacing: -.035em !important; }
+.st-report-kpi-copy > small { font-size: 11.5px !important; line-height: 1.45 !important; }
+.st-report-panel-header h2 { font-size: 15px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+.st-report-panel-header p { font-size: 12.5px !important; line-height: 1.5 !important; }
+.st-report-panel-badge { font-size: 11px !important; font-weight: 700 !important; }
+.st-report-empty strong { font-size: 14px !important; font-weight: 700 !important; }
+.st-report-empty > span:last-child { font-size: 12.5px !important; }
+.st-report-table { font-size: 12.5px !important; }
+.st-report-table thead th { font-size: 10.5px !important; font-weight: 750 !important; }
+.st-report-table tbody td { font-size: 12.5px !important; line-height: 1.5 !important; }
+.st-report-table-primary { font-size: 12.5px !important; font-weight: 700 !important; }
+.st-report-table-secondary { font-size: 11.5px !important; line-height: 1.45 !important; }
+.st-report-status { font-size: 10.5px !important; font-weight: 700 !important; }
+.st-report-preview-footer > span { font-size: 11.5px !important; }
+.st-report-back-link { font-size: 12px !important; font-weight: 650 !important; }
+.st-report-chart-area canvas { display: block; }
+.st-report-chart-area--wide,
+.st-report-chart-area--units { min-width: 760px; }
+.st-report-chart-area--donut { max-width: 680px; height: 390px; }
+@media (max-width: 700px) {
+    .st-report-kpi-copy > span { font-size: 11.5px !important; }
+    .st-report-kpi-copy > strong { font-size: 22px !important; }
+    .st-report-kpi-copy > small { font-size: 10.5px !important; }
+    .st-report-panel-header h2 { font-size: 14.5px !important; }
+    .st-report-panel-header p { font-size: 12px !important; }
+    .st-report-chart-area--donut { height: 330px; }
+}
+
+
+/* ============================================================================
+   SURAT TERPUSAT — REPORT-LIKE HEADERS AND BRIGHT SQUARE CHARTS
+   Shared hero header for Dashboard, Surat & Paket, Tenant, and Office Boy.
+   ============================================================================ */
+.st-report-like-header {
+    display: flex !important;
+    min-width: 0;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 22px !important;
+    padding: 22px 24px !important;
+    border: 1px solid #e2e9f3 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(118deg, #ffffff 0%, #f8faff 65%, #f0f5ff 100%) !important;
+    box-shadow: 0 2px 8px rgb(24 48 84 / 4%), 0 12px 28px rgb(24 48 84 / 3%) !important;
+}
+.st-report-like-header .st-page-heading {
+    min-width: 0;
+    max-width: 760px;
+}
+.st-report-like-header .st-page-eyebrow {
+    margin: 0 0 7px !important;
+    color: #386bd0 !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: .17em !important;
+    text-transform: uppercase;
+}
+.st-report-like-header .st-page-title {
+    margin: 0 !important;
+    color: #172944 !important;
+    font-size: clamp(25px, 2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.04em !important;
+}
+.st-report-like-header .st-page-description {
+    max-width: 680px;
+    margin: 8px 0 0 !important;
+    color: #718097 !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+.st-report-like-header .st-primary-action {
+    min-height: 42px !important;
+    height: 42px !important;
+    flex: 0 0 auto !important;
+    gap: 8px !important;
+    border: 1px solid #245bd2 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(180deg, #3472eb 0%, #2864e8 100%) !important;
+    padding: 0 15px !important;
+    color: #fff !important;
+    font-family: var(--st-ui-font, Inter, ui-sans-serif, system-ui, sans-serif) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgb(40 100 232 / 17%), inset 0 1px 0 rgb(255 255 255 / 16%) !important;
+}
+.st-report-like-header .st-primary-action:hover {
+    background: #1f55ce !important;
+    box-shadow: 0 6px 14px rgb(40 100 232 / 20%) !important;
+}
+.st-report-like-header .st-primary-action svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Apply the same saturated category colors to report charts and legend keys. */
+.st-report-chart-area canvas { display: block; }
+
+@media (max-width: 700px) {
+    .st-report-like-header {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        padding: 18px !important;
+    }
+    .st-report-like-header .st-primary-action {
+        width: 100% !important;
+    }
+}
+
+/* ST DESIGN SYSTEM GLOBAL V4 BEGIN */
+/* One consistent visual language for all authenticated SURAT TERPUSAT pages. */
+:root {
+    --st-ds-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --st-ds-primary: #3478f6;
+    --st-ds-primary-hover: #2563eb;
+    --st-ds-primary-soft: #edf4ff;
+    --st-ds-ink: #172b4d;
+    --st-ds-body: #44546a;
+    --st-ds-muted: #6f7f96;
+    --st-ds-subtle: #8795a9;
+    --st-ds-border: #e3eaf4;
+    --st-ds-border-strong: #cbd7e7;
+    --st-ds-canvas: #f5f8fd;
+    --st-ds-surface: #ffffff;
+    --st-ds-radius: 14px;
+    --st-ds-control-radius: 10px;
+    --st-ds-shadow: 0 1px 2px rgb(23 43 77 / 4%), 0 8px 22px rgb(23 43 77 / 4%);
+}
+
+/* Typography baseline and page rhythm. */
+body {
+    background: var(--st-ds-canvas) !important;
+    font-family: var(--st-ds-font) !important;
+    color: var(--st-ds-body) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+main.ui-page-frame {
+    background: transparent !important;
+}
+main.ui-page-frame .ui-page-root,
+main.ui-page-frame .ui-page-root .st-page-shell,
+main.ui-page-frame .ui-page-root .st-report-page {
+    min-width: 0;
+    color: var(--st-ds-body) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell {
+    gap: 16px !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell > * {
+    min-width: 0;
+}
+
+/* Common page heading hierarchy. */
+main.ui-page-frame .ui-page-root .st-page-title,
+main.ui-page-frame .ui-page-root .st-report-title {
+    margin: 0 !important;
+    color: var(--st-ds-ink) !important;
+    font-size: clamp(25px, 2vw, 29px) !important;
+    font-weight: 750 !important;
+    line-height: 1.18 !important;
+    letter-spacing: -.035em !important;
+}
+main.ui-page-frame .ui-page-root .st-page-eyebrow,
+main.ui-page-frame .ui-page-root .st-report-kicker {
+    margin: 0 0 7px !important;
+    color: #3973d8 !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .15em !important;
+    text-transform: uppercase;
+}
+main.ui-page-frame .ui-page-root .st-page-description,
+main.ui-page-frame .ui-page-root .st-report-description {
+    max-width: 720px;
+    margin: 8px 0 0 !important;
+    color: var(--st-ds-muted) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+}
+main.ui-page-frame .ui-page-root h2,
+main.ui-page-frame .ui-page-root .st-panel h2,
+main.ui-page-frame .ui-page-root .st-table-panel h2,
+main.ui-page-frame .ui-page-root .st-report-panel h2 {
+    color: var(--st-ds-ink) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -.015em !important;
+}
+main.ui-page-frame .ui-page-root p {
+    font-family: var(--st-ds-font);
+}
+
+/* Same hero-card header across Dashboard, Surat & Paket, Master Data,
+   Activity Log and the custom Laporan hero. */
+main.ui-page-frame .ui-page-root .st-page-shell > .st-page-header,
+main.ui-page-frame .ui-page-root .st-page-shell--report-header > .st-page-header,
+main.ui-page-frame .ui-page-root .st-report-hero,
+main.ui-page-frame .ui-page-root .st-report-like-header {
+    display: flex !important;
+    min-width: 0;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 22px !important;
+    padding: 21px 24px !important;
+    border: 1px solid #e2eaf5 !important;
+    border-radius: 17px !important;
+    background: linear-gradient(118deg, #ffffff 0%, #f9fbff 62%, #eef5ff 100%) !important;
+    box-shadow: 0 2px 8px rgb(23 43 77 / 4%), 0 12px 28px rgb(23 43 77 / 3%) !important;
+}
+main.ui-page-frame .ui-page-root .st-page-header .st-page-heading,
+main.ui-page-frame .ui-page-root .st-report-hero .st-report-hero-copy {
+    min-width: 0;
+    max-width: 760px;
+}
+main.ui-page-frame .ui-page-root .st-page-header .st-page-title,
+main.ui-page-frame .ui-page-root .st-report-hero .st-report-title {
+    margin: 0 !important;
+}
+main.ui-page-frame .ui-page-root .st-page-header .st-page-description,
+main.ui-page-frame .ui-page-root .st-report-hero .st-report-description {
+    max-width: 690px;
+}
+main.ui-page-frame .ui-page-root .st-report-hero-actions {
+    display: flex;
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+}
+main.ui-page-frame .ui-page-root .st-report-period {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-left: 1px solid var(--st-ds-border);
+    padding-left: 14px;
+}
+main.ui-page-frame .ui-page-root .st-report-period span {
+    color: var(--st-ds-subtle) !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+main.ui-page-frame .ui-page-root .st-report-period strong {
+    color: var(--st-ds-ink) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    white-space: nowrap;
+}
+
+/* Shared card surfaces and spacing. */
+main.ui-page-frame .ui-page-root .st-panel,
+main.ui-page-frame .ui-page-root .st-filter-panel,
+main.ui-page-frame .ui-page-root .st-table-panel,
+main.ui-page-frame .ui-page-root .st-report-panel,
+main.ui-page-frame .ui-page-root .st-report-kpi {
+    border: 1px solid var(--st-ds-border) !important;
+    border-radius: var(--st-ds-radius) !important;
+    background: var(--st-ds-surface) !important;
+    box-shadow: var(--st-ds-shadow) !important;
+}
+main.ui-page-frame .ui-page-root .st-filter-panel {
+    padding: 16px !important;
+}
+main.ui-page-frame .ui-page-root .st-panel > .border-b,
+main.ui-page-frame .ui-page-root .st-table-panel > .border-b,
+main.ui-page-frame .ui-page-root .st-report-panel-header {
+    border-color: var(--st-ds-border) !important;
+}
+
+/* Shared labels and controls. Keep compact forms compact, but use one type scale. */
+main.ui-page-frame .ui-page-root .st-page-shell label,
+main.ui-page-frame .ui-page-root .st-report-page label {
+    margin-bottom: 6px !important;
+    color: #43546d !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+main.ui-page-frame .ui-page-root .st-page-shell select,
+main.ui-page-frame .ui-page-root .st-page-shell textarea,
+main.ui-page-frame .ui-page-root .st-report-page input:not([type="hidden"]),
+main.ui-page-frame .ui-page-root .st-report-page select {
+    min-height: 42px !important;
+    border: 1px solid var(--st-ds-border-strong) !important;
+    border-radius: var(--st-ds-control-radius) !important;
+    background: #ffffff !important;
+    color: var(--st-ds-ink) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 13px !important;
+    font-weight: 450 !important;
+    line-height: 1.45 !important;
+    box-shadow: 0 1px 2px rgb(23 43 77 / 3%) !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell textarea {
+    min-height: 88px !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell input::placeholder,
+main.ui-page-frame .ui-page-root .st-page-shell textarea::placeholder {
+    color: #9aa8bb !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell input:focus,
+main.ui-page-frame .ui-page-root .st-page-shell select:focus,
+main.ui-page-frame .ui-page-root .st-page-shell textarea:focus,
+main.ui-page-frame .ui-page-root .st-report-page input:focus,
+main.ui-page-frame .ui-page-root .st-report-page select:focus {
+    border-color: var(--st-ds-primary) !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 3px rgb(52 120 246 / 13%) !important;
+}
+
+/* Buttons: consistent heights, font weight, radius and primary blue. */
+main.ui-page-frame .ui-page-root .st-primary-action,
+main.ui-page-frame .ui-page-root .st-report-export,
+main.ui-page-frame .ui-page-root .st-report-apply,
+main.ui-page-frame .ui-page-root .st-filter-actions .st-filter-submit,
+main.ui-page-frame .ui-page-root .st-btn-primary {
+    display: inline-flex !important;
+    min-height: 42px !important;
+    height: 42px;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    border: 1px solid #2864e8 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(180deg, #397df7 0%, #2864e8 100%) !important;
+    padding: 0 16px !important;
+    color: #ffffff !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 7px rgb(52 120 246 / 18%) !important;
+    transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+main.ui-page-frame .ui-page-root .st-primary-action:hover,
+main.ui-page-frame .ui-page-root .st-report-export:hover,
+main.ui-page-frame .ui-page-root .st-report-apply:hover,
+main.ui-page-frame .ui-page-root .st-filter-actions .st-filter-submit:hover,
+main.ui-page-frame .ui-page-root .st-btn-primary:hover {
+    background: var(--st-ds-primary-hover) !important;
+    box-shadow: 0 5px 13px rgb(52 120 246 / 22%) !important;
+    transform: translateY(-1px);
+}
+main.ui-page-frame .ui-page-root .st-filter-actions .st-filter-reset {
+    min-height: 42px !important;
+    height: 42px;
+    border: 1px solid var(--st-ds-border-strong) !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    padding: 0 14px !important;
+    color: #52637c !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+}
+
+/* Report tabs and filter toolbar share the application control language. */
+main.ui-page-frame .ui-page-root .st-report-toolbar {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--st-ds-border) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 2px rgb(23 43 77 / 3%), 0 5px 16px rgb(23 43 77 / 3%) !important;
+}
+main.ui-page-frame .ui-page-root .st-report-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+main.ui-page-frame .ui-page-root .st-report-tab {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 0 13px;
+    color: #5b6b82;
+    font-family: var(--st-ds-font);
+    font-size: 12.5px;
+    font-weight: 650;
+    text-decoration: none;
+}
+main.ui-page-frame .ui-page-root .st-report-tab:hover,
+main.ui-page-frame .ui-page-root .st-report-tab.is-active {
+    border-color: #d9e7ff;
+    background: var(--st-ds-primary-soft);
+    color: #245bd2;
+}
+main.ui-page-frame .ui-page-root .st-report-filter {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+}
+main.ui-page-frame .ui-page-root .st-report-date-field {
+    display: flex;
+    min-width: 145px;
+    flex-direction: column;
+    gap: 4px;
+}
+main.ui-page-frame .ui-page-root .st-report-date-field label {
+    margin: 0 !important;
+    color: var(--st-ds-muted) !important;
+    font-size: 10.5px !important;
+}
+main.ui-page-frame .ui-page-root .st-report-date-field input {
+    min-height: 38px !important;
+    height: 38px;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+}
+
+/* Tables: consistent header, body typography, separators and row hover. */
+main.ui-page-frame .ui-page-root .st-data-table {
+    color: var(--st-ds-body) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 13px !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+main.ui-page-frame .ui-page-root .st-data-table thead th {
+    height: 44px;
+    border-bottom: 1px solid var(--st-ds-border) !important;
+    background: #f6f9fe !important;
+    padding: 11px 15px !important;
+    color: #697a92 !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+main.ui-page-frame .ui-page-root .st-data-table tbody td {
+    border-bottom: 1px solid #edf1f7 !important;
+    padding: 12px 15px !important;
+    color: #4d5d74 !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    vertical-align: middle;
+}
+main.ui-page-frame .ui-page-root .st-data-table tbody tr:hover td {
+    background: #f8fbff !important;
+}
+
+/* Summary cards and report KPI cards. */
+main.ui-page-frame .ui-page-root .st-metric-card,
+main.ui-page-frame .ui-page-root .st-report-kpi {
+    border: 1px solid var(--st-ds-border) !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 2px rgb(23 43 77 / 3%), 0 5px 14px rgb(23 43 77 / 3%) !important;
+}
+main.ui-page-frame .ui-page-root .st-metric-card__label {
+    color: #66778f !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+}
+main.ui-page-frame .ui-page-root .st-metric-card__value {
+    color: var(--st-ds-ink) !important;
+    font-family: var(--st-ds-font) !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+}
+
+/* Use consistent link and utility text colors, while preserving semantic status colors. */
+main.ui-page-frame .ui-page-root .text-xs { font-size: 12px !important; line-height: 1.45 !important; }
+main.ui-page-frame .ui-page-root .text-sm { font-size: 13px !important; line-height: 1.5 !important; }
+main.ui-page-frame .ui-page-root .text-base { font-size: 14px !important; line-height: 1.5 !important; }
+main.ui-page-frame .ui-page-root button[class*="rounded"],
+main.ui-page-frame .ui-page-root a[class*="rounded"] {
+    font-family: var(--st-ds-font) !important;
+}
+main.ui-page-frame .ui-page-root .bg-blue-600 { background-color: var(--st-ds-primary) !important; }
+main.ui-page-frame .ui-page-root .bg-blue-700,
+main.ui-page-frame .ui-page-root .hover\:bg-blue-700:hover { background-color: var(--st-ds-primary-hover) !important; }
+main.ui-page-frame .ui-page-root .border-blue-600,
+main.ui-page-frame .ui-page-root .border-blue-500 { border-color: var(--st-ds-primary) !important; }
+main.ui-page-frame .ui-page-root .text-slate-900 { color: var(--st-ds-ink) !important; }
+main.ui-page-frame .ui-page-root .text-slate-800 { color: #263a59 !important; }
+main.ui-page-frame .ui-page-root .text-slate-700 { color: #43546d !important; }
+main.ui-page-frame .ui-page-root .text-slate-600 { color: #56677f !important; }
+main.ui-page-frame .ui-page-root .text-slate-500 { color: var(--st-ds-muted) !important; }
+main.ui-page-frame .ui-page-root .text-slate-400 { color: var(--st-ds-subtle) !important; }
+main.ui-page-frame .ui-page-root .border-slate-100,
+main.ui-page-frame .ui-page-root .border-slate-200 { border-color: var(--st-ds-border) !important; }
+main.ui-page-frame .ui-page-root .bg-blue-50 { background-color: var(--st-ds-primary-soft) !important; }
+main.ui-page-frame .ui-page-root .text-blue-600,
+main.ui-page-frame .ui-page-root .text-blue-700 { color: #2864e8 !important; }
+
+/* Mobile: maintain the same hierarchy without squeezing header actions or filters. */
+@media (max-width: 760px) {
+    main.ui-page-frame .ui-page-root .st-page-shell > .st-page-header,
+    main.ui-page-frame .ui-page-root .st-page-shell--report-header > .st-page-header,
+    main.ui-page-frame .ui-page-root .st-report-hero,
+    main.ui-page-frame .ui-page-root .st-report-like-header {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+        padding: 17px 18px !important;
+    }
+    main.ui-page-frame .ui-page-root .st-report-hero-actions,
+    main.ui-page-frame .ui-page-root .st-report-filter {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    main.ui-page-frame .ui-page-root .st-page-header .st-primary-action,
+    main.ui-page-frame .ui-page-root .st-report-hero .st-report-export {
+        width: 100%;
+    }
+    main.ui-page-frame .ui-page-root .st-report-toolbar {
+        align-items: stretch;
+    }
+    main.ui-page-frame .ui-page-root .st-report-filter {
+        align-items: end;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    main.ui-page-frame .ui-page-root *,
+    main.ui-page-frame .ui-page-root *::before,
+    main.ui-page-frame .ui-page-root *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+/* ST DESIGN SYSTEM GLOBAL V4 END */
+
+/* ST PHONE INPUT + MASTER FORM HEADER POLISH BEGIN */
+/* Shared +62 phone field: one clean outer border, no nested input border. */
+.st-page-shell .st-phone-field {
+    box-sizing: border-box !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+    border: 1px solid #d5deeb !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 3%) !important;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.st-page-shell .st-phone-field:focus-within {
+    border-color: #3478f6 !important;
+    box-shadow: 0 0 0 3px rgb(52 120 246 / 12%) !important;
+}
+
+.st-page-shell .st-phone-field__prefix {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    height: 44px !important;
+    flex: 0 0 64px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-right: 1px solid #e6ebf2 !important;
+    border-radius: 0 !important;
+    background: #f6f8fc !important;
+    padding: 0 12px !important;
+    color: #53627a !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+main .st-page-shell .st-phone-field input.st-phone-field__input {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    padding: 0 14px !important;
+    color: #25344d !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+}
+
+main .st-page-shell .st-phone-field input.st-phone-field__input::placeholder {
+    color: #a0adbf !important;
+    opacity: 1;
+}
+
+main .st-page-shell .st-phone-field input.st-phone-field__input:focus {
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hero header on Tenant and Office Boy create/edit pages. */
+.st-page-shell .st-page-header--form {
+    box-sizing: border-box !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 22px !important;
+    padding: 22px 24px !important;
+    border: 1px solid #e3eaf5 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(118deg, #ffffff 0%, #f5f8ff 100%) !important;
+    box-shadow: 0 2px 12px rgb(30 64 120 / 5%) !important;
+}
+
+.st-page-shell .st-page-header--form .st-page-heading {
+    min-width: 0 !important;
+}
+
+.st-page-shell .st-page-header--form .st-page-eyebrow {
+    margin: 0 0 7px !important;
+    color: #3473df !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 10.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: .16em !important;
+    text-transform: uppercase !important;
+}
+
+.st-page-shell .st-page-header--form .st-page-title {
+    margin: 0 !important;
+    color: #172b4d !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: clamp(24px, 2vw, 30px) !important;
+    font-weight: 750 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.035em !important;
+}
+
+.st-page-shell .st-page-header--form .st-page-description {
+    max-width: 720px !important;
+    margin: 7px 0 0 !important;
+    color: #71819a !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+}
+
+.st-page-shell .st-page-header-action {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    min-height: 42px !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    border: 1px solid #dce4f0 !important;
+    border-radius: 11px !important;
+    background: #fff !important;
+    padding: 0 15px !important;
+    color: #53627a !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 3%) !important;
+    transition: border-color .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.st-page-shell .st-page-header-action:hover {
+    border-color: #bfd0eb !important;
+    background: #f8faff !important;
+    color: #2864e8 !important;
+    box-shadow: 0 3px 9px rgb(40 100 232 / 8%) !important;
+}
+
+.st-page-shell .st-page-header-action svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+}
+
+@media (max-width: 767px) {
+    .st-page-shell .st-page-header--form {
+        align-items: stretch !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        padding: 18px !important;
+    }
+
+    .st-page-shell .st-page-header-action {
+        width: 100% !important;
+    }
+}
+/* ST PHONE INPUT + MASTER FORM HEADER POLISH END */
+
+/* REPORT DATE FILTER V2 — align with Activity Log controls. */
+.st-report-toolbar--tabs {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 10px !important;
+    border: 1px solid var(--st-ui-border) !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: var(--st-ui-shadow) !important;
+}
+
+.st-report-toolbar--tabs .st-report-tabs {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.st-report-filter-panel {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 16px 18px !important;
+}
+
+.st-report-date-form {
+    width: 100%;
+    margin: 0;
+}
+
+.st-filter-grid--report {
+    display: grid;
+    min-width: 0;
+    align-items: end;
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+    gap: 13px 14px;
+}
+
+.st-filter-grid--report > div {
+    min-width: 0;
+}
+
+.st-report-filter-panel label {
+    margin-bottom: 7px !important;
+    color: #485870 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+}
+
+.st-report-filter-panel input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 9px 12px !important;
+    border: 1px solid var(--st-ui-border-strong) !important;
+    border-radius: var(--st-ui-control-radius) !important;
+    background: #fff !important;
+    color: var(--st-ui-ink) !important;
+    font-family: var(--st-ui-font) !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 2%) !important;
+}
+
+.st-report-filter-panel input[type="date"]:focus {
+    border-color: var(--st-ui-blue) !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 3px rgb(40 100 232 / 12%) !important;
+}
+
+.st-filter-grid--report .st-filter-actions {
+    display: flex;
+    min-width: max-content;
+    min-height: 42px;
+    align-items: end;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    .st-filter-grid--report {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .st-filter-grid--report .st-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 600px) {
+    .st-report-toolbar--tabs {
+        padding: 9px !important;
+    }
+
+    .st-report-toolbar--tabs .st-report-tabs {
+        width: 100%;
+    }
+
+    .st-filter-grid--report {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .st-filter-grid--report .st-filter-actions {
+        grid-column: auto;
+        display: grid;
+        grid-template-columns: minmax(88px, .75fr) minmax(0, 1.5fr);
+    }
+
+    .st-filter-grid--report .st-filter-actions .st-filter-reset,
+    .st-filter-grid--report .st-filter-actions .st-filter-submit {
+        width: 100%;
+    }
+}
+
+/* REPORT STAT CARDS — reuse the shared application metric component. */
+.st-report-metrics-two .st-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 560px) {
+    .st-report-metrics-two .st-metric-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
