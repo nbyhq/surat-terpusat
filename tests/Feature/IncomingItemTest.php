@@ -181,7 +181,8 @@ class IncomingItemTest extends TestCase
                 'title' => 'Surat Pengujian SMTP',
             ])
             ->assertRedirect(route('operator.incoming-items.create'))
-            ->assertSessionHas('status');
+            ->assertSessionHas('status')
+            ->assertSessionHas('mail_warning');
 
         $this->assertDatabaseHas('incoming_items', [
             'sender_name' => 'PT Pos Indonesia',
@@ -189,6 +190,8 @@ class IncomingItemTest extends TestCase
             'title' => 'Surat Pengujian SMTP',
             'status' => 'pending',
         ]);
+
+        $this->assertDatabaseHas('activity_logs', ['action' => 'mail.failed']);
     }
 
 
@@ -229,5 +232,54 @@ class IncomingItemTest extends TestCase
             ->assertSessionHasErrors(['sender_name', 'title']);
 
         $this->assertSame(0, IncomingItem::count());
+    }
+
+    public function test_operator_is_warned_when_recipient_has_no_email(): void
+    {
+        Mail::fake();
+
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+        $employee->update(['email' => null]);
+
+        $this->actingAs($operator)
+            ->post(route('operator.incoming-items.store'), [
+                'arrived_at' => now()->format('Y-m-d\TH:i'),
+                'sender_name' => 'PT Pos Indonesia',
+                'recipient_type' => 'employee',
+                'employee_nipeg' => $employee->nipeg,
+                'item_type' => 'letter',
+                'category' => 'official',
+                'title' => 'Surat Tanpa Email',
+            ])
+            ->assertSessionHas('status')
+            ->assertSessionHas('mail_warning');
+
+        Mail::assertNothingSent();
+
+        $this->assertDatabaseHas('activity_logs', ['action' => 'mail.missing_recipient']);
+    }
+
+    public function test_no_warning_is_shown_when_email_is_sent(): void
+    {
+        Mail::fake();
+
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+
+        $this->actingAs($operator)
+            ->post(route('operator.incoming-items.store'), [
+                'arrived_at' => now()->format('Y-m-d\TH:i'),
+                'sender_name' => 'PT Pos Indonesia',
+                'recipient_type' => 'employee',
+                'employee_nipeg' => $employee->nipeg,
+                'item_type' => 'letter',
+                'category' => 'official',
+                'title' => 'Surat Dengan Email',
+            ])
+            ->assertSessionHas('status')
+            ->assertSessionMissing('mail_warning');
+
+        Mail::assertSent(IncomingItemReceivedMail::class);
     }
 }

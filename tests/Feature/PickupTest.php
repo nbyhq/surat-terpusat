@@ -241,7 +241,8 @@ class PickupTest extends TestCase
                 'photo' => $this->createPhoto(),
             ])
             ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
-            ->assertSessionHas('success');
+            ->assertSessionHas('success')
+            ->assertSessionHas('mail_warning');
 
         $this->assertDatabaseHas('incoming_items', [
             'id' => $incomingItem->id,
@@ -252,6 +253,8 @@ class PickupTest extends TestCase
             'incoming_item_id' => $incomingItem->id,
             'actual_picker_name' => 'Pegawai Pengujian',
         ]);
+
+        $this->assertDatabaseHas('activity_logs', ['action' => 'mail.failed']);
     }
 
 

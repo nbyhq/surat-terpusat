@@ -156,7 +156,7 @@
                                     <form
                                         action="{{ route('operator.office-boys.destroy', $officeBoy) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Hapus data OB {{ $officeBoy->name }}? Data akan dipindahkan ke arsip.')"
+                                        data-confirm="Hapus data OB {{ $officeBoy->name }}? Data akan dipindahkan ke arsip."
                                     >
                                         @csrf
                                         @method('DELETE')
