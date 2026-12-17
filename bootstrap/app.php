@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,6 +14,18 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'active' => EnsureUserIsActive::class,
+        ]);
+
+        $middleware->web(append: [
+            SecurityHeaders::class,
+        ]);
+
+        // AKTIFKAN HANYA bila aplikasi berada di belakang reverse proxy / load balancer
+        // milik tim infra. Isi dengan IP proxy-nya. Tanpa ini, request()->ip() berisi IP proxy,
+        // sehingga throttle login dan kolom ip_address di Activity Log salah.
+        // $middleware->trustProxies(at: ['10.10.0.5']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

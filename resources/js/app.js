@@ -770,3 +770,48 @@ const initializeStReportCharts = () => {
 };
 
 document.addEventListener('DOMContentLoaded', initializeStReportCharts);
+
+// Konfirmasi hapus/arsip tanpa inline JavaScript (nama diambil sebagai teks, bukan kode).
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    const message = form instanceof HTMLFormElement ? form.dataset.confirm : null;
+
+    if (message && !window.confirm(message)) {
+        event.preventDefault();
+    }
+});
+
+// Cegah klik ganda pada form pencatatan kiriman.
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+
+    if (
+        !(form instanceof HTMLFormElement) ||
+        !form.classList.contains('st-incoming-create-form') ||
+        event.defaultPrevented
+    ) {
+        return;
+    }
+
+    if (form.dataset.submitting === '1') {
+        event.preventDefault();
+        return;
+    }
+
+    form.dataset.submitting = '1';
+    form.querySelectorAll('button[type="submit"]').forEach((button) => {
+        button.disabled = true;
+    });
+});
+
+// Pulihkan tombol bila halaman dimuat ulang dari cache tombol "Kembali".
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+
+    document.querySelectorAll('.st-incoming-create-form').forEach((form) => {
+        delete form.dataset.submitting;
+        form.querySelectorAll('button[type="submit"]').forEach((button) => {
+            button.disabled = false;
+        });
+    });
+});

@@ -195,6 +195,14 @@
                     @error('tracking_number')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                     @enderror
+
+                    @if ($errors->has('duplicate_tracking'))
+                        <label class="mt-2 flex items-start gap-2 text-xs font-medium text-amber-700">
+                            <input type="checkbox" name="confirm_duplicate" value="1"
+                                class="mt-0.5 rounded border-slate-300">
+                            <span>Tetap simpan, nomor resi ini memang untuk transaksi yang berbeda.</span>
+                        </label>
+                    @endif
                 </div>
 
                 {{-- Catatan tambahan --}}

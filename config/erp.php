@@ -5,7 +5,7 @@ return [
     'connection' => 'erp',
 
     // Nama tabel atau view pegawai di database ERP
-    'table' => env('ERP_EMPLOYEE_TABLE', 'pegawai'),
+    'table' => env('ERP_EMPLOYEE_TABLE') ?: 'pegawai',
 
     // Pemetaan: kolom lokal (employees) => kolom di ERP
     'columns' => [

@@ -225,7 +225,7 @@
                                     <form
                                         action="{{ route('operator.tenants.destroy', $tenant) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Yakin mengarsipkan tenant {{ $tenant->name }}?')"
+                                        data-confirm="Yakin mengarsipkan tenant {{ $tenant->name }}?"
                                     >
                                         @csrf
                                         @method('DELETE')
