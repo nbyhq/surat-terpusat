@@ -311,17 +311,6 @@
                                 .' · '.($details['reference_no'] ?? '');
                             $tone = 'green';
 
-                        } elseif ($action === 'employee.synced') {
-                            $activityTitle = 'Sinkronisasi pegawai berhasil';
-                            $activityDescription = number_format($details['erp_rows'] ?? 0)
-                                .' data ERP diproses';
-                            $tone = 'blue';
-
-                        } elseif ($action === 'employee.sync_failed') {
-                            $activityTitle = 'Sinkronisasi pegawai gagal';
-                            $activityDescription = $details['message'] ?? 'Terjadi kesalahan';
-                            $tone = 'red';
-
                         } elseif ($subject === 'Tenant' || $subject === 'OfficeBoy') {
                             $subjectLabel = $subject === 'Tenant' ? 'Tenant' : 'Office Boy';
 

@@ -342,7 +342,7 @@
 
                     @if ($divisions->isEmpty() && ! $hasEmployeesWithoutDivision && $employees->isNotEmpty())
                         <p class="mt-1 text-xs text-amber-700">
-                            Data divisi pegawai belum tersedia dari ERP.
+                            Data divisi pegawai belum tersedia.
                         </p>
                     @endif
                 </div>
@@ -386,7 +386,7 @@
 
                     @if ($employees->isEmpty())
                         <p class="mt-1 text-xs text-amber-700">
-                            Belum tersedia pegawai aktif. Periksa sinkronisasi ERP.
+                            Belum tersedia pegawai aktif.
                         </p>
                     @endif
 
