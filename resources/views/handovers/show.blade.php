@@ -202,7 +202,7 @@
                 <div class="mt-6 border-t border-slate-100 pt-6">
                     <h3 class="mb-3 text-sm font-semibold text-slate-800">Foto Bukti</h3>
 
-                    @if ($pickup->photo_path)
+                    @if ($pickup->photo_path || $pickup->handoverBatch?->photo_path)
                         <a
                             href="{{ route('operator.pickup-records.photo', $pickup) }}"
                             target="_blank"

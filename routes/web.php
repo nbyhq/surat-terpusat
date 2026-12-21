@@ -64,6 +64,15 @@ Route::middleware(['auth', 'active'])
         Route::get('/handovers', [PickupController::class, 'index'])
             ->name('handovers.index');
 
+        Route::post('/handovers/bulk/prepare', [PickupController::class, 'prepareBulk'])
+            ->name('handovers.bulk.prepare');
+
+        Route::get('/handovers/bulk', [PickupController::class, 'createBulk'])
+            ->name('handovers.bulk.create');
+
+        Route::post('/handovers/bulk/complete', [PickupController::class, 'storeBulk'])
+            ->name('handovers.bulk.store');
+
         Route::get('/handovers/{incomingItem}', [PickupController::class, 'show'])
             ->name('handovers.show');
 
