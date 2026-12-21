@@ -251,16 +251,6 @@
                     );
 
                     $oldEmployeeDivision = $oldEmployee?->division;
-
-                    $oldDivisionFilter = $oldEmployee
-                        ? (filled($oldEmployeeDivision)
-                            ? trim($oldEmployeeDivision)
-                            : '__NO_DIVISION__')
-                        : '';
-
-                    $hasEmployeesWithoutDivision = $employees->contains(
-                        fn ($employee) => blank($employee->division)
-                    );
                 @endphp
 
 
@@ -276,7 +266,7 @@
                             name="recipient_type"
                             data-recipient-type
                             required
-                            class="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                            class="w-full h-[42px] appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                         >
                             <option value="employee" @selected(old('recipient_type', 'employee') === 'employee')>
                                 Pegawai
@@ -295,58 +285,6 @@
                 </div>
 
 
-                {{-- Filter Divisi Pegawai --}}
-                <div
-                    class="lg:col-span-3"
-                    data-recipient-section="employee"
-                    @if (old('recipient_type', 'employee') !== 'employee') hidden @endif
-                >
-                    <label for="employee_division" class="mb-1.5 block text-xs font-semibold text-slate-700">
-                        Pilih Divisi <span class="text-red-500">*</span>
-                    </label>
-
-                    <div class="relative">
-                        <select
-                            id="employee_division"
-                            data-employee-division-filter
-                            @if (old('recipient_type', 'employee') !== 'employee') disabled @endif
-                            class="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-                        >
-                            <option value="">Pilih divisi</option>
-
-                            @foreach ($divisions as $division)
-                                <option
-                                    value="{{ $division }}"
-                                    @selected($oldDivisionFilter === $division)
-                                >
-                                    {{ $division }}
-                                </option>
-                            @endforeach
-
-                            @if ($hasEmployeesWithoutDivision)
-                                <option
-                                    value="__NO_DIVISION__"
-                                    @selected($oldDivisionFilter === '__NO_DIVISION__')
-                                >
-                                    Tanpa Divisi
-                                </option>
-                            @endif
-                        </select>
-
-                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m7 10 5 5 5-5"/>
-                        </svg>
-                    </div>
-
-                    @if ($divisions->isEmpty() && ! $hasEmployeesWithoutDivision && $employees->isNotEmpty())
-                        <p class="mt-1 text-xs text-amber-700">
-                            Data divisi pegawai belum tersedia.
-                        </p>
-                    @endif
-                </div>
-
                 {{-- Pegawai --}}
                 <div
                     class="lg:col-span-3"
@@ -362,7 +300,7 @@
                             id="employee_nipeg"
                             name="employee_nipeg"
                             @if (old('recipient_type', 'employee') !== 'employee') disabled @endif
-                            class="w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                            class="w-full h-[42px] appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                         >
                             <option value="">Pilih pegawai</option>
 
@@ -372,7 +310,7 @@
                                     data-division="{{ filled($employee->division) ? trim($employee->division) : '__NO_DIVISION__' }}"
                                     @selected(old('employee_nipeg') === $employee->nipeg)
                                 >
-                                    {{ $employee->name }} — {{ $employee->nipeg }}
+                                    {{ $employee->name }} — {{ $employee->nipeg }} ({{ filled($employee->division) ? trim($employee->division) : 'Divisi belum tersedia' }})
                                 </option>
                             @endforeach
                         </select>
@@ -395,7 +333,44 @@
                     @enderror
                 </div>
 
-                {{-- Tenant --}}
+                {{-- Filter Divisi Pegawai --}}
+                    <div
+                        class="lg:col-span-3"
+                        data-recipient-section="employee"
+                        @if(old('recipient_type', 'employee') !== 'employee') hidden @endif
+                    >
+                        <label for="employee_division" class="mb-1.5 block text-xs font-semibold text-slate-700">
+                            Divisi Pegawai
+                        </label>
+
+                        <div class="relative">
+                            <select
+                                id="employee_division"
+                                data-employee-division-filter
+                                data-recipient-optional
+                                class="w-full h-[42px] appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                            >
+                                <option value="">Semua divisi</option>
+
+                                @foreach($divisions as $division)
+                                    <option value="{{ $division }}">
+                                        {{ $division }}
+                                    </option>
+                                @endforeach
+
+                                <option value="__NO_DIVISION__">
+                                    Belum memiliki divisi
+                                </option>
+                            </select>
+                            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m7 10 5 5 5-5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    {{-- Tenant --}}
                 <div
                     class="lg:col-span-6"
                     data-recipient-section="tenant"

@@ -99,6 +99,7 @@ class IncomingItemController extends Controller
             ->orderBy('name')
             ->get(['nipeg', 'name', 'division']);
 
+
         $divisions = $employees
             ->pluck('division')
             ->map(fn ($division) => trim((string) $division))
