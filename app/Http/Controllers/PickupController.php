@@ -189,14 +189,15 @@ class PickupController extends Controller
         // Kirim pemberitahuan setelah status dan catatan serah terima tersimpan.
         $incomingItem->refresh();
 
-        $mailNotificationService->sendPickupCompleted(
+        $mailResult = $mailNotificationService->sendPickupCompleted(
             $incomingItem,
             $pickupRecord
         );
 
         return redirect()
             ->route('operator.incoming-items.index', ['status' => 'picked_up'])
-            ->with('success', 'Serah terima berhasil dikonfirmasi dan bukti foto tersimpan.');
+            ->with('success', 'Serah terima berhasil dikonfirmasi dan bukti foto tersimpan.')
+            ->with('mail_warning', $mailNotificationService->warningFor($mailResult, 'serah terima', $incomingItem));
     }
 
     public function photo(PickupRecord $pickupRecord): StreamedResponse

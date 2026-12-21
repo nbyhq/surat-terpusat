@@ -6,6 +6,9 @@
 @section('content')
     @php
         $actionLabels = [
+            'auth.login' => 'Login',
+            'auth.logout' => 'Logout',
+            'auth.login_failed' => 'Login gagal',
             'incoming_item.created' => 'Input surat / paket',
             'tenant.created' => 'Tambah tenant',
             'tenant.updated' => 'Perbarui tenant',
@@ -19,6 +22,7 @@
         $detailLabels = [
             'reference_no' => 'Nomor referensi',
             'name' => 'Nama',
+            'username' => 'Username',
             'unit' => 'Unit',
             'recipient' => 'Penerima',
             'recipient_name' => 'Nama penerima',

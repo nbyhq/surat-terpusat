@@ -2,23 +2,32 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        RateLimiter::for('login', function (Request $request) {
+            $username = Str::lower(trim((string) $request->input('username')));
+
+            return [
+                // Longgar per IP, agar kantor satu jaringan tidak saling mengunci.
+                Limit::perMinute(30)->by('ip:'.$request->ip()),
+                // Ketat untuk kombinasi username + IP.
+                Limit::perMinute(5)->by('pair:'.$username.'|'.$request->ip()),
+                // Menahan tebakan password terdistribusi terhadap satu akun.
+                Limit::perMinutes(10, 20)->by('user:'.$username),
+            ];
+        });
     }
 }

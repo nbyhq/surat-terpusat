@@ -120,6 +120,10 @@ class EmployeeSeeder extends Seeder
         ];
 
         foreach ($employees as $employee) {
+            if ($employee['email'] !== null) {
+                $employee['email'] = strtolower($employee['nipeg']).'@example.test';
+            }
+
             Employee::updateOrCreate(
                 ['nipeg' => $employee['nipeg']],
                 $employee

@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class IncomingItemController extends Controller
@@ -33,6 +34,8 @@ class IncomingItemController extends Controller
                 'nullable',
                 Rule::in(['official', 'non_official']),
             ],
+        ],[
+            'arrived_at.before_or_equal' => 'Tanggal dan waktu masuk tidak boleh di masa depan.',
         ]);
 
         $query = IncomingItem::with(['employee', 'tenant',
@@ -96,6 +99,7 @@ class IncomingItemController extends Controller
             ->orderBy('name')
             ->get(['nipeg', 'name', 'division']);
 
+
         $divisions = $employees
             ->pluck('division')
             ->map(fn ($division) => trim((string) $division))
@@ -117,7 +121,7 @@ class IncomingItemController extends Controller
     public function store(Request $request, MailNotificationService $mailNotificationService): RedirectResponse
     {
         $validated = $request->validate([
-            'arrived_at' => ['required', 'date'],
+            'arrived_at' => ['required', 'date', 'before_or_equal:now'],
             'sender_name' => ['required', 'string', 'max:255'],
 
             'recipient_type' => [
@@ -165,7 +169,23 @@ class IncomingItemController extends Controller
                 'nullable',
                 Rule::in(['dashboard', 'create']),
             ],
+        ],[
+            'arrived_at.before_or_equal' => 'Tanggal dan waktu masuk tidak boleh di masa depan.',
         ]);
+
+        // Peringatan resi ganda: bisa diabaikan operator dengan mencentang "Tetap simpan".
+        if (filled($validated['tracking_number'] ?? null) && ! $request->boolean('confirm_duplicate')) {
+            $existing = IncomingItem::query()
+                ->where('tracking_number', $validated['tracking_number'])
+                ->first(['reference_no']);
+
+            if ($existing) {
+                throw ValidationException::withMessages([
+                    'duplicate_tracking' => "Nomor resi ini sudah tercatat pada {$existing->reference_no}. "
+                        .'Centang "Tetap simpan" bila memang transaksi yang berbeda.',
+                ]);
+            }
+        }
 
         $returnTo = $validated['return_to'] ?? 'create';
 
@@ -248,16 +268,14 @@ class IncomingItemController extends Controller
         });
 
         // Email dikirim setelah transaksi database berhasil di-commit.
-        $mailNotificationService->sendIncomingItemReceived($item);
+        $mailResult = $mailNotificationService->sendIncomingItemReceived($item);
 
-        if ($returnTo === 'dashboard') {
-            return redirect()
-                ->route('operator.dashboard', ['tab' => 'create'])
-                ->with('status', 'Surat atau paket berhasil dicatat.');
-        }
+        $redirect = $returnTo === 'dashboard'
+            ? redirect()->route('operator.dashboard', ['tab' => 'create'])
+            : redirect()->route('operator.incoming-items.create');
 
-        return redirect()
-            ->route('operator.incoming-items.create')
-            ->with('status', 'Surat atau paket berhasil dicatat.');
+        return $redirect
+            ->with('status', 'Surat atau paket berhasil dicatat.')
+            ->with('mail_warning', $mailNotificationService->warningFor($mailResult, 'kedatangan', $item));
     }
 }

@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (select) {
                     select.disabled = !active;
-                    select.required = active;
+                    select.required = active && !select.hasAttribute('data-recipient-optional');
                 }
             });
         };
@@ -103,66 +103,79 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Filter nama pegawai berdasarkan divisi.
-    // Divisi hanya digunakan sebagai filter, tidak dikirim ke server.
-    const employeeDivisionFilter = document.querySelector(
-        '[data-employee-division-filter]'
-    );
-
+    // Sinkronisasi dropdown Pegawai dan Divisi.
+    const employeeDivisionFilter = document.getElementById('employee_division');
     const employeeSelect = document.getElementById('employee_nipeg');
 
     if (employeeDivisionFilter && employeeSelect) {
         const employeeOptions = Array.from(employeeSelect.options)
-            .filter((option) => option.value !== '');
+            .filter(option => option.value !== '');
 
-        const employeePlaceholder = employeeSelect.querySelector(
-            'option[value=""]'
-        );
-
-        const updateEmployeeOptions = (resetSelection = false) => {
+        // Filter pegawai berdasarkan divisi yang dipilih.
+        const updateEmployeeOptions = () => {
             const selectedDivision = employeeDivisionFilter.value;
-
-            if (resetSelection) {
-                employeeSelect.value = '';
-            }
-
-            employeeOptions.forEach((option) => {
-                const matchesDivision = selectedDivision !== ''
-                    && option.dataset.division === selectedDivision;
-
-                option.hidden = !matchesDivision;
-                option.disabled = !matchesDivision;
-            });
-
             const selectedEmployee = employeeSelect.selectedOptions[0];
 
+            // Kosongkan pegawai apabila tidak sesuai dengan divisi.
             if (
-                selectedEmployee?.value
-                && selectedEmployee.dataset.division !== selectedDivision
+                selectedEmployee?.value &&
+                selectedDivision !== '' &&
+                selectedEmployee.dataset.division !== selectedDivision
             ) {
                 employeeSelect.value = '';
             }
 
-            employeeSelect.disabled = (
-                !selectedDivision || employeeDivisionFilter.disabled
-            );
+            employeeOptions.forEach(option => {
+                const matchesDivision =
+                    selectedDivision === '' ||
+                    option.dataset.division === selectedDivision;
 
-            if (employeePlaceholder) {
-                employeePlaceholder.textContent = selectedDivision
-                    ? 'Pilih pegawai'
-                    : 'Pilih divisi terlebih dahulu';
-            }
+                option.hidden = !matchesDivision;
+                option.disabled = !matchesDivision;
+            });
         };
 
-        employeeDivisionFilter.addEventListener('change', () => {
-            updateEmployeeOptions(true);
-        });
+        // Ketika pegawai dipilih, dropdown divisi otomatis mengikuti.
+        const syncDivisionFromEmployee = () => {
+            const selectedEmployee = employeeSelect.selectedOptions[0];
 
-        recipientType?.addEventListener('change', () => {
+            if (!selectedEmployee?.value) {
+                updateEmployeeOptions();
+                return;
+            }
+
+            const employeeDivision =
+                selectedEmployee.dataset.division || '__NO_DIVISION__';
+
+            const matchingDivision = Array.from(
+                employeeDivisionFilter.options
+            ).find(option => option.value === employeeDivision);
+
+            if (matchingDivision) {
+                employeeDivisionFilter.value = employeeDivision;
+            }
+
             updateEmployeeOptions();
-        });
+        };
 
-        updateEmployeeOptions();
+        // Operator boleh memilih divisi terlebih dahulu.
+        employeeDivisionFilter.addEventListener(
+            'change',
+            updateEmployeeOptions
+        );
+
+        // Operator boleh memilih pegawai terlebih dahulu.
+        employeeSelect.addEventListener(
+            'change',
+            syncDivisionFromEmployee
+        );
+
+        // Pulihkan divisi berdasarkan pegawai lama jika ada.
+        if (employeeSelect.value) {
+            syncDivisionFromEmployee();
+        } else {
+            updateEmployeeOptions();
+        }
     }
 
     // Master Data dropdown: close when clicking outside or pressing Escape.
@@ -770,3 +783,303 @@ const initializeStReportCharts = () => {
 };
 
 document.addEventListener('DOMContentLoaded', initializeStReportCharts);
+
+
+// Modal konfirmasi pengarsipan Tenant dan Office Boy.
+const stConfirmedForms = new WeakSet();
+
+let stConfirmationModal = null;
+let stPendingForm = null;
+let stPendingSubmitter = null;
+let stPreviousFocus = null;
+let stPreviousBodyOverflow = '';
+
+const closeStConfirmationModal = () => {
+    if (!stConfirmationModal) return;
+
+    stConfirmationModal.classList.add('hidden');
+    stConfirmationModal.classList.remove('flex');
+
+    document.body.style.overflow = stPreviousBodyOverflow;
+
+    const previousFocus = stPreviousFocus;
+
+    stPendingForm = null;
+    stPendingSubmitter = null;
+    stPreviousFocus = null;
+
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus();
+    }
+};
+
+const createStConfirmationModal = () => {
+    if (stConfirmationModal) return stConfirmationModal;
+
+    const modal = document.createElement('div');
+
+    modal.dataset.stConfirmationModal = 'true';
+
+    modal.className =
+        'fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]';
+
+    modal.innerHTML = `
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="st-confirmation-title"
+            aria-describedby="st-confirmation-message st-confirmation-note"
+            class="w-full max-w-md overflow-hidden rounded-[18px] border border-slate-200 bg-white shadow-2xl"
+        >
+            <div class="px-6 pt-7 sm:px-7">
+                <div class="flex items-start gap-4">
+                    <div class="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-red-100 bg-red-50 text-red-600">
+                        <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4h8v2"></path>
+                        <path d="M19 6l-1 14H6L5 6"></path>
+                        <path d="M10 11v5"></path>
+                        <path d="M14 11v5"></path>
+                    </svg>
+                    </div>
+
+                    <div class="min-w-0 flex-1 pt-0.5">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-red-600">
+                            Konfirmasi Pengarsipan
+                        </p>
+
+                        <h2
+                            id="st-confirmation-title"
+                            class="mt-2 text-lg font-bold tracking-tight text-slate-800"
+                        >
+                            Data akan diarsipkan?
+                        </h2>
+                    </div>
+                </div>
+
+                <p
+                    id="st-confirmation-message"
+                    data-st-confirmation-message
+                    class="mt-5 text-sm leading-7 text-slate-600"
+                ></p>
+
+                <div class="mt-4 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50/80 p-4">
+                    <svg
+                        class="mt-0.5 shrink-0 text-red-600"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 8v4"></path>
+                        <path d="M12 16h.01"></path>
+                    </svg>
+
+                    <p
+                        id="st-confirmation-note"
+                        class="text-xs leading-5 text-red-900"
+                    >
+                        Setelah dikonfirmasi, data akan dipindahkan ke arsip dan tidak lagi ditampilkan pada daftar aktif.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col-reverse gap-2 px-6 pb-7 sm:flex-row sm:justify-end sm:px-7">
+                <button
+                    type="button"
+                    data-st-confirmation-cancel
+                    class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="button"
+                    data-st-confirmation-accept
+                    class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-red-700 active:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                    Ya, Arsipkan
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    stConfirmationModal = modal;
+
+    modal.querySelector('[data-st-confirmation-cancel]')
+        .addEventListener('click', closeStConfirmationModal);
+
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            closeStConfirmationModal();
+        }
+    });
+
+    modal.querySelector('[data-st-confirmation-accept]')
+        .addEventListener('click', () => {
+            const form = stPendingForm;
+            const submitter = stPendingSubmitter;
+
+            closeStConfirmationModal();
+
+            if (!(form instanceof HTMLFormElement) || !form.isConnected) {
+                return;
+            }
+
+            stConfirmedForms.add(form);
+
+            if (
+                submitter instanceof HTMLElement &&
+                submitter.form === form
+            ) {
+                form.requestSubmit(submitter);
+            } else {
+                form.requestSubmit();
+            }
+        });
+
+    document.addEventListener('keydown', (event) => {
+        if (!stConfirmationModal ||
+            stConfirmationModal.classList.contains('hidden')) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeStConfirmationModal();
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const buttons = stConfirmationModal.querySelectorAll(
+                'button:not([disabled])'
+            );
+
+            const first = buttons[0];
+            const last = buttons[buttons.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    return modal;
+};
+
+const openStConfirmationModal = (message, form, submitter) => {
+    const modal = createStConfirmationModal();
+
+    stPendingForm = form;
+    stPendingSubmitter = submitter;
+
+    stPreviousFocus =
+        document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+
+    stPreviousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Pesan dinamis dimasukkan sebagai teks untuk mencegah Stored XSS.
+    modal.querySelector('[data-st-confirmation-message]').textContent = message;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    modal.querySelector('[data-st-confirmation-cancel]').focus();
+};
+
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    // Izinkan submit ulang setelah pengguna menyetujui modal.
+    if (stConfirmedForms.has(form)) {
+        stConfirmedForms.delete(form);
+        return;
+    }
+
+    const message = form.dataset.confirm;
+
+    if (!message) return;
+
+    event.preventDefault();
+
+    openStConfirmationModal(message, form, event.submitter);
+});
+
+
+// Cegah klik ganda pada form pencatatan kiriman.
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+
+    if (
+        !(form instanceof HTMLFormElement) ||
+        !form.classList.contains('st-incoming-create-form') ||
+        event.defaultPrevented
+    ) {
+        return;
+    }
+
+    if (form.dataset.submitting === '1') {
+        event.preventDefault();
+        return;
+    }
+
+    form.dataset.submitting = '1';
+    form.querySelectorAll('button[type="submit"]').forEach((button) => {
+        button.disabled = true;
+    });
+});
+
+// Pulihkan tombol bila halaman dimuat ulang dari cache tombol "Kembali".
+window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+
+    document.querySelectorAll('.st-incoming-create-form').forEach((form) => {
+        delete form.dataset.submitting;
+        form.querySelectorAll('button[type="submit"]').forEach((button) => {
+            button.disabled = false;
+        });
+    });
+});

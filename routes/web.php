@@ -23,7 +23,7 @@ Route::get('/login', [AuthController::class, 'create'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'store'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:login')
     ->name('login.store');
 
 Route::post('/logout', [AuthController::class, 'destroy'])
@@ -31,7 +31,7 @@ Route::post('/logout', [AuthController::class, 'destroy'])
     ->name('logout');
 
 // Seluruh fitur aplikasi hanya dapat digunakan oleh pengguna yang login.
-Route::middleware('auth')
+Route::middleware(['auth', 'active'])
     ->prefix('operator')
     ->name('operator.')
     ->group(function () {
@@ -73,5 +73,3 @@ Route::middleware('auth')
         Route::get('/pickup-records/{pickupRecord}/photo', [PickupController::class, 'photo'])
             ->name('pickup-records.photo');
     });
-
-
