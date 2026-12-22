@@ -309,10 +309,17 @@ class PickupController extends Controller
             throw $exception;
         }
 
-        // Kirim email masing-masing penerima.
+        // Batasi pengiriman email massal agar tidak melewati rate limit Mailtrap.
         $mailWarnings = [];
+        $mailIndex = 0;
 
         foreach ($processedItems as $item) {
+            // Mailtrap Free membatasi 1 email per 10 detik.
+            if ($mailIndex > 0) {
+                sleep(11);
+            }
+
+            $mailIndex++;
             $item->refresh();
 
             try {
