@@ -9,6 +9,7 @@ class PickupRecord extends Model
 {
     protected $fillable = [
         'incoming_item_id',
+        'handover_batch_id',
         'actual_picker_name',
         'actual_picker_type',
         'office_boy_id',
@@ -35,6 +36,11 @@ class PickupRecord extends Model
     public function processedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'processed_by_user_id');
+    }
+
+    public function handoverBatch(): BelongsTo
+    {
+        return $this->belongsTo(HandoverBatch::class);
     }
 
     public function officeBoy(): BelongsTo

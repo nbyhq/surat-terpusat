@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (select) {
                     select.disabled = !active;
-                    select.required = active;
+                    select.required = active && !select.hasAttribute('data-recipient-optional');
                 }
             });
         };
@@ -103,66 +103,79 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Filter nama pegawai berdasarkan divisi.
-    // Divisi hanya digunakan sebagai filter, tidak dikirim ke server.
-    const employeeDivisionFilter = document.querySelector(
-        '[data-employee-division-filter]'
-    );
-
+    // Sinkronisasi dropdown Pegawai dan Divisi.
+    const employeeDivisionFilter = document.getElementById('employee_division');
     const employeeSelect = document.getElementById('employee_nipeg');
 
     if (employeeDivisionFilter && employeeSelect) {
         const employeeOptions = Array.from(employeeSelect.options)
-            .filter((option) => option.value !== '');
+            .filter(option => option.value !== '');
 
-        const employeePlaceholder = employeeSelect.querySelector(
-            'option[value=""]'
-        );
-
-        const updateEmployeeOptions = (resetSelection = false) => {
+        // Filter pegawai berdasarkan divisi yang dipilih.
+        const updateEmployeeOptions = () => {
             const selectedDivision = employeeDivisionFilter.value;
-
-            if (resetSelection) {
-                employeeSelect.value = '';
-            }
-
-            employeeOptions.forEach((option) => {
-                const matchesDivision = selectedDivision !== ''
-                    && option.dataset.division === selectedDivision;
-
-                option.hidden = !matchesDivision;
-                option.disabled = !matchesDivision;
-            });
-
             const selectedEmployee = employeeSelect.selectedOptions[0];
 
+            // Kosongkan pegawai apabila tidak sesuai dengan divisi.
             if (
-                selectedEmployee?.value
-                && selectedEmployee.dataset.division !== selectedDivision
+                selectedEmployee?.value &&
+                selectedDivision !== '' &&
+                selectedEmployee.dataset.division !== selectedDivision
             ) {
                 employeeSelect.value = '';
             }
 
-            employeeSelect.disabled = (
-                !selectedDivision || employeeDivisionFilter.disabled
-            );
+            employeeOptions.forEach(option => {
+                const matchesDivision =
+                    selectedDivision === '' ||
+                    option.dataset.division === selectedDivision;
 
-            if (employeePlaceholder) {
-                employeePlaceholder.textContent = selectedDivision
-                    ? 'Pilih pegawai'
-                    : 'Pilih divisi terlebih dahulu';
-            }
+                option.hidden = !matchesDivision;
+                option.disabled = !matchesDivision;
+            });
         };
 
-        employeeDivisionFilter.addEventListener('change', () => {
-            updateEmployeeOptions(true);
-        });
+        // Ketika pegawai dipilih, dropdown divisi otomatis mengikuti.
+        const syncDivisionFromEmployee = () => {
+            const selectedEmployee = employeeSelect.selectedOptions[0];
 
-        recipientType?.addEventListener('change', () => {
+            if (!selectedEmployee?.value) {
+                updateEmployeeOptions();
+                return;
+            }
+
+            const employeeDivision =
+                selectedEmployee.dataset.division || '__NO_DIVISION__';
+
+            const matchingDivision = Array.from(
+                employeeDivisionFilter.options
+            ).find(option => option.value === employeeDivision);
+
+            if (matchingDivision) {
+                employeeDivisionFilter.value = employeeDivision;
+            }
+
             updateEmployeeOptions();
-        });
+        };
 
-        updateEmployeeOptions();
+        // Operator boleh memilih divisi terlebih dahulu.
+        employeeDivisionFilter.addEventListener(
+            'change',
+            updateEmployeeOptions
+        );
+
+        // Operator boleh memilih pegawai terlebih dahulu.
+        employeeSelect.addEventListener(
+            'change',
+            syncDivisionFromEmployee
+        );
+
+        // Pulihkan divisi berdasarkan pegawai lama jika ada.
+        if (employeeSelect.value) {
+            syncDivisionFromEmployee();
+        } else {
+            updateEmployeeOptions();
+        }
     }
 
     // Master Data dropdown: close when clicking outside or pressing Escape.

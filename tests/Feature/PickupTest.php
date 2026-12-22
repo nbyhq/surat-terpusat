@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\PickupCompletedMail;
 use App\Models\ActivityLog;
 use App\Models\Employee;
+use App\Models\HandoverBatch;
 use App\Models\IncomingItem;
 use App\Models\OfficeBoy;
 use App\Models\PickupRecord;
@@ -300,4 +301,99 @@ class PickupTest extends TestCase
             'incoming_item_id' => $incomingItem->id,
         ]);
     }
+
+    public function test_operator_can_complete_multiple_pending_items_for_one_office_boy_with_one_shared_photo(): void
+    {
+        Mail::fake();
+        Storage::fake('local');
+
+        $operator = $this->createOperator();
+        $officeBoy = $this->createOfficeBoy();
+
+        $firstItem = $this->createIncomingItem();
+
+        // Kiriman kedua menggunakan penerima yang sama, tetapi transaksi berbeda.
+        $secondItem = IncomingItem::create([
+            'reference_no' => 'ST-TEST-000002',
+            'arrived_at' => now(),
+            'sender_name' => 'JNE Express',
+            'recipient_type' => 'employee',
+            'employee_nipeg' => $firstItem->employee_nipeg,
+            'recipient_name_snapshot' => $firstItem->recipient_name_snapshot,
+            'recipient_email_snapshot' => $firstItem->recipient_email_snapshot,
+            'unit_name' => $firstItem->unit_name,
+            'item_type' => 'package',
+            'category' => 'official',
+            'title' => 'Paket Pengujian Kedua',
+            'tracking_number' => 'RESI-TEST-002',
+            'status' => 'pending',
+        ]);
+
+        $ids = [$firstItem->id, $secondItem->id];
+
+        $this->actingAs($operator)
+            ->get(route('operator.handovers.bulk.create', [
+                'incoming_item_ids' => $ids,
+            ]))
+            ->assertOk()
+            ->assertSee('Serah Terima Massal')
+            ->assertSee('Paket Pengujian Kedua')
+            ->assertSee('Penerima Sendiri')
+            ->assertSee('Office Boy')
+            ->assertSee('Orang Lain / Perwakilan');
+
+        $this->actingAs($operator)
+            ->post(route('operator.handovers.bulk.store'), [
+                'incoming_item_ids' => $ids,
+                'actual_picker_type' => 'office_boy',
+                'office_boy_id' => $officeBoy->id,
+                'photo' => $this->createPhoto(),
+                'notes' => 'Pengambilan beberapa paket sekaligus.',
+            ])
+            ->assertRedirect(route('operator.incoming-items.index', [
+                'status' => 'picked_up',
+            ]))
+            ->assertSessionHas('success');
+
+        $batch = HandoverBatch::query()->firstOrFail();
+
+        $this->assertSame($officeBoy->id, $batch->office_boy_id);
+        $this->assertSame($operator->id, $batch->processed_by_user_id);
+
+        Storage::disk('local')->assertExists($batch->photo_path);
+
+        $this->assertCount(
+            1,
+            Storage::disk('local')->allFiles('pickup-proofs/batches')
+        );
+
+        $pickupRecords = PickupRecord::query()
+            ->whereIn('incoming_item_id', $ids)
+            ->orderBy('incoming_item_id')
+            ->get();
+
+        $this->assertCount(2, $pickupRecords);
+
+        foreach ($pickupRecords as $pickupRecord) {
+            $this->assertSame($batch->id, $pickupRecord->handover_batch_id);
+            $this->assertSame('office_boy', $pickupRecord->actual_picker_type);
+            $this->assertSame($officeBoy->id, $pickupRecord->office_boy_id);
+
+            // Foto tersimpan pada batch, bukan diduplikasi di setiap record.
+            $this->assertNull($pickupRecord->photo_path);
+        }
+
+        foreach ($ids as $id) {
+            $this->assertDatabaseHas('incoming_items', [
+                'id' => $id,
+                'status' => 'picked_up',
+            ]);
+        }
+
+        // Endpoint foto lama tetap dapat menampilkan foto yang berasal dari batch.
+        $this->actingAs($operator)
+            ->get(route('operator.pickup-records.photo', $pickupRecords->first()))
+            ->assertOk();
+    }
+
 }

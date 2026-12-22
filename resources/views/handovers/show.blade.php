@@ -202,7 +202,7 @@
                 <div class="mt-6 border-t border-slate-100 pt-6">
                     <h3 class="mb-3 text-sm font-semibold text-slate-800">Foto Bukti</h3>
 
-                    @if ($pickup->photo_path)
+                    @if ($pickup->photo_path || $pickup->handoverBatch?->photo_path)
                         <a
                             href="{{ route('operator.pickup-records.photo', $pickup) }}"
                             target="_blank"
@@ -505,13 +505,14 @@
                             Pilih Office Boy <span class="text-red-500">*</span>
                         </label>
 
-                        <select
+                        <div class="st-ob-select-wrap">
+<select
                             id="office_boy_id"
                             name="office_boy_id"
                             disabled
-                            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                            class="st-ob-select"
                         >
-                            <option value="">Pilih Office Boy</option>
+                            <option value="">Pilih nama Office Boy</option>
                             @foreach ($officeBoys as $officeBoy)
                                 <option
                                     value="{{ $officeBoy->id }}"
@@ -521,6 +522,7 @@
                                 </option>
                             @endforeach
                         </select>
+</div>
 
                         @if ($officeBoys->isEmpty())
                             <p class="mt-1 text-xs text-amber-700">
