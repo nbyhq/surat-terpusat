@@ -525,13 +525,14 @@
                                 Pilih Office Boy <span class="text-red-500">*</span>
                             </label>
 
-                            <select
+                            <div class="st-ob-select-wrap">
+<select
                                 id="bulk_office_boy_id"
                                 name="office_boy_id"
                                 {{ $defaultPickerType === 'office_boy' ? 'required' : 'disabled' }}
-                                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                                class="st-ob-select"
                             >
-                                <option value="">Pilih Office Boy</option>
+                                <option value="">Pilih nama Office Boy</option>
                                 @foreach ($officeBoys as $officeBoy)
                                     <option
                                         value="{{ $officeBoy->id }}"
@@ -541,6 +542,7 @@
                                     </option>
                                 @endforeach
                             </select>
+</div>
 
                             @if ($officeBoys->isEmpty())
                                 <p class="mt-1 text-xs text-amber-700">

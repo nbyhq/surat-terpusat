@@ -2427,3 +2427,76 @@ main .st-page-shell .st-phone-field input.st-phone-field__input:focus {
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+
+
+
+/* ST OFFICE BOY SELECT POLISH BEGIN */
+.st-ob-select-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.st-ob-select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 17px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.8px solid #8291a6;
+    border-bottom: 1.8px solid #8291a6;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+    transition: border-color .18s ease, transform .18s ease;
+}
+
+.st-ob-select-wrap:focus-within::after {
+    border-color: #3478f6;
+    transform: translateY(-35%) rotate(225deg);
+}
+
+.st-ob-select-wrap select.st-ob-select {
+    box-sizing: border-box !important;
+    display: block !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 42px 0 14px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    border: 1px solid #d8e1ee !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    color: #263a59 !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 4%) !important;
+    cursor: pointer !important;
+    transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+
+.st-ob-select-wrap select.st-ob-select:hover:not(:disabled) {
+    border-color: #b9cbea !important;
+}
+
+.st-ob-select-wrap select.st-ob-select:focus {
+    border-color: #3478f6 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgb(52 120 246 / 12%) !important;
+}
+
+.st-ob-select-wrap select.st-ob-select:disabled {
+    background: #f6f8fb !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed !important;
+}
+
+.st-ob-select-wrap:has(select:disabled)::after {
+    border-color: #b8c2d0;
+}
+/* ST OFFICE BOY SELECT POLISH END */
