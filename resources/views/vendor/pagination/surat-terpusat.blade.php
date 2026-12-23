@@ -1,87 +1,91 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Navigasi halaman"
-        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <nav role="navigation" aria-label="Pagination"
+         class="flex items-center justify-between gap-4">
 
-        <p class="text-xs text-slate-500">
-            Menampilkan
-            <span class="font-semibold text-slate-700">{{ $paginator->firstItem() ?? 0 }}</span>
-            –
-            <span class="font-semibold text-slate-700">{{ $paginator->lastItem() ?? 0 }}</span>
-            dari
-            <span class="font-semibold text-slate-700">{{ number_format($paginator->total()) }}</span>
-            data
-        </p>
+        <span class="text-xs text-slate-400 whitespace-nowrap">
+            {{ $paginator->firstItem() ?? 0 }}–{{ $paginator->lastItem() ?? 0 }}
+            <span class="text-slate-300">dari</span>
+            {{ number_format($paginator->total()) }} data
+        </span>
 
-        <div class="flex items-center justify-end gap-1.5">
+        <div class="flex items-center gap-1">
 
             {{-- Sebelumnya --}}
             @if ($paginator->onFirstPage())
-                <span aria-disabled="true"
-                    class="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 text-slate-300">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m15 18-6-6 6-6"/>
+                <span class="flex h-8 w-8 items-center justify-center text-slate-300">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6">
+                        <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </span>
             @else
                 <a href="{{ $paginator->previousPageUrl() }}"
-                    rel="prev" aria-label="Halaman sebelumnya"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m15 18-6-6 6-6"/>
+                   aria-label="Halaman sebelumnya"
+                   class="flex h-8 w-8 items-center justify-center text-slate-500 hover:text-slate-900 transition">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6">
+                        <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
             @endif
 
-            {{-- Nomor halaman --}}
-            @foreach ($elements as $element)
+            @php
+                $start = max(1, $paginator->currentPage() - 1);
+                $end = min($paginator->lastPage(), $paginator->currentPage() + 1);
+            @endphp
 
-                @if (is_string($element))
-                    <span aria-disabled="true"
-                        class="inline-flex h-9 min-w-8 items-center justify-center text-sm text-slate-400">
-                        {{ $element }}
+            @if ($start > 1)
+                <a href="{{ $paginator->url(1) }}"
+                   class="flex h-8 min-w-8 items-center justify-center px-2 text-xs text-slate-500 hover:text-slate-900">
+                    1
+                </a>
+                @if ($start > 2)
+                    <span class="px-1 text-xs text-slate-300">…</span>
+                @endif
+            @endif
+
+            @for ($page = $start; $page <= $end; $page++)
+                @if ($page == $paginator->currentPage())
+                    <span aria-current="page"
+                          class="flex h-8 min-w-8 items-center justify-center px-2 text-xs font-semibold text-slate-900 border-b-2 border-slate-800">
+                        {{ $page }}
                     </span>
+                @else
+                    <a href="{{ $paginator->url($page) }}"
+                       class="flex h-8 min-w-8 items-center justify-center px-2 text-xs text-slate-500 hover:text-slate-900 transition">
+                        {{ $page }}
+                    </a>
                 @endif
+            @endfor
 
-                @if (is_array($element))
-                    @foreach ($element as $page => $url)
-                        @if ($page == $paginator->currentPage())
-                            <span aria-current="page"
-                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-blue-600 bg-blue-600 px-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20">
-                                {{ $page }}
-                            </span>
-                        @else
-                            <a href="{{ $url }}"
-                                class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-2 text-sm font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
-                                {{ $page }}
-                            </a>
-                        @endif
-                    @endforeach
+            @if ($end < $paginator->lastPage())
+                @if ($end < $paginator->lastPage() - 1)
+                    <span class="px-1 text-xs text-slate-300">…</span>
                 @endif
+                <a href="{{ $paginator->url($paginator->lastPage()) }}"
+                   class="flex h-8 min-w-8 items-center justify-center px-2 text-xs text-slate-500 hover:text-slate-900">
+                    {{ $paginator->lastPage() }}
+                </a>
+            @endif
 
-            @endforeach
-
-            {{-- Berikutnya --}}
+            {{-- Selanjutnya --}}
             @if ($paginator->hasMorePages())
                 <a href="{{ $paginator->nextPageUrl() }}"
-                    rel="next" aria-label="Halaman berikutnya"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m9 18 6-6-6-6"/>
+                   aria-label="Halaman selanjutnya"
+                   class="flex h-8 w-8 items-center justify-center text-slate-500 hover:text-slate-900 transition">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6">
+                        <path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
             @else
-                <span aria-disabled="true"
-                    class="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border border-slate-100 bg-slate-50 text-slate-300">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m9 18 6-6-6-6"/>
+                <span class="flex h-8 w-8 items-center justify-center text-slate-300">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6">
+                        <path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </span>
             @endif
-
         </div>
     </nav>
 @endif

@@ -28,13 +28,20 @@
         </div>
     </section>
 
+    @if ($errors->any())
+        <div class="st-report-error" role="alert">
+            <strong>Ekspor tidak dapat diproses.</strong>
+            <span>{{ $errors->first() }}</span>
+        </div>
+    @endif
+
     <section class="st-report-panel st-report-preview-panel">
         <div class="st-report-panel-header">
             <div>
                 <h2>Daftar Dokumen Masuk</h2>
-                <p>Menampilkan {{ min(100, $rows->count()) }} dari {{ $rows->count() }} dokumen. File Excel memuat seluruh data pada periode ini.</p>
+                <p>Menampilkan {{ $rows->firstItem() ?? 0 }}–{{ $rows->lastItem() ?? 0 }} dari {{ number_format($rows->total(), 0, ',', '.') }} dokumen. File Excel memuat seluruh data pada periode ini.</p>
             </div>
-            <span class="st-report-panel-badge">{{ number_format($rows->count(), 0, ',', '.') }} dokumen</span>
+            <span class="st-report-panel-badge">{{ number_format($rows->total(), 0, ',', '.') }} dokumen</span>
         </div>
 
         <div class="st-report-table-scroll">
@@ -50,7 +57,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($rows->take(100) as $row)
+                    @forelse ($rows as $row)
                         @php
                             [$no, $ref, $datang, $jenis, $kategori, $judul, $resi, $pengirim, $tipe,
                                 $penerima, $unit, $status, $diambil, $pengambil, $penginput, $penyerah, $catatan] = $row;
@@ -98,11 +105,17 @@
             </table>
         </div>
 
+        @if ($rows->hasPages())
+            <div class="border-t border-slate-100 px-5 py-4">
+                {{ $rows->links('vendor.pagination.surat-terpusat') }}
+            </div>
+        @endif
+
         <div class="st-report-preview-footer">
             <a href="{{ route('operator.reports.index', compact('from', 'to')) }}" class="st-report-back-link">
                 Kembali ke Laporan
             </a>
-            <span>Pratinjau dibatasi hingga 100 baris. Ekspor Excel memuat seluruh dokumen.</span>
+            <span>Ekspor Excel memuat seluruh dokumen pada periode ini.</span>
         </div>
     </section>
 </div>

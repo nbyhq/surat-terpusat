@@ -142,4 +142,26 @@ class MonitoringTest extends TestCase
             ->assertDontSee('MON-RESI-CAT-001');
     }
 
+    public function test_search_treats_percent_and_underscore_literally(): void
+    {
+        $operator = $this->createUser();
+        $employee = $this->createEmployee();
+
+        $this->createItem($operator, $employee, 'MON-REF-020', 'PROMO%50', 'letter', 'pending');
+        $this->createItem($operator, $employee, 'MON-REF-021', 'MON-RESI-021', 'letter', 'pending');
+        $this->createItem($operator, $employee, 'MON-REF-022', 'RESI_UJI_A', 'letter', 'pending');
+        $this->createItem($operator, $employee, 'MON-REF-023', 'RESIXUJIXB', 'letter', 'pending');
+
+        $this->actingAs($operator)
+            ->get(route('operator.incoming-items.index', ['search' => '%']))
+            ->assertOk()
+            ->assertSee('PROMO%50')
+            ->assertDontSee('MON-RESI-021');
+
+        $this->actingAs($operator)
+            ->get(route('operator.incoming-items.index', ['search' => 'RESI_UJI']))
+            ->assertOk()
+            ->assertSee('RESI_UJI_A')
+            ->assertDontSee('RESIXUJIXB');
+    }
 }

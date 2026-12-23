@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\IncomingItem;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -14,45 +15,46 @@ class DocumentReportService
         'Diinput Oleh', 'Diserahkan Oleh', 'Catatan',
     ];
 
-    public function get(array $input): array
+    public function maxExportRows(): int
     {
-        $from = Carbon::parse($input['from'] ?? now()->startOfMonth())->startOfDay();
-        $to = Carbon::parse($input['to'] ?? now())->endOfDay();
+        return max(1, (int) config('surat.report.max_export_rows', 5000));
+    }
 
-        $rows = IncomingItem::query()
+    public function query(Carbon $from, Carbon $to): Builder
+    {
+        return IncomingItem::query()
             ->with(['createdBy', 'pickupRecord.processedBy', 'pickupRecord.officeBoy'])
             ->whereBetween('arrived_at', [$from, $to])
-            ->orderBy('arrived_at')->orderBy('id')
-            ->get()
-            ->values()
-            ->map(function (IncomingItem $item, int $i) {
-                $pickup = $item->pickupRecord;
+            ->orderBy('arrived_at')
+            ->orderBy('id');
+    }
 
-                return [
-                    $i + 1,
-                    $item->reference_no,
-                    $item->arrived_at->format('Y-m-d H:i'),
-                    $item->item_type === 'letter' ? 'Surat' : 'Paket',
-                    $item->category === 'official' ? 'Dinas' : 'Non Dinas',
-                    $item->title,
-                    $item->tracking_number,
-                    $item->sender_name,
-                    match ($item->recipient_type) {
-                        'employee' => 'Pegawai',
-                        'tenant' => 'Tenant',
-                        default => 'Belum teridentifikasi',
-                    },
-                    $item->recipient_name_snapshot,
-                    $item->unit_name,
-                    $item->status === 'picked_up' ? 'Sudah diambil' : 'Belum diambil',
-                    $pickup?->picked_up_at?->format('Y-m-d H:i'),
-                    $pickup?->actual_picker_name ?: $pickup?->officeBoy?->name,
-                    $item->createdBy?->name ?? $item->legacy_created_by_name,
-                    $pickup?->processedBy?->name,
-                    Str::squish((string) $pickup?->notes),
-                ];
-            });
+    public function row(IncomingItem $item, int $number): array
+    {
+        $pickup = $item->pickupRecord;
 
-        return ['from' => $from->toDateString(), 'to' => $to->toDateString(), 'rows' => $rows];
+        return [
+            $number,
+            $item->reference_no,
+            $item->arrived_at->format('Y-m-d H:i'),
+            $item->item_type === 'letter' ? 'Surat' : 'Paket',
+            $item->category === 'official' ? 'Dinas' : 'Non Dinas',
+            $item->title,
+            $item->tracking_number,
+            $item->sender_name,
+            match ($item->recipient_type) {
+                'employee' => 'Pegawai',
+                'tenant' => 'Tenant',
+                default => 'Belum teridentifikasi',
+            },
+            $item->recipient_name_snapshot,
+            $item->unit_name,
+            $item->status === 'picked_up' ? 'Sudah diambil' : 'Belum diambil',
+            $pickup?->picked_up_at?->format('Y-m-d H:i'),
+            $pickup?->actual_picker_name ?: $pickup?->officeBoy?->name,
+            $item->createdBy?->name ?? $item->legacy_created_by_name,
+            $pickup?->processedBy?->name,
+            Str::squish((string) $pickup?->notes),
+        ];
     }
 }

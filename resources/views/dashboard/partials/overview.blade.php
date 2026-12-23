@@ -45,34 +45,6 @@
         @endif
     </section>
 
-    {{-- Filter status --}}
-    <nav class="st-status-tabs flex flex-wrap items-center gap-2" aria-label="Filter status kiriman">
-        <a
-            href="{{ route('operator.incoming-items.index') }}"
-            @class([
-                'st-status-tab inline-flex h-9 items-center rounded-lg border px-3.5 text-sm font-semibold transition',
-                'border-blue-600 bg-blue-50 text-blue-700' => request()->routeIs('operator.dashboard'),
-                'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50' => ! request()->routeIs('operator.dashboard'),
-            ])
-        >
-            Semua
-        </a>
-
-        <a
-            href="{{ route('operator.incoming-items.index', ['status' => 'pending']) }}"
-            class="st-status-tab inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
-        >
-            Menunggu Pengambilan
-        </a>
-
-        <a
-            href="{{ route('operator.incoming-items.index', ['status' => 'picked_up']) }}"
-            class="st-status-tab inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
-        >
-            Sudah Diserahkan
-        </a>
-    </nav>
-
     {{-- Statistik dashboard menggunakan komponen bersama --}}
     <x-inline-stat-summary :items="[
         ['label' => 'Total Transaksi', 'value' => number_format($stats['total']), 'icon' => 'mail', 'tone' => 'blue'],

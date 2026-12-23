@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Like;
 use App\Models\ActivityLog;
 use App\Models\Tenant;
 use Illuminate\Http\Request;
@@ -37,11 +38,7 @@ class TenantController extends Controller
 
         if ($search !== '') {
             $query->where(function ($builder) use ($search, $phoneSearchTerms) {
-                $builder->where('name', 'like', "%{$search}%")
-                    ->orWhere('location', 'like', "%{$search}%")
-                    ->orWhere('pic_name', 'like', "%{$search}%")
-                    ->orWhere('pic_whatsapp', 'like', "%{$search}%")
-                    ->orWhere('pic_email', 'like', "%{$search}%");
+                Like::anyColumn($builder, ['name', 'location', 'pic_name', 'pic_whatsapp', 'pic_email'], $search);
 
                 foreach ($phoneSearchTerms as $phoneSearchTerm) {
                     $builder->orWhere('pic_whatsapp', 'like', "%{$phoneSearchTerm}%");

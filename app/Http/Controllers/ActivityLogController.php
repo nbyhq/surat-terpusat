@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Support\Like;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -25,29 +27,22 @@ class ActivityLogController extends Controller
         $query = ActivityLog::with('user');
 
         if (! empty($validated['search'])) {
-            $keyword = '%' . trim($validated['search']) . '%';
+            $term = trim($validated['search']);
 
-            $query->where(function ($builder) use (
-                $keyword,
-                $validated
-            ) {
-                $builder
-                    ->where('action', 'like', $keyword)
-                    ->orWhere('ip_address', 'like', $keyword)
-                    ->orWhere('subject_type', 'like', $keyword)
-                    ->orWhere('details', 'like', $keyword)
-                    ->orWhereHas('user', function ($userQuery) use ($keyword) {
-                        $userQuery
-                            ->where('name', 'like', $keyword)
-                            ->orWhere('username', 'like', $keyword)
-                            ->orWhere('email', 'like', $keyword);
-                    });
+            $query->where(function ($builder) use ($term) {
+                Like::anyColumn($builder, ['action', 'ip_address', 'subject_type', 'details'], $term);
 
-                if (ctype_digit(trim($validated['search']))) {
-                    $builder->orWhere(
-                        'subject_id',
-                        (int) trim($validated['search'])
-                    );
+                // Subquery tidak berkorelasi: dijalankan sekali, bukan sekali per baris log.
+                $builder->orWhereIn('user_id', function ($users) use ($term) {
+                    $users->select('id')
+                        ->from('users')
+                        ->where(function ($userQuery) use ($term) {
+                            Like::anyColumn($userQuery, ['name', 'username', 'email'], $term);
+                        });
+                });
+
+                if (ctype_digit($term)) {
+                    $builder->orWhere('subject_id', (int) $term);
                 }
             });
         }
@@ -57,19 +52,11 @@ class ActivityLogController extends Controller
         }
 
         if (! empty($validated['date_from'])) {
-            $query->whereDate(
-                'created_at',
-                '>=',
-                $validated['date_from']
-            );
+            $query->where('created_at', '>=', Carbon::parse($validated['date_from'])->startOfDay());
         }
 
         if (! empty($validated['date_to'])) {
-            $query->whereDate(
-                'created_at',
-                '<=',
-                $validated['date_to']
-            );
+            $query->where('created_at', '<=', Carbon::parse($validated['date_to'])->endOfDay());
         }
 
         $logs = $query
@@ -101,7 +88,7 @@ class ActivityLogController extends Controller
                 'total' => ActivityLog::count(),
 
                 'today' => ActivityLog::query()
-                    ->whereDate('created_at', $today)
+                    ->whereBetween('created_at', [now()->startOfDay(), now()->endOfDay()])
                     ->count(),
 
                 'last_7_days' => ActivityLog::query()

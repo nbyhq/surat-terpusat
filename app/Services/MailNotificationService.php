@@ -60,17 +60,34 @@ class MailNotificationService
      */
     public function warningFor(string $result, string $event, IncomingItem $incomingItem): ?string
     {
-        // Tenant tanpa email: operator perlu menghubungi PIC lewat WhatsApp.
-        $contact = $incomingItem->recipient_type === 'tenant' && $incomingItem->tenant?->pic_whatsapp
-            ? " WhatsApp PIC: {$incomingItem->tenant->pic_whatsapp}."
-            : '';
+        $isTenant = $incomingItem->recipient_type === 'tenant';
+        $tenant = $isTenant ? $incomingItem->tenant : null;
+
+        $itemLabel = $incomingItem->item_type === 'letter'
+            ? 'Surat'
+            : 'Paket';
+
+        $tenantContact = filled($tenant?->pic_whatsapp)
+            ? " WhatsApp PIC: {$tenant->pic_whatsapp}."
+            : " Nomor WhatsApp PIC belum tersedia.";
+
+        if ($result === self::MISSING_RECIPIENT && $isTenant) {
+            $message = $event === 'kedatangan'
+                ? "{$itemLabel} berhasil dicatat, tetapi email pemberitahuan tidak dikirim karena tenant belum memiliki email PIC."
+                : "Serah terima {$itemLabel} berhasil dicatat, tetapi email konfirmasi tidak dikirim karena tenant belum memiliki email PIC.";
+
+            return $message
+                . " Silakan hubungi PIC secara manual."
+                . $tenantContact;
+        }
 
         return match ($result) {
-            self::MISSING_RECIPIENT => "Data tersimpan, tetapi email pemberitahuan {$event} tidak dikirim "
-                ."karena penerima belum memiliki alamat email yang valid. Hubungi penerima secara manual.{$contact}",
+            self::MISSING_RECIPIENT =>
+                "Data tersimpan, tetapi email pemberitahuan {$event} tidak dikirim karena alamat email penerima belum tersedia atau tidak valid. Hubungi penerima secara manual.",
 
-            self::FAILED => "Data tersimpan, tetapi email pemberitahuan {$event} gagal dikirim. "
-                ."Hubungi penerima secara manual dan laporkan ke administrator bila terus berulang.{$contact}",
+            self::FAILED =>
+                "Data tersimpan, tetapi email pemberitahuan {$event} gagal dikirim. Hubungi penerima secara manual dan laporkan ke administrator bila terus berulang."
+                . ($isTenant ? $tenantContact : ''),
 
             default => null,
         };

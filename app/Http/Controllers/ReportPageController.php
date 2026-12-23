@@ -1,11 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Http\Requests\ReportPeriodRequest;
 use App\Models\IncomingItem;
 use App\Services\DocumentReportService;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -19,7 +17,7 @@ class ReportPageController extends Controller
         'package.non_official' => ['Paket Non Dinas', 'rgb(240, 107, 122)'],
     ];
 
-    public function index(Request $request): View
+    public function index(ReportPeriodRequest $request): View
     {
         $data = $this->data($request, false);
         $rows = $data['rows']->sortBy(fn ($r, $name) => ($name === 'TENANT' ? '1' : '0').$name);
@@ -28,7 +26,7 @@ class ReportPageController extends Controller
         return view('reports.index', $data + compact('chart'));
     }
 
-    public function documents(Request $request): View
+    public function documents(ReportPeriodRequest $request): View
     {
         $data = $this->data($request, false);
         $chart = [
@@ -46,7 +44,7 @@ class ReportPageController extends Controller
         return view('reports.documents', $data + compact('chart'));
     }
 
-    public function units(Request $request): View
+    public function units(ReportPeriodRequest $request): View
     {
         $data = $this->data($request, true);
         $data['rows'] = $data['rows']->sortByDesc(fn ($r) => array_sum($r));
@@ -55,35 +53,48 @@ class ReportPageController extends Controller
         return view('reports.units', $data + compact('chart'));
     }
 
-    private function data(Request $request, bool $splitTenant): array
+        private function data(ReportPeriodRequest $request, bool $splitTenant): array
     {
-        $input = $request->validate([
-            'from' => ['nullable', 'date'],
-            'to' => ['nullable', 'date', 'after_or_equal:from'],
-        ]);
-        $from = Carbon::parse($input['from'] ?? now()->startOfMonth())->startOfDay();
-        $to = Carbon::parse($input['to'] ?? now())->endOfDay();
+        $from = $request->periodStart();
+        $to = $request->periodEnd();
+
+        // Penjumlahan dilakukan di database; PHP hanya menerima satu baris per kelompok.
+        $groups = IncomingItem::query()
+            ->leftJoin('tenants', 'tenants.id', '=', 'incoming_items.tenant_id')
+            ->whereBetween('incoming_items.arrived_at', [$from, $to])
+            ->groupBy(
+                'incoming_items.recipient_type',
+                'incoming_items.unit_name',
+                'incoming_items.tenant_id',
+                'tenants.name',
+                'incoming_items.item_type',
+                'incoming_items.category',
+            )
+            ->selectRaw(
+                'incoming_items.recipient_type, incoming_items.unit_name, incoming_items.tenant_id, '
+                .'tenants.name as tenant_name, MAX(incoming_items.recipient_name_snapshot) as snapshot_name, '
+                .'incoming_items.item_type, incoming_items.category, COUNT(*) as total'
+            )
+            ->get();
 
         $rows = [];
         $totals = array_fill_keys(array_keys(self::TYPES), 0);
-        $items = IncomingItem::query()
-            ->with(['tenant' => fn ($q) => $q->withTrashed()])
-            ->whereBetween('arrived_at', [$from, $to])
-            ->lazyById(500);
 
-        foreach ($items as $item) {
-            $name = $item->unit_name ?: 'Tanpa unit';
+        foreach ($groups as $group) {
+            $name = $group->unit_name ?: 'Tanpa unit';
 
-            if ($item->recipient_type === 'tenant') {
+            if ($group->recipient_type === 'tenant') {
                 $name = $splitTenant
-                    ? ($item->tenant?->name ?? $item->recipient_name_snapshot).' (Tenant)'
+                    ? ($group->tenant_name ?? $group->snapshot_name).' (Tenant)'
                     : 'TENANT';
             }
 
-            $key = $item->item_type.'.'.$item->category;
+            $key = $group->item_type.'.'.$group->category;
+            $count = (int) $group->total;
+
             $rows[$name] ??= array_fill_keys(array_keys(self::TYPES), 0);
-            $rows[$name][$key]++;
-            $totals[$key]++;
+            $rows[$name][$key] += $count;
+            $totals[$key] += $count;
         }
 
         return [
@@ -128,11 +139,23 @@ class ReportPageController extends Controller
         ];
     }
 
-    public function preview(Request $request, DocumentReportService $documents): View
+    public function preview(ReportPeriodRequest $request, DocumentReportService $documents): View
     {
-        return view('reports.preview', $documents->get($request->validate([
-            'from' => ['nullable', 'date'],
-            'to' => ['nullable', 'date', 'after_or_equal:from'],
-        ])));
+        $from = $request->periodStart();
+        $to = $request->periodEnd();
+
+        $rows = $documents->query($from, $to)->paginate(50)->withQueryString();
+        $offset = ($rows->currentPage() - 1) * $rows->perPage();
+
+        // Nomor urut berlanjut antarhalaman.
+        $rows->through(
+            fn (IncomingItem $item, int $index) => $documents->row($item, $offset + $index + 1)
+        );
+
+        return view('reports.preview', [
+            'from' => $from->toDateString(),
+            'to' => $to->toDateString(),
+            'rows' => $rows,
+        ]);
     }
-    }
+}
