@@ -107,7 +107,7 @@
 
         @if ($rows->hasPages())
             <div class="border-t border-slate-100 px-5 py-4">
-                {{ $rows->links() }}
+                {{ $rows->links('vendor.pagination.surat-terpusat') }}
             </div>
         @endif
 
