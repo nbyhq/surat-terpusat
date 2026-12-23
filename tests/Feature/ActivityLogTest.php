@@ -158,4 +158,24 @@ class ActivityLogTest extends TestCase
         ]))
             ->assertSessionHasErrors(['date_to']);
     }
+
+    public function test_operator_can_search_activity_by_user(): void
+    {
+        $operator = $this->loginOperator();
+        $other = User::create([
+            'name' => 'Petugas Lain',
+            'username' => 'petugas-lain',
+            'email' => 'lain@example.test',
+            'password' => 'password',
+            'is_active' => true,
+        ]);
+
+        $this->createLog($operator, ['details' => ['name' => 'Log Milik Operator']]);
+        $this->createLog($other, ['details' => ['name' => 'Log Milik Petugas Lain']]);
+
+        $this->get(route('operator.activity-logs.index', ['search' => 'petugas-lain']))
+            ->assertOk()
+            ->assertSeeText('Log Milik Petugas Lain')
+            ->assertDontSeeText('Log Milik Operator');
+    }
 }
