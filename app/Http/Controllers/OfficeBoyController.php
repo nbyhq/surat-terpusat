@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\OfficeBoy;
+use App\Support\Like;
 use Illuminate\Http\Request;
 
 class OfficeBoyController extends Controller
@@ -27,8 +28,7 @@ class OfficeBoyController extends Controller
             }
 
             $query->where(function ($builder) use ($search, $phoneSearch) {
-                $builder->where('name', 'like', "%{$search}%")
-                    ->orWhere('unit', 'like', "%{$search}%");
+                Like::anyColumn($builder, ['name', 'unit'], $search);
 
                 if (str_starts_with($phoneSearch, '8')) {
                     $builder->orWhere('phone', 'like', "%{$phoneSearch}%");

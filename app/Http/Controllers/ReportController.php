@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ReportPeriodRequest;
+use App\Models\ActivityLog;
 use App\Services\DocumentReportService;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -12,31 +15,62 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
-    public function export(Request $request, DocumentReportService $documents): StreamedResponse
-    {
-        $report = $documents->get($request->validate([
-            'from' => ['nullable', 'date'],
-            'to' => ['nullable', 'date', 'after_or_equal:from'],
-        ]));
+    public function export(
+        ReportPeriodRequest $request,
+        DocumentReportService $documents
+    ): StreamedResponse|RedirectResponse {
+        $from = $request->periodStart();
+        $to = $request->periodEnd();
+        $fromDate = $from->toDateString();
+        $toDate = $to->toDateString();
+
+        $query = $documents->query($from, $to);
+        $total = (clone $query)->reorder()->count();
+        $limit = $documents->maxExportRows();
+
+        if ($total > $limit) {
+            return redirect()
+                ->route('operator.reports.preview', ['from' => $fromDate, 'to' => $toDate])
+                ->withErrors([
+                    'period' => 'Periode ini memuat '.number_format($total, 0, ',', '.').' dokumen, melebihi batas '
+                        .number_format($limit, 0, ',', '.').' dokumen per file Excel. Persempit periode laporan.',
+                ]);
+        }
+
+        ActivityLog::create([
+            'user_id' => $request->user()->id,
+            'action' => 'report.exported',
+            'details' => ['from' => $fromDate, 'to' => $toDate, 'rows' => $total],
+            'ip_address' => $request->ip(),
+        ]);
+
+        set_time_limit(120);
 
         $book = new Spreadsheet();
         $sheet = $book->getActiveSheet()->setTitle('Dokumen Masuk');
-        $sheet->setCellValue('A1', "Daftar Dokumen Masuk {$report['from']} s.d. {$report['to']}");
+        $sheet->setCellValue('A1', "Daftar Dokumen Masuk {$fromDate} s.d. {$toDate}");
         $sheet->fromArray(DocumentReportService::HEADINGS, null, 'A3');
 
-        foreach ($report['rows'] as $r => $row) {
-            foreach ($row as $c => $value) {
+        $rowNumber = 4;
+        $number = 0;
+
+        foreach ($query->lazy(500) as $item) {
+            $number++;
+
+            foreach ($documents->row($item, $number) as $column => $value) {
                 // Teks ditulis eksplisit agar isian berawalan "=" tidak menjadi rumus.
                 $sheet->setCellValueExplicit(
-                    [$c + 1, $r + 4],
+                    [$column + 1, $rowNumber],
                     $value,
-                    $c === 0 ? DataType::TYPE_NUMERIC : DataType::TYPE_STRING
+                    $column === 0 ? DataType::TYPE_NUMERIC : DataType::TYPE_STRING
                 );
             }
+
+            $rowNumber++;
         }
 
         $last = Coordinate::stringFromColumnIndex(count(DocumentReportService::HEADINGS));
-        $end = $report['rows']->count() + 3;
+        $end = $rowNumber - 1;
 
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14);
         $sheet->getStyle("A3:{$last}3")->getFont()->setBold(true);
@@ -51,8 +85,15 @@ class ReportController extends Controller
         $sheet->getPageSetup()->setOrientation('landscape')->setFitToWidth(1)->setFitToHeight(0);
 
         return response()->streamDownload(
-            fn () => (new Xlsx($book))->save('php://output'),
-            "dokumen-masuk-{$report['from']}-sd-{$report['to']}.xlsx",
+            function () use ($book, $total): void {
+                (new Xlsx($book))->save('php://output');
+
+                Log::info('Ekspor laporan selesai.', [
+                    'rows' => $total,
+                    'peak_memory_mb' => round(memory_get_peak_usage(true) / 1048576, 1),
+                ]);
+            },
+            "dokumen-masuk-{$fromDate}-sd-{$toDate}.xlsx",
             ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']
         );
     }

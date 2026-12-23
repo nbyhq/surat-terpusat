@@ -50,22 +50,35 @@
     @php
         $activeStatus = $filters['status'] ?? '';
         $tabQuery = request()->except(['status', 'page']);
+
+        $baseTabClass = 'st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition';
+
+        // Biru lembut (sama seperti gaya tab "Semua" sebelumnya)
+        $activeTabClass = 'is-active border-blue-600 bg-blue-50 text-blue-700';
+
+        // Alternatif biru solid (lebih menonjol):
+        //$activeTabClass = 'is-active border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700';
+
+        $inactiveTabClass = 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50';
     @endphp
 
     <nav class="st-status-tabs flex flex-wrap items-center gap-2" aria-label="Filter status kiriman">
 
         <a href="{{ route('operator.incoming-items.index', $tabQuery) }}"
-            class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === '' ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+            @if ($activeStatus === '') aria-current="page" @endif
+            class="{{ $baseTabClass }} {{ $activeStatus === '' ? $activeTabClass : $inactiveTabClass }}">
             Semua
         </a>
 
         <a href="{{ route('operator.incoming-items.index', array_merge($tabQuery, ['status' => 'pending'])) }}"
-            class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === 'pending' ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+            @if ($activeStatus === 'pending') aria-current="page" @endif
+            class="{{ $baseTabClass }} {{ $activeStatus === 'pending' ? $activeTabClass : $inactiveTabClass }}">
             Menunggu Pengambilan
         </a>
 
         <a href="{{ route('operator.incoming-items.index', array_merge($tabQuery, ['status' => 'picked_up'])) }}"
-            class="st-status-tab inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition {{ $activeStatus === 'picked_up' ? 'border-emerald-300 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+            @if ($activeStatus === 'picked_up') aria-current="page" @endif
+            class="{{ $baseTabClass }} {{ $activeStatus === 'picked_up' ? $activeTabClass : $inactiveTabClass }}">
             Sudah Diserahkan
         </a>
 

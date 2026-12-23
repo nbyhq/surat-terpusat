@@ -7,6 +7,7 @@ use App\Models\Employee;
 use App\Models\IncomingItem;
 use App\Models\Tenant;
 use App\Services\MailNotificationService;
+use App\Support\Like;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -43,23 +44,19 @@ class IncomingItemController extends Controller
         ]);
 
         if (! empty($validated['search'])) {
-            $keyword = '%' . $validated['search'] . '%';
+            $term = $validated['search'];
 
-            $query->where(function ($builder) use ($keyword) {
-                $builder
-                    ->where('reference_no', 'like', $keyword)
-                    ->orWhere('tracking_number', 'like', $keyword)
-                    ->orWhere('sender_name', 'like', $keyword)
-                    ->orWhere('recipient_name_snapshot', 'like', $keyword)
-                    ->orWhere('title', 'like', $keyword)
-                    ->orWhereHas('employee', function ($employeeQuery) use ($keyword) {
-                        $employeeQuery
-                            ->where('name', 'like', $keyword)
-                            ->orWhere('nipeg', 'like', $keyword);
-                    })
-                    ->orWhereHas('tenant', function ($tenantQuery) use ($keyword) {
-                        $tenantQuery->where('name', 'like', $keyword);
-                    });
+            $query->where(function ($builder) use ($term) {
+                // Penerima dicari lewat snapshot (nama yang tampil di daftar) dan kolom nipeg,
+                // sehingga tidak perlu subquery ke tabel pegawai dan tenant.
+                Like::anyColumn($builder, [
+                    'reference_no',
+                    'tracking_number',
+                    'sender_name',
+                    'recipient_name_snapshot',
+                    'title',
+                    'employee_nipeg',
+                ], $term);
             });
         }
 

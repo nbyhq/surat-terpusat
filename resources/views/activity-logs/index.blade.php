@@ -17,6 +17,7 @@
             'office_boy.updated' => 'Perbarui Office Boy',
             'office_boy.deleted' => 'Hapus Office Boy',
             'pickup.completed' => 'Serah terima selesai',
+            'report.exported' => 'Ekspor laporan',
         ];
 
         $detailLabels = [
@@ -30,6 +31,9 @@
             'actual_picker_type' => 'Jenis pengambil',
             'item_type' => 'Jenis barang',
             'category' => 'Kategori',
+            'from' => 'Dari tanggal',
+            'to' => 'Sampai tanggal',
+            'rows' => 'Jumlah dokumen',
         ];
     @endphp
 
