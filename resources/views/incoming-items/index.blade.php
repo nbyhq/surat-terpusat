@@ -184,8 +184,8 @@
                             stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"/>
                             <path d="m21 21-4.35-4.35"/>
-                        </svg>
-                        Terapkan Filter
+                        </svg>Terapkan Filter
+
                     </button>
                 </div>
             </div>
@@ -252,13 +252,6 @@
 
                 <thead class="bg-slate-50 text-[11px] text-slate-500">
                     <tr>
-                        <th class="px-3 py-2 font-semibold">Kiriman</th>
-                        <th class="px-3 py-2 font-semibold">Pengirim</th>
-                        <th class="px-3 py-2 font-semibold">Penerima</th>
-                        <th class="px-3 py-2 font-semibold">Tanggal Masuk</th>
-                        <th class="px-3 py-2 font-semibold">Nomor Resi</th>
-                        <th class="px-3 py-2 text-center font-semibold">Status</th>
-                        <th class="whitespace-nowrap px-3 py-2 text-center align-middle font-semibold">Aksi</th>
                         <th class="w-[88px] min-w-[88px] px-2 py-2 text-center align-middle">
                             <div class="flex items-center justify-center">
 
@@ -270,6 +263,14 @@
                                 >
                             </div>
                         </th>
+                        <th class="px-3 py-2 font-semibold">Kiriman</th>
+                        <th class="px-3 py-2 font-semibold">Pengirim</th>
+                        <th class="px-3 py-2 font-semibold">Penerima</th>
+                        <th class="px-3 py-2 font-semibold">Tanggal Masuk</th>
+                        <th class="px-3 py-2 font-semibold">Nomor Resi</th>
+                        <th class="px-3 py-2 text-center font-semibold">Status</th>
+                        <th class="whitespace-nowrap px-3 py-2 text-center align-middle font-semibold">Aksi</th>
+
                     </tr>
                 </thead>
 
@@ -283,6 +284,22 @@
                         @endphp
 
                         <tr class="transition hover:bg-slate-50/70">
+
+                            <td class="w-[88px] min-w-[88px] px-2 py-2 text-center align-middle">
+                                @if ($item->status === 'pending')
+                                    <input
+                                        type="checkbox"
+                                        form="bulk-selection-form"
+                                        name="incoming_item_ids[]"
+                                        value="{{ $item->id }}"
+                                        data-bulk-item
+                                        aria-label="Pilih kiriman {{ $item->reference_no }}"
+                                        class="h-4 w-4 cursor-pointer rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                                    >
+                                @else
+                                    <span class="text-slate-300">—</span>
+                                @endif
+                            </td>
 
                             <td class="px-3 py-2">
                                 <p class="font-semibold text-slate-800">
@@ -345,24 +362,7 @@
                                     </a>
                                 @endif
 
-                            </td>                       </td>                       </td>
-
-
-                            <td class="w-[88px] min-w-[88px] px-2 py-2 text-center align-middle">
-                                @if ($item->status === 'pending')
-                                    <input
-                                        type="checkbox"
-                                        form="bulk-selection-form"
-                                        name="incoming_item_ids[]"
-                                        value="{{ $item->id }}"
-                                        data-bulk-item
-                                        aria-label="Pilih kiriman {{ $item->reference_no }}"
-                                        class="h-4 w-4 cursor-pointer rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-                                    >
-                                @else
-                                    <span class="text-slate-300">—</span>
-                                @endif
-                            </td>
+                            </td>                       </td>                          </td>
 </tr>
                     @empty
                         <tr>
