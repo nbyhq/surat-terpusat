@@ -2500,3 +2500,94 @@ main .st-page-shell .st-phone-field input.st-phone-field__input:focus {
     border-color: #b8c2d0;
 }
 /* ST OFFICE BOY SELECT POLISH END */
+
+/* Daftar Surat & Paket */
+.st-data-table.st-mail-table .st-col-check { width: 52px; padding-inline: 16px 0 !important; text-align: left; }
+.st-data-table.st-mail-table .st-col-check input { display: block; width: 16px; height: 16px; margin: 0; }
+.st-data-table.st-mail-table .st-col-action { width: 1%; padding-right: 20px !important; text-align: right; white-space: nowrap; }
+.st-data-table.st-mail-table tbody .st-col-action a { min-width: 136px; min-height: 32px; }
+.st-data-table.st-mail-table tbody td .st-status-badge { min-width: 0; }
+.st-data-table.st-mail-table tbody tr:has([data-bulk-item]:checked) td { background: #eef4ff !important; }
+.st-mail-toolbar > span:not(#bulk-selection-count),
+.st-mail-toolbar > button { height: 36px !important; min-height: 36px !important; border-radius: 8px !important; }
+.st-mail-toolbar > button:disabled { background: #eef1f6 !important; color: #8a96a8 !important; box-shadow: none !important; opacity: 1 !important; }
+.st-data-table.st-mail-table thead .st-col-action { text-align: center !important; }
+.st-data-table.st-mail-table tbody .st-col-action { text-align: center; padding-right: 16px !important; }
+.st-data-table.st-mail-table .st-col-check input:not(:focus-visible) { box-shadow: none !important; outline: none; }
+#bulk-submit-button:disabled { background-color: #e9edf3 !important; color: #7b879a !important; box-shadow: none !important; opacity: 1 !important; }
+.st-data-table.st-mail-table tbody .st-col-action a { width: 150px; }
+
+/* Checkbox sejajar dari header sampai baris */
+.st-data-table.st-mail-table .st-col-check {
+    width: 56px !important;
+    padding-inline: 0 !important;
+    text-align: center !important;
+}
+.st-data-table.st-mail-table .st-col-check > div {
+    display: block !important;
+}
+.st-data-table.st-mail-table .st-col-check input {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 auto !important;
+}
+
+/* Lebar kolom sama di semua tab */
+.st-data-table.st-mail-table { table-layout: fixed; min-width: 1080px; }
+.st-mail-table thead th:nth-child(1) { width: 56px !important; }
+.st-mail-table thead th:nth-child(2) { width: 22%; }
+.st-mail-table thead th:nth-child(3) { width: 11%; }
+.st-mail-table thead th:nth-child(4) { width: 18%; }
+.st-mail-table thead th:nth-child(5) { width: 13%; }
+.st-mail-table thead th:nth-child(6) { width: 14%; }
+.st-mail-table thead th:nth-child(7) { width: 150px; }
+.st-mail-table thead th:nth-child(8) { width: 182px !important; }
+.st-mail-table tbody td { overflow: hidden; text-overflow: ellipsis; }
+
+/* Kolom Status rata tengah */
+.st-data-table.st-mail-table thead th:nth-child(7),
+.st-data-table.st-mail-table tbody td:nth-child(7) {
+    text-align: center !important;
+}
+
+/* Proses massal segaris dengan tombol aksi */
+.st-table-panel > div:has(> .st-mail-toolbar) { padding-right: 16px !important; }
+.st-mail-toolbar > #bulk-submit-button { width: 150px; }
+
+/* Tabel OB dan Tenant: ringkas */
+.st-table-panel > .st-master-head { padding: 12px 16px !important; }
+.st-master-head h2 { font-size: 14px !important; margin: 0; }
+.st-master-head p { font-size: 12px !important; margin: 2px 0 0 !important; }
+.st-data-table.st-master-table { table-layout: fixed; }
+.st-data-table.st-master-table thead th { height: 38px; padding: 8px 16px !important; }
+.st-data-table.st-master-table tbody td { min-height: 0; padding: 8px 16px !important; overflow-wrap: anywhere; }
+.st-master-table th:last-child { width: 220px; text-align: center !important; }
+.st-master-table td:last-child:not([colspan]) > div { justify-content: center !important; }
+.st-ob-table th:nth-child(1) { width: 32%; }
+.st-ob-table th:nth-child(2) { width: 22%; }
+.st-ob-table th:nth-child(3) { width: 30%; }
+.st-ob-table th:nth-child(4) { width: 16%; }
+.st-tenant-table th:nth-child(1) { width: 25%; }
+.st-tenant-table th:nth-child(2) { width: 17%; }
+.st-tenant-table th:nth-child(3) { width: 20%; }
+.st-tenant-table th:nth-child(4) { width: 25%; }
+.st-tenant-table th:nth-child(5) { width: 13%; }
+
+/* Status Aktif/Nonaktif rata tengah */
+.st-ob-table th:nth-child(4),
+.st-ob-table td:nth-child(4),
+.st-tenant-table th:nth-child(5),
+.st-tenant-table td:nth-child(5) {
+    text-align: center !important;
+}
+
+/* Tabel dashboard */
+.st-panel > .st-master-head { padding: 12px 16px !important; }
+.st-dash-table th:nth-child(1) { width: 29%; }
+.st-dash-table th:nth-child(2) { width: 23%; }
+.st-dash-table th:nth-child(3) { width: 18%; }
+.st-dash-table th:nth-child(4) { width: 17%; text-align: center !important; }
+.st-data-table.st-dash-table th:last-child { width: 13%; }
+.st-dash-table td:nth-child(4), .st-dash-table td:nth-child(5) { text-align: center !important; }
+.st-dash-table tbody td a { min-width: 82px; }
