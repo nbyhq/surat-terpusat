@@ -1,209 +1,137 @@
 <div align="center">
 
-# SURAT TERPUSAT
+# 📬 SURAT TERPUSAT
 
-**Sistem Pengelolaan Surat Masuk dan Paket**
+**Sistem pengelolaan surat masuk dan paket: tercatat, terpantau, dan terbukti.**
 
-Aplikasi internal untuk mencatat kedatangan kiriman, memantau status pengambilan, dan mendokumentasikan proses serah terima dalam satu sistem terpusat.
+![PHP](https://img.shields.io/badge/PHP-8.4.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL_%2F_MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
+[Fitur](#fitur) · [Alur](#alur-kerja) · [Quick Start](#quick-start) · [Testing](#testing) · [Keamanan](#keamanan) · [Roadmap](#roadmap)
 
 </div>
 
 ---
 
-## Daftar Isi
+## Tentang
 
-- [Tentang Aplikasi](#tentang-aplikasi)
-- [Fitur Utama](#fitur-utama)
-- [Teknologi](#teknologi)
-- [Alur Operasional](#alur-operasional)
-- [Persyaratan Sistem](#persyaratan-sistem)
-- [Instalasi dan Konfigurasi](#instalasi-dan-konfigurasi)
-- [Menjalankan Aplikasi](#menjalankan-aplikasi)
-- [Pengujian](#pengujian)
-- [Keamanan dan Privasi](#keamanan-dan-privasi)
+**SURAT TERPUSAT** adalah aplikasi web internal yang membantu Operator mengelola surat dan paket yang diterima perusahaan, dari kedatangan sampai diserahkan. Setiap serah terima didokumentasikan dengan foto, dan aktivitas penting tercatat di log.
 
-## Tentang Aplikasi
+## Fitur
 
-**SURAT TERPUSAT** membantu Operator mengelola surat masuk dan paket yang diterima perusahaan. Seluruh proses utama—mulai dari pencatatan kiriman, penentuan penerima, pemantauan status, hingga verifikasi serah terima—tersedia dalam satu aplikasi.
-
-Aplikasi juga menyediakan master data pendukung, riwayat aktivitas, notifikasi email, serta laporan yang dapat diekspor ke format Excel.
-
-## Fitur Utama
-
-### 1. Dashboard
-
-- Ringkasan jumlah transaksi, kiriman belum diambil, kiriman sudah diambil, dan kiriman hari ini.
-- Distribusi kiriman berdasarkan jenis dan kategori.
-- Ringkasan status untuk membantu pemantauan operasional.
-
-### 2. Pencatatan dan Monitoring Kiriman
-
-- Pencatatan tanggal dan waktu kedatangan serta nama pengirim.
-- Pengelompokan kiriman sebagai surat atau paket, dengan kategori Dinas atau Non Dinas.
-- Pencatatan perihal atau nama kiriman, nomor resi, dan catatan tambahan.
-- Pemilihan penerima dari data Pegawai atau Tenant.
-- Pembuatan nomor referensi transaksi oleh sistem.
-- Pencarian dan filter berdasarkan kata kunci, jenis, kategori, dan status kiriman.
-
-### 3. Verifikasi Serah Terima
-
-- Pencatatan pihak yang mengambil kiriman: penerima, Office Boy, atau pihak lain.
-- Pengambilan foto sebagai bukti serah terima melalui kamera.
-- Pencatatan waktu pengambilan dan petugas yang memproses.
-- Perubahan status menjadi **Sudah Diambil** setelah proses konfirmasi berhasil.
-- Penyimpanan bukti foto pada penyimpanan privat aplikasi.
-
-### 4. Master Data Tenant dan Office Boy
-
-- Pengelolaan data Tenant, lokasi, PIC, kontak WhatsApp, email, dan status.
-- Pengelolaan data Office Boy, nomor telepon, unit/lokasi tugas, dan status.
-- Normalisasi nomor telepon Indonesia menggunakan awalan `+62` pada form terkait.
-- Pencarian, penyaringan, penambahan, pengubahan, dan pengarsipan data sesuai hak akses.
-
-### 5. Data Pegawai
-
-- Data pegawai digunakan sebagai referensi penerima kiriman.
-- Data pegawai mengikuti sumber data perusahaan/ERP dan tidak ditambahkan melalui form Operator.
-
-### 6. Activity Log
-
-- Pencatatan aktivitas penting yang dilakukan pengguna.
-- Informasi aktivitas dapat ditelusuri melalui pencarian dan filter.
-
-### 7. Notifikasi Email
-
-- Notifikasi terkait pencatatan kiriman dan penyelesaian serah terima.
-- Pengiriman email mengikuti konfigurasi layanan email pada lingkungan aplikasi.
-
-### 8. Laporan dan Ekspor Excel
-
-- Ringkasan laporan surat dan paket berdasarkan rentang tanggal.
-- Visualisasi jumlah dokumen berdasarkan jenis dan kategori.
-- Rekapitulasi berdasarkan divisi atau Tenant.
-- Pratinjau data sebelum ekspor.
-- Ekspor data laporan ke format `.xlsx`.
-
-## Teknologi
-
-| Area | Teknologi |
+| Modul | Kemampuan |
 |---|---|
-| Backend | PHP 8.3+, Laravel 13 |
+| **Dashboard** | Ringkasan status kiriman, transaksi terbaru, dan aktivitas terbaru |
+| **Surat & Paket** | Pencatatan, nomor referensi otomatis, peringatan resi ganda, pencarian, dan filter |
+| **Serah Terima** | Satuan atau massal, pengambil berupa penerima, Office Boy, atau pihak lain, dengan foto bukti |
+| **Master Data** | Kelola Tenant dan Office Boy |
+| **Activity Log** | Jejak aktivitas yang bisa dicari dan difilter |
+| **Notifikasi** | Email saat kiriman datang dan saat diserahkan |
+| **Laporan** | Rekap per periode, divisi, atau Tenant, pratinjau, dan ekspor `.xlsx` |
+
+## Alur Kerja
+
+```mermaid
+flowchart LR
+    A([Kiriman datang]) --> B[Operator mencatat]
+    B --> C[Email ke penerima]
+    B --> D{{Belum diambil}}
+    D --> E[Serah terima + foto]
+    E --> F{{Sudah diambil}}
+    F --> G[Email konfirmasi]
+    F --> H[(Laporan)]
+```
+
+## Tech Stack
+
+| Layer | Teknologi |
+|---|---|
+| Backend | PHP, Laravel 13 |
+| Frontend | Blade, Tailwind CSS 4, JavaScript |
+| Grafik | Chart.js |
 | Database | MySQL / MariaDB |
-| Template dan UI | Laravel Blade, Tailwind CSS 4 |
-| Interaksi antarmuka | JavaScript |
-| Grafik laporan | Chart.js |
-| Ekspor dokumen | PhpSpreadsheet |
-| Asset bundler | Vite |
-| Dependency manager | Composer, npm |
+| Ekspor | PhpSpreadsheet |
+| Tooling | Vite, Composer, npm, PHPUnit |
 
-## Alur Operasional
+## Quick Start
 
-1. **Pencatatan:** Operator mencatat informasi surat atau paket yang diterima.
-2. **Penentuan penerima:** Operator memilih Pegawai atau Tenant yang menjadi tujuan kiriman.
-3. **Monitoring:** Kiriman tercatat dan dapat dipantau berdasarkan statusnya.
-4. **Serah terima:** Saat kiriman diambil, Operator mencatat pihak pengambil dan mengambil foto bukti.
-5. **Konfirmasi:** Sistem menyimpan catatan serah terima dan memperbarui status kiriman.
-6. **Pelaporan:** Data dapat ditinjau berdasarkan periode dan diekspor untuk kebutuhan administrasi.
+### Prasyarat
 
-## Persyaratan Sistem
+- PHP **8.4.1 atau lebih baru** beserta ekstensi untuk Laravel dan PhpSpreadsheet
+- Composer, Node.js, npm, dan Git
+- MySQL atau MariaDB
+- Ekstensi `pdo_sqlite` untuk menjalankan test
 
-Pastikan lingkungan pengembangan memiliki:
-
-- PHP **8.3 atau lebih baru**, beserta ekstensi yang dibutuhkan Laravel dan PhpSpreadsheet.
-- Composer.
-- MySQL atau MariaDB.
-- Node.js dan npm.
-- Git.
-- Browser dengan izin kamera untuk proses verifikasi serah terima.
-
-## Instalasi dan Konfigurasi
-
-### 1. Clone repository
+### Instalasi
 
 ```bash
 git clone https://github.com/nbyhq/surat-terpusat.git
 cd surat-terpusat
-```
 
-### 2. Install dependency
-
-```bash
 composer install
 npm install
-```
 
-### 3. Siapkan konfigurasi lokal
-
-Salin template konfigurasi, lalu buat application key:
-
-```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-Atur konfigurasi aplikasi, database, dan layanan email secara lokal pada file `.env` sesuai lingkungan masing-masing. **Jangan menyalin isi `.env` ke README, issue, chat, atau repository.** Dokumentasi ini sengaja tidak menyertakan nilai konfigurasi maupun kredensial.
+### Konfigurasi
 
-### 4. Siapkan database
+Buat database kosong, lalu lengkapi file `.env`:
 
-Buat database kosong pada MySQL/MariaDB melalui perangkat administrasi database yang digunakan. Pastikan koneksi lokal pada `.env` sudah mengarah ke database tersebut, kemudian jalankan:
+| Variabel | Keterangan |
+|---|---|
+| `DB_*` | Koneksi database |
+| `MAIL_*` | Layanan SMTP, misalnya Mailtrap untuk pengembangan |
+| `SURAT_OPERATOR_PASSWORD` | Password akun Operator, minimal 8 karakter di lokal |
+
+### Migrasi, data awal, dan menjalankan
 
 ```bash
 php artisan migrate
-```
-
-### 5. Build asset frontend
-
-```bash
+php artisan db:seed      # hanya untuk local/testing: akun Operator dan data contoh
 npm run build
-```
-
-## Menjalankan Aplikasi
-
-Jalankan server Laravel:
-
-```bash
 php artisan serve
 ```
 
-Buka aplikasi melalui alamat lokal yang ditampilkan oleh Artisan, umumnya `http://127.0.0.1:8000`.
+Buka `http://127.0.0.1:8000`, lalu login dengan username `operator` (atau nilai `SURAT_OPERATOR_USERNAME`).
 
-Untuk pengembangan frontend dengan Vite, jalankan perintah berikut pada terminal terpisah:
+> [!TIP]
+> Saat mengerjakan tampilan, jalankan `npm run dev` di terminal terpisah.
 
-```bash
-npm run dev
-```
+> [!IMPORTANT]
+> Kamera hanya bisa diakses lewat `localhost` atau **HTTPS**. Membuka aplikasi lewat alamat IP dengan HTTP akan membuat fitur foto diblokir browser.
 
-Akun Operator dan akses ke layanan integrasi disiapkan sesuai prosedur pengelolaan akses pada lingkungan pengembangan atau deployment. Kredensial tidak dicantumkan dalam dokumentasi ini.
-
-## Pengujian
-
-Jalankan seluruh pengujian otomatis dengan:
+## Testing
 
 ```bash
 php artisan test
 ```
 
-Pengujian mencakup fitur pencatatan kiriman, Tenant, Office Boy, serah terima, laporan, autentikasi, dan aktivitas. Jalankan test suite kembali setelah melakukan perubahan untuk memastikan tidak ada regresi.
+Test otomatis mencakup autentikasi, pencatatan kiriman, serah terima, master data, laporan, dan activity log. Database test memakai SQLite di memori, jadi data lokalmu tidak tersentuh.
 
-## Keamanan dan Privasi
+## Keamanan
 
-- File `.env` hanya digunakan pada lingkungan lokal atau server dan tidak boleh di-commit.
-- Jangan membagikan application key, password, token, kredensial database/ERP, atau kredensial SMTP.
-- Jangan memasukkan dump database, data pegawai atau Tenant asli, maupun foto bukti serah terima operasional ke repository.
-- Gunakan data dummy untuk pengembangan, pengujian, dan dokumentasi.
-- Batasi akses terhadap bukti foto serah terima melalui autentikasi dan otorisasi aplikasi.
-- Simpan konfigurasi produksi melalui mekanisme secret management yang sesuai dengan lingkungan deployment.
+- Foto bukti disimpan di penyimpanan privat dan hanya bisa dibuka setelah login.
+- Percobaan login dibatasi (*rate limiting*), dan akun nonaktif otomatis dikeluarkan.
+- Jangan commit `.env`, kredensial, dump database, data pegawai atau Tenant asli, maupun foto operasional.
+- Gunakan data dummy untuk pengembangan dan dokumentasi.
 
-## Status Proyek
+## Roadmap
 
-SURAT TERPUSAT dikembangkan secara bertahap. Fitur operasional, master data, Activity Log, notifikasi email, dan laporan beserta ekspor Excel tersedia pada rangkaian pengembangan saat ini. Integrasi dengan layanan perusahaan dan konfigurasi deployment mengikuti akses serta kebijakan lingkungan perusahaan.
+- [ ] Kirim email lewat queue (serah terima massal saat ini menunggu jeda 11 detik antar email)
+- [ ] Ubah atau batalkan kiriman yang salah input
+- [ ] Sinkronisasi data pegawai dengan ERP
+- [ ] Ganti password dan kelola akun Operator
+- [ ] Lokalisasi penuh pesan validasi ke bahasa Indonesia
 
 ---
 
 <div align="center">
 
-**SURAT TERPUSAT**
-Sistem Pengelolaan Surat Masuk dan Paket
+**SURAT TERPUSAT** · Sistem Pengelolaan Surat Masuk dan Paket
 
 </div>
