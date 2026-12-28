@@ -10,7 +10,7 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL_%2F_MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
-[Fitur](#fitur) · [Alur](#alur-kerja) · [Quick Start](#quick-start) · [Testing](#testing) · [Keamanan](#keamanan) · [Roadmap](#roadmap)
+[Fitur](#fitur) · [Alur](#alur-kerja) · [Quick Start](#quick-start) · [Testing](#testing) · [Keamanan](#keamanan)
 
 </div>
 
@@ -119,14 +119,6 @@ Test otomatis mencakup autentikasi, pencatatan kiriman, serah terima, master dat
 - Percobaan login dibatasi (*rate limiting*), dan akun nonaktif otomatis dikeluarkan.
 - Jangan commit `.env`, kredensial, dump database, data pegawai atau Tenant asli, maupun foto operasional.
 - Gunakan data dummy untuk pengembangan dan dokumentasi.
-
-## Roadmap
-
-- [ ] Kirim email lewat queue (serah terima massal saat ini menunggu jeda 11 detik antar email)
-- [ ] Ubah atau batalkan kiriman yang salah input
-- [ ] Sinkronisasi data pegawai dengan ERP
-- [ ] Ganti password dan kelola akun Operator
-- [ ] Lokalisasi penuh pesan validasi ke bahasa Indonesia
 
 ---
 
