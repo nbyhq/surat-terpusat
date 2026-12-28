@@ -2,61 +2,47 @@
 
 namespace App\Services;
 
-use App\Mail\IncomingItemReceivedMail;
-use App\Mail\PickupCompletedMail;
+use App\Jobs\SendMailNotification;
 use App\Models\ActivityLog;
 use App\Models\IncomingItem;
 use App\Models\PickupRecord;
-use Closure;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 class MailNotificationService
 {
     public const SENT = 'sent';
 
+    public const QUEUED = 'queued';
+
     public const MISSING_RECIPIENT = 'missing_recipient';
 
     public const FAILED = 'failed';
 
     /**
-     * Kirim pemberitahuan ketika surat/paket berhasil dicatat.
+     * Masukkan pemberitahuan kedatangan surat/paket ke queue.
      *
-     * Hasil: sent, missing_recipient, atau failed.
+     * Hasil: queued, missing_recipient, atau failed.
      */
     public function sendIncomingItemReceived(IncomingItem $incomingItem): string
     {
-        return $this->deliver(
-            $incomingItem,
-            'kedatangan',
-            fn (string $to) => Mail::to($to)->send(
-                new IncomingItemReceivedMail($incomingItem)
-            )
-        );
+        return $this->deliver($incomingItem, 'kedatangan');
     }
 
     /**
-     * Kirim pemberitahuan setelah serah terima berhasil.
+     * Masukkan pemberitahuan serah terima ke queue.
      *
-     * Hasil: sent, missing_recipient, atau failed.
+     * Hasil: queued, missing_recipient, atau failed.
      */
     public function sendPickupCompleted(
         IncomingItem $incomingItem,
         PickupRecord $pickupRecord
     ): string {
-        return $this->deliver(
-            $incomingItem,
-            'serah terima',
-            fn (string $to) => Mail::to($to)->send(
-                new PickupCompletedMail($incomingItem, $pickupRecord)
-            ),
-            ['pickup_record_id' => $pickupRecord->id]
-        );
+        return $this->deliver($incomingItem, 'serah terima', $pickupRecord);
     }
 
     /**
-     * Pesan peringatan untuk operator, atau null bila email berhasil dikirim.
+     * Pesan peringatan untuk operator, atau null bila email berhasil dijadwalkan.
      */
     public function warningFor(string $result, string $event, IncomingItem $incomingItem): ?string
     {
@@ -86,7 +72,7 @@ class MailNotificationService
                 "Data tersimpan, tetapi email pemberitahuan {$event} tidak dikirim karena alamat email penerima belum tersedia atau tidak valid. Hubungi penerima secara manual.",
 
             self::FAILED =>
-                "Data tersimpan, tetapi email pemberitahuan {$event} gagal dikirim. Hubungi penerima secara manual dan laporkan ke administrator bila terus berulang."
+                "Data tersimpan, tetapi email pemberitahuan {$event} gagal dijadwalkan ke antrean. Hubungi penerima secara manual dan laporkan ke administrator bila terus berulang."
                 . ($isTenant ? $tenantContact : ''),
 
             default => null,
@@ -96,11 +82,11 @@ class MailNotificationService
     private function deliver(
         IncomingItem $incomingItem,
         string $event,
-        Closure $send,
-        array $context = []
+        ?PickupRecord $pickupRecord = null
     ): string {
-        $context += [
+        $context = [
             'incoming_item_id' => $incomingItem->id,
+            'pickup_record_id' => $pickupRecord?->id,
             'event' => $event,
         ];
 
@@ -115,11 +101,18 @@ class MailNotificationService
         }
 
         try {
-            $send($recipientEmail);
+            SendMailNotification::dispatch(
+                incomingItem: $incomingItem,
+                recipientEmail: $recipientEmail,
+                event: $event,
+                pickupRecord: $pickupRecord,
+                actorUserId: auth()->id(),
+                ipAddress: request()->ip(),
+            );
 
-            return self::SENT;
+            return self::QUEUED;
         } catch (Throwable $exception) {
-            Log::error('Gagal mengirim email pemberitahuan.', $context + [
+            Log::error('Gagal menjadwalkan email pemberitahuan ke queue.', $context + [
                 'exception' => $exception,
             ]);
 
@@ -129,7 +122,7 @@ class MailNotificationService
         }
     }
 
-    /** Catat email yang tidak terkirim agar bisa ditelusuri di Activity Log. */
+    /** Catat email yang tidak terkirim/gagal diantrekan agar bisa ditelusuri di Activity Log. */
     private function recordIssue(IncomingItem $incomingItem, string $event, string $result): void
     {
         rescue(fn () => ActivityLog::create([
