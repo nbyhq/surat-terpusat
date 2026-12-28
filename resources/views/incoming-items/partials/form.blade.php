@@ -310,7 +310,7 @@
                                     data-division="{{ filled($employee->division) ? trim($employee->division) : '__NO_DIVISION__' }}"
                                     @selected(old('employee_nipeg') === $employee->nipeg)
                                 >
-                                    {{ $employee->name }} — {{ $employee->nipeg }} ({{ filled($employee->division) ? trim($employee->division) : 'Divisi belum tersedia' }})
+                                    {{ $employee->name }} — {{ $employee->nipeg }}
                                 </option>
                             @endforeach
                         </select>

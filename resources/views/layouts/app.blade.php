@@ -120,10 +120,6 @@
 
             {{-- User and responsive menu --}}
             <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-                <div class="hidden text-right 2xl:block">
-                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Halaman aktif</p>
-                    <p class="mt-0.5 max-w-[150px] truncate text-sm font-semibold text-slate-700">@yield('topbar-title', 'Dashboard')</p>
-                </div>
 
                 <div class="hidden items-center gap-2.5 border-l border-slate-200 pl-3 sm:flex">
                     <span class="flex h-9 w-9 items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-xs font-bold text-blue-700">

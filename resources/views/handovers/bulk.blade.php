@@ -291,11 +291,11 @@
 
                                 {{-- Referensi dan jenis kiriman --}}
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                                    <span class="text-[11px] font-medium uppercase tracking-wide text-slate-400">
                                         Kiriman {{ $index + 1 }}
                                     </span>
 
-                                    <span class="rounded-md bg-blue-50 px-2 py-1 text-[10px] font-semibold text-blue-700">
+                                    <span class="rounded-md bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-700">
                                         {{ $item->item_type === 'letter' ? 'Surat' : 'Paket' }}
                                         ·
                                         {{ $item->category === 'official' ? 'Dinas' : 'Non Dinas' }}
@@ -310,7 +310,7 @@
                                 <div class="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
 
                                     <div class="min-w-0">
-                                        <p class="text-[10px] text-slate-400">
+                                        <p class="text-[11px] text-slate-400">
                                             Penerima
                                         </p>
                                         <p class="truncate text-xs font-semibold text-slate-800">
@@ -319,7 +319,7 @@
                                     </div>
 
                                     <div class="min-w-0">
-                                        <p class="text-[10px] text-slate-400">
+                                        <p class="text-[11px] text-slate-400">
                                             Pengirim
                                         </p>
                                         <p class="truncate text-xs text-slate-700">
@@ -328,7 +328,7 @@
                                     </div>
 
                                     <div class="min-w-0">
-                                        <p class="text-[10px] text-slate-400">
+                                        <p class="text-[11px] text-slate-400">
                                             Nomor Resi
                                         </p>
                                         <p class="truncate font-mono text-xs text-slate-700">
@@ -337,7 +337,7 @@
                                     </div>
 
                                     <div class="min-w-0">
-                                        <p class="text-[10px] text-slate-400">
+                                        <p class="text-[11px] text-slate-400">
                                             Tanggal Masuk
                                         </p>
                                         <p class="text-xs text-slate-700">
@@ -346,7 +346,7 @@
                                     </div>
 
                                     <div class="col-span-2 min-w-0">
-                                        <p class="text-[10px] text-slate-400">
+                                        <p class="text-[11px] text-slate-400">
                                             Deskripsi Barang
                                         </p>
                                         <p class="break-words text-xs font-medium text-slate-800">
