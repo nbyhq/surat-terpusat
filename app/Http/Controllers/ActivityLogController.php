@@ -24,6 +24,10 @@ class ActivityLogController extends Controller
             ],
         ]);
 
+        // Periode bawaan sama seperti halaman Laporan
+        $validated['date_to'] ??= now()->toDateString();
+        $validated['date_from'] ??= Carbon::parse($validated['date_to'])->startOfMonth()->toDateString();
+
         $query = ActivityLog::with('user');
 
         if (! empty($validated['search'])) {

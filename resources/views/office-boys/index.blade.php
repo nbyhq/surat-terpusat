@@ -90,7 +90,7 @@
     </section>
 
     <section class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-100 px-5 py-4">
+        <div class="st-master-head border-b border-slate-100">
             <h2 class="font-semibold text-slate-900">Daftar Office Boy</h2>
             <p class="mt-1 text-sm text-slate-500">
                 Menampilkan {{ $officeBoys->firstItem() ?? 0 }}–{{ $officeBoys->lastItem() ?? 0 }}
@@ -99,7 +99,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="st-data-table w-full min-w-[900px] text-left text-sm">
+            <table class="st-data-table st-master-table st-ob-table w-full min-w-[900px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-6 py-4 font-semibold">Nama OB</th>
@@ -186,7 +186,7 @@
 
         @if ($officeBoys->hasPages())
             <div class="border-t border-slate-100 px-6 py-4">
-                {{ $officeBoys->links() }}
+                {{ $officeBoys->onEachSide(1)->links('vendor.pagination.surat-terpusat') }}
             </div>
         @endif
     </section>
