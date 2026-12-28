@@ -6,9 +6,9 @@
 @section('content')
 
     @include('dashboard.partials.overview', [
-        'eyebrow' => 'OPERASIONAL',
-        'heading' => 'Surat & Paket',
-        'description' => 'Pantau seluruh kiriman, kelola antrean pengambilan, dan lihat riwayat penyerahan.',
+        'eyebrow' => 'RINGKASAN',
+        'heading' => 'Dashboard',
+        'description' => 'Ringkasan status kiriman, distribusi surat dan paket, serta aktivitas terbaru.',
         'showCreateAction' => true,
     ])
 
