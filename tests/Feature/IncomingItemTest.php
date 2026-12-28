@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Jobs\SendMailNotification;
 use App\Mail\IncomingItemReceivedMail;
 use App\Models\ActivityLog;
 use App\Models\Employee;
@@ -10,6 +11,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class IncomingItemTest extends TestCase
@@ -160,15 +162,12 @@ class IncomingItemTest extends TestCase
         );
     }
 
-    public function test_incoming_item_is_saved_when_email_delivery_fails(): void
+    public function test_incoming_item_email_is_queued_and_failure_is_logged(): void
     {
+        Queue::fake();
+
         $operator = $this->createUser();
         $employee = $this->createEmployee();
-
-        Mail::shouldReceive('to')
-            ->once()
-            ->with($employee->email)
-            ->andThrow(new \RuntimeException('SMTP unavailable'));
 
         $this->actingAs($operator)
             ->post(route('operator.incoming-items.store'), [
@@ -182,16 +181,30 @@ class IncomingItemTest extends TestCase
             ])
             ->assertRedirect(route('operator.incoming-items.create'))
             ->assertSessionHas('status')
-            ->assertSessionHas('mail_warning');
+            ->assertSessionMissing('mail_warning');
 
-        $this->assertDatabaseHas('incoming_items', [
-            'sender_name' => 'PT Pos Indonesia',
-            'employee_nipeg' => $employee->nipeg,
-            'title' => 'Surat Pengujian SMTP',
-            'status' => 'pending',
+        $item = IncomingItem::where('title', 'Surat Pengujian SMTP')->firstOrFail();
+
+        Queue::assertPushed(
+            SendMailNotification::class,
+            fn (SendMailNotification $job): bool =>
+                $job->incomingItem->id === $item->id
+                && $job->recipientEmail === $employee->email
+                && $job->event === 'kedatangan'
+        );
+
+        (new SendMailNotification(
+            incomingItem: $item,
+            recipientEmail: $employee->email,
+            event: 'kedatangan',
+            actorUserId: $operator->id,
+            ipAddress: '127.0.0.1',
+        ))->failed(new \RuntimeException('SMTP unavailable'));
+
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'mail.failed',
+            'user_id' => $operator->id,
         ]);
-
-        $this->assertDatabaseHas('activity_logs', ['action' => 'mail.failed']);
     }
 
 

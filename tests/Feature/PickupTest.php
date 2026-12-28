@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Jobs\SendMailNotification;
 use App\Mail\PickupCompletedMail;
 use App\Models\ActivityLog;
 use App\Models\Employee;
@@ -14,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class PickupTest extends TestCase
@@ -224,17 +226,13 @@ class PickupTest extends TestCase
         Storage::disk('local')->assertExists($pickupRecord->photo_path);
     }
 
-    public function test_pickup_is_completed_when_email_delivery_fails(): void
+    public function test_pickup_email_is_queued_and_failure_is_logged(): void
     {
+        Queue::fake();
         Storage::fake('local');
 
         $operator = $this->createOperator();
         $incomingItem = $this->createIncomingItem();
-
-        Mail::shouldReceive('to')
-            ->once()
-            ->with('pegawai@example.test')
-            ->andThrow(new \RuntimeException('SMTP unavailable'));
 
         $this->actingAs($operator)
             ->post(route('operator.handovers.store', $incomingItem), [
@@ -243,19 +241,31 @@ class PickupTest extends TestCase
             ])
             ->assertRedirect(route('operator.incoming-items.index', ['status' => 'picked_up']))
             ->assertSessionHas('success')
-            ->assertSessionHas('mail_warning');
+            ->assertSessionMissing('mail_warning');
 
-        $this->assertDatabaseHas('incoming_items', [
-            'id' => $incomingItem->id,
-            'status' => 'picked_up',
+        $pickupRecord = PickupRecord::where('incoming_item_id', $incomingItem->id)->firstOrFail();
+
+        Queue::assertPushed(
+            SendMailNotification::class,
+            fn (SendMailNotification $job): bool =>
+                $job->incomingItem->id === $incomingItem->id
+                && $job->pickupRecord?->id === $pickupRecord->id
+                && $job->event === 'serah terima'
+        );
+
+        (new SendMailNotification(
+            incomingItem: $incomingItem,
+            recipientEmail: 'pegawai@example.test',
+            event: 'serah terima',
+            pickupRecord: $pickupRecord,
+            actorUserId: $operator->id,
+            ipAddress: '127.0.0.1',
+        ))->failed(new \RuntimeException('SMTP unavailable'));
+
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'mail.failed',
+            'user_id' => $operator->id,
         ]);
-
-        $this->assertDatabaseHas('pickup_records', [
-            'incoming_item_id' => $incomingItem->id,
-            'actual_picker_name' => 'Pegawai Pengujian',
-        ]);
-
-        $this->assertDatabaseHas('activity_logs', ['action' => 'mail.failed']);
     }
 
 

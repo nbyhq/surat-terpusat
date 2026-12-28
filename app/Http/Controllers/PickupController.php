@@ -311,15 +311,8 @@ class PickupController extends Controller
 
         // Batasi pengiriman email massal agar tidak melewati rate limit Mailtrap.
         $mailWarnings = [];
-        $mailIndex = 0;
 
         foreach ($processedItems as $item) {
-            // Mailtrap Free membatasi 1 email per 10 detik.
-            if ($mailIndex > 0) {
-                sleep(11);
-            }
-
-            $mailIndex++;
             $item->refresh();
 
             try {
@@ -353,7 +346,7 @@ class PickupController extends Controller
                 count($processedItems)
                     . ' kiriman berhasil diserahkan kepada '
                     . $actualPickerName
-                    . '. Satu foto bukti tersimpan untuk seluruh kiriman.'
+                    . '. Satu foto bukti tersimpan untuk seluruh kiriman. Notifikasi email sedang dikirim melalui antrean.'
             );
 
         if ($mailWarnings !== []) {
