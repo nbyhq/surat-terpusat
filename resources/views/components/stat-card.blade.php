@@ -60,7 +60,7 @@
     {{-- Label --}}
     <div class="relative flex min-h-[16px] items-center justify-center gap-1.5">
         <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full {{ $theme['dot'] }} shadow-[0_0_0_3px_rgba(148,163,184,0.10)]"></span>
-        <p class="text-[10px] font-bold uppercase tracking-[0.11em] text-slate-500">
+        <p class="text-[11px] font-bold uppercase tracking-[0.11em] text-slate-500">
             {{ $label }}
         </p>
     </div>

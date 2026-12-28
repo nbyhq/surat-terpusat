@@ -156,7 +156,7 @@
 
     {{-- Tabel Aktivitas --}}
     <section class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-        <div class="border-b border-slate-100 px-5 py-4">
+        <div class="st-master-head border-b border-slate-100">
             <h2 class="font-semibold text-slate-900">Riwayat Aktivitas</h2>
 
             <p class="mt-1 text-sm text-slate-500">
@@ -166,7 +166,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="st-data-table w-full min-w-[1050px] text-left text-sm">
+            <table class="st-data-table st-log-table w-full min-w-[1050px] text-left text-sm">
                 <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                         <th class="px-6 py-4 font-semibold">Waktu</th>
@@ -196,18 +196,27 @@
                             </td>
 
                             <td class="px-6 py-4">
-                                <span class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                                    {{ $actionLabel }}
-                                </span>
+                                @php
+                                    $tone = match (true) {
+                                        str_contains($log->action, 'fail'), str_contains($log->action, 'delete') => 'danger',
+                                        str_contains($log->action, 'pickup') => 'success',
+                                        str_contains($log->action, 'created'), str_contains($log->action, 'updated') => 'info',
+                                        default => 'neutral',
+                                    };
+                                    $objectLabel = [
+                                        'IncomingItem' => 'Surat/Paket',
+                                        'User' => 'Pengguna',
+                                        'Tenant' => 'Tenant',
+                                        'OfficeBoy' => 'Office Boy',
+                                    ][class_basename((string) $log->subject_type)] ?? class_basename((string) $log->subject_type);
+                                @endphp
 
-                                @if ($log->subject_type)
-                                    <p class="mt-2 text-xs text-slate-400">
-                                        Objek: {{ class_basename($log->subject_type) }}
-                                        @if ($log->subject_id)
-                                            #{{ $log->subject_id }}
-                                        @endif
-                                    </p>
-                                @endif
+                                <div class="st-activity st-activity--{{ $tone }}">
+                                    <p class="st-activity-name">{{ $actionLabel === 'Mail failed' ? 'Email gagal' : $actionLabel }}</p>
+                                    @if ($log->subject_type)
+                                        <p class="st-activity-object">{{ $objectLabel }}{{ $log->subject_id ? ' #'.$log->subject_id : '' }}</p>
+                                    @endif
+                                </div>
                             </td>
 
                             <td class="px-6 py-4">
@@ -222,7 +231,7 @@
 
                             <td class="px-6 py-4">
                                 @if (is_array($log->details) && count($log->details))
-                                    <div class="flex max-w-md flex-wrap gap-2">
+                                    <div class="st-log-details flex flex-wrap">
                                         @foreach ($log->details as $key => $value)
                                             @continue(in_array($key, ['office_boy_id', 'pickup_record_id'], true))
                                             @continue(! is_scalar($value) || $value === '')
@@ -254,7 +263,7 @@
                                                 };
                                             @endphp
 
-                                            <span class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs text-slate-600">
+                                            <span class="text-xs text-slate-600">
                                                 <span class="font-semibold text-slate-700">
                                                     {{ $detailLabel }}:
                                                 </span>

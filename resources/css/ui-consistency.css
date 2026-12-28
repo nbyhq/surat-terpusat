@@ -65,7 +65,7 @@ main .ui-page-root {
 .st-page-eyebrow {
     margin: 0 0 7px !important;
     color: #3568cf !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.3 !important;
     letter-spacing: .17em !important;
@@ -263,7 +263,7 @@ main .ui-page-root .st-page-title {
     background: #f7f9fd !important;
     padding: 12px 16px !important;
     color: #748198 !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.35 !important;
     letter-spacing: .075em !important;
@@ -287,7 +287,7 @@ main .ui-page-root .st-page-title {
 .st-data-table tbody td > span[class*="rounded-full"] {
     border-radius: 999px;
     padding: 5px 10px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 750;
     letter-spacing: .01em;
 }
@@ -847,160 +847,37 @@ main.ui-page-frame {
 }
 
 
-/* INCOMING ITEM CREATE: compact desktop form */
-.st-incoming-create-page {
-    gap: 12px !important;
-}
 
-.st-incoming-create-page > section:first-child {
-    gap: 12px !important;
-}
 
-.st-incoming-create-page > section:first-child h1 {
-    font-size: 25px !important;
-    line-height: 1.15 !important;
-}
 
-.st-incoming-create-page > section:first-child p {
-    margin-top: 4px !important;
-}
 
-.st-incoming-create-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px !important;
-}
 
-.st-incoming-create-form > section {
-    border-radius: 12px !important;
-}
 
-.st-incoming-create-form > section > .border-b {
-    min-height: 0 !important;
-    padding: 8px 16px !important;
-}
 
-.st-incoming-create-form > section > .grid {
-    gap: 8px 12px !important;
-    padding: 10px 14px !important;
-}
 
-.st-incoming-create-form label {
-    margin-bottom: 4px !important;
-    font-size: 11px !important;
-    line-height: 1.25 !important;
-}
 
-.st-incoming-create-form input:not([type="hidden"]),
-.st-incoming-create-form select {
-    min-height: 36px !important;
-    padding-top: 7px !important;
-    padding-bottom: 7px !important;
-    font-size: 12px !important;
-}
 
-.st-incoming-create-form textarea#notes {
-    display: block;
-    min-height: 48px !important;
-    height: 52px;
-    padding: 7px 10px !important;
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-}
 
-.st-incoming-create-form .st-incoming-create-status {
-    gap: 9px !important;
-    padding: 8px 11px !important;
-}
 
-.st-incoming-create-form .st-incoming-create-status > div:first-child {
-    width: 30px !important;
-    height: 30px !important;
-}
 
-.st-incoming-create-form .st-incoming-create-status p {
-    margin-top: 0 !important;
-    font-size: 13px !important;
-    line-height: 1.5 !important;
-}
-
-.st-incoming-create-form .st-incoming-create-status > div:last-child > p:first-child {
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
-}
-
-.st-incoming-create-form .st-incoming-create-status > div:last-child > p + p {
-    margin-top: 4px !important;
-    font-size: 13px !important;
-    line-height: 1.5 !important;
-}
-
-.st-incoming-create-form > div:last-child {
-    padding-top: 8px !important;
-}
-
-.st-incoming-create-form > div:last-child a,
-.st-incoming-create-form > div:last-child button {
-    min-height: 36px !important;
-    padding: 8px 17px !important;
-    font-size: 12px !important;
-}
 
 /* Fit the complete form within a typical desktop viewport without hiding content. */
 @media (min-width: 1024px) and (min-height: 820px) {
-    main.ui-page-frame:has(.st-incoming-create-page) {
-        padding-top: 10px !important;
-        padding-bottom: 12px !important;
-    }
 
-    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
-        gap: 0 !important;
-    }
 
-    .st-incoming-create-page {
-        gap: 10px !important;
-    }
+
 }
 
 /* On shorter screens and mobile, keep natural scrolling instead of clipping form fields. */
 @media (max-width: 1023px), (max-height: 819px) {
-    .st-incoming-create-form textarea#notes {
-        min-height: 58px !important;
-        height: 58px;
-    }
+
 }
 
 
-/* INCOMING ITEM CREATE: submit actions inline with recipient selector */
-.st-incoming-create-page {
-    gap: 9px !important;
-}
 
-.st-incoming-create-form {
-    gap: 9px !important;
-}
 
-.st-incoming-create-form > section > .border-b {
-    padding: 9px 16px !important;
-}
 
-.st-incoming-create-form > section > .grid {
-    gap: 9px 13px !important;
-    padding: 11px 15px !important;
-}
 
-.st-incoming-create-form input:not([type="hidden"]),
-.st-incoming-create-form select {
-    min-height: 40px !important;
-}
-
-.st-incoming-create-form textarea#notes {
-    min-height: 76px !important;
-    height: 76px !important;
-    padding: 9px 11px !important;
-    line-height: 1.4 !important;
-}
 
 .st-incoming-create-recipient-grid {
     align-items: end !important;
@@ -1030,18 +907,9 @@ main.ui-page-frame {
 }
 
 @media (min-width: 1024px) {
-    main.ui-page-frame:has(.st-incoming-create-page) {
-        padding-top: 10px !important;
-        padding-bottom: 14px !important;
-    }
 
-    main.ui-page-frame:has(.st-incoming-create-page) .ui-page-root {
-        gap: 0 !important;
-    }
 
-    .st-incoming-create-page > section:first-child {
-        gap: 12px !important;
-    }
+
 }
 
 @media (max-width: 1023px) {
@@ -1056,10 +924,6 @@ main.ui-page-frame {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     }
 
-    .st-incoming-create-form textarea#notes {
-        min-height: 76px !important;
-        height: 76px !important;
-    }
 }
 
 /* ==========================================================
@@ -1086,7 +950,7 @@ main.ui-page-frame {
 .st-report-kicker {
     margin: 0 0 7px !important;
     color: #386bd0 !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
     letter-spacing: .16em !important;
     line-height: 1.4 !important;
@@ -1123,7 +987,7 @@ main.ui-page-frame {
 }
 .st-report-period span {
     color: #8a98ad;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -1228,7 +1092,7 @@ main.ui-page-frame {
 .st-report-date-field label {
     margin: 0 !important;
     color: #7b899e !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 700 !important;
     line-height: 1.3 !important;
 }
@@ -1329,7 +1193,7 @@ main.ui-page-frame {
     display: block;
     margin-top: 5px;
     color: #97a3b4;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1.35;
 }
 
@@ -1375,7 +1239,7 @@ main.ui-page-frame {
     background: #f2f6ff;
     padding: 0 10px;
     color: #3866bb;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 750;
     white-space: nowrap;
 }
@@ -1423,7 +1287,7 @@ main.ui-page-frame {
     background: #f7f9fd;
     padding: 12px 13px;
     color: #738199;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: .07em;
     text-align: left;
@@ -1450,7 +1314,7 @@ main.ui-page-frame {
     display: block;
     margin-top: 3px;
     color: #8a97aa;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1.45;
 }
 .st-report-status {
@@ -1459,7 +1323,7 @@ main.ui-page-frame {
     border: 1px solid transparent;
     border-radius: 999px;
     padding: 4px 8px;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 750;
     line-height: 1.2;
     white-space: nowrap;
@@ -1490,7 +1354,7 @@ main.ui-page-frame {
     text-decoration: none !important;
 }
 .st-report-back-link:hover { background: #f7f9fd; }
-.st-report-preview-footer > span { color: #8c99ac; font-size: 10.5px; }
+.st-report-preview-footer > span { color: #8c99ac; font-size: 11px; }
 
 @media (max-width: 1100px) {
     .st-report-toolbar { align-items: flex-start; flex-direction: column; }
@@ -1504,7 +1368,7 @@ main.ui-page-frame {
     .st-report-export { width: 100%; }
     .st-report-toolbar { padding: 10px; }
     .st-report-tabs { width: 100%; }
-    .st-report-tab { flex: 1 1 auto; padding-inline: 8px; font-size: 10.5px; }
+    .st-report-tab { flex: 1 1 auto; padding-inline: 8px; font-size: 11px; }
     .st-report-filter { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
     .st-report-date-field input { width: 100%; }
     .st-report-date-separator { padding-bottom: 10px; }
@@ -1515,7 +1379,7 @@ main.ui-page-frame {
     .st-report-kpi-icon { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; }
     .st-report-kpi-icon svg { width: 18px; height: 18px; }
     .st-report-kpi-copy > strong { font-size: 21px; }
-    .st-report-kpi-copy > small { font-size: 9.5px; }
+    .st-report-kpi-copy > small { font-size: 11px; }
     .st-report-panel-header { align-items: flex-start; flex-direction: column; padding: 14px 15px; }
     .st-report-chart-scroll { padding: 10px 12px 14px; }
     .st-report-chart-area--donut { height: 310px; }
@@ -1523,7 +1387,7 @@ main.ui-page-frame {
 @media (max-width: 380px) {
     .st-report-kpi-grid,
     .st-report-kpi-grid--two { grid-template-columns: minmax(0, 1fr); }
-    .st-report-tab { font-size: 10px; }
+    .st-report-tab { font-size: 11px; }
 }
 /* REPORT TYPOGRAPHY + CHART POLISH — align with the core application UI. */
 .st-report-page,
@@ -1543,7 +1407,7 @@ main.ui-page-frame {
     letter-spacing: -.04em !important;
 }
 .st-report-kicker {
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.3 !important;
     letter-spacing: .17em !important;
@@ -1565,11 +1429,11 @@ main.ui-page-frame {
 .st-report-empty strong { font-size: 14px !important; font-weight: 700 !important; }
 .st-report-empty > span:last-child { font-size: 12.5px !important; }
 .st-report-table { font-size: 12.5px !important; }
-.st-report-table thead th { font-size: 10.5px !important; font-weight: 750 !important; }
+.st-report-table thead th { font-size: 11px !important; font-weight: 750 !important; }
 .st-report-table tbody td { font-size: 12.5px !important; line-height: 1.5 !important; }
 .st-report-table-primary { font-size: 12.5px !important; font-weight: 700 !important; }
 .st-report-table-secondary { font-size: 11.5px !important; line-height: 1.45 !important; }
-.st-report-status { font-size: 10.5px !important; font-weight: 700 !important; }
+.st-report-status { font-size: 11px !important; font-weight: 700 !important; }
 .st-report-preview-footer > span { font-size: 11.5px !important; }
 .st-report-back-link { font-size: 12px !important; font-weight: 650 !important; }
 .st-report-chart-area canvas { display: block; }
@@ -1579,7 +1443,7 @@ main.ui-page-frame {
 @media (max-width: 700px) {
     .st-report-kpi-copy > span { font-size: 11.5px !important; }
     .st-report-kpi-copy > strong { font-size: 22px !important; }
-    .st-report-kpi-copy > small { font-size: 10.5px !important; }
+    .st-report-kpi-copy > small { font-size: 11px !important; }
     .st-report-panel-header h2 { font-size: 14.5px !important; }
     .st-report-panel-header p { font-size: 12px !important; }
     .st-report-chart-area--donut { height: 330px; }
@@ -1609,7 +1473,7 @@ main.ui-page-frame {
 .st-report-like-header .st-page-eyebrow {
     margin: 0 0 7px !important;
     color: #386bd0 !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.3 !important;
     letter-spacing: .17em !important;
@@ -1734,7 +1598,7 @@ main.ui-page-frame .ui-page-root .st-report-kicker {
     margin: 0 0 7px !important;
     color: #3973d8 !important;
     font-family: var(--st-ds-font) !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.35 !important;
     letter-spacing: .15em !important;
@@ -1812,7 +1676,7 @@ main.ui-page-frame .ui-page-root .st-report-period {
 }
 main.ui-page-frame .ui-page-root .st-report-period span {
     color: var(--st-ds-subtle) !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -1989,7 +1853,7 @@ main.ui-page-frame .ui-page-root .st-report-date-field {
 main.ui-page-frame .ui-page-root .st-report-date-field label {
     margin: 0 !important;
     color: var(--st-ds-muted) !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
 }
 main.ui-page-frame .ui-page-root .st-report-date-field input {
     min-height: 38px !important;
@@ -2013,7 +1877,7 @@ main.ui-page-frame .ui-page-root .st-data-table thead th {
     padding: 11px 15px !important;
     color: #697a92 !important;
     font-family: var(--st-ds-font) !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.35 !important;
     letter-spacing: .055em;
@@ -2220,7 +2084,7 @@ main .st-page-shell .st-phone-field input.st-phone-field__input:focus {
     margin: 0 0 7px !important;
     color: #3473df !important;
     font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-    font-size: 10.5px !important;
+    font-size: 11px !important;
     font-weight: 750 !important;
     line-height: 1.3 !important;
     letter-spacing: .16em !important;
@@ -2591,3 +2455,141 @@ main .st-page-shell .st-phone-field input.st-phone-field__input:focus {
 .st-data-table.st-dash-table th:last-child { width: 13%; }
 .st-dash-table td:nth-child(4), .st-dash-table td:nth-child(5) { text-align: center !important; }
 .st-dash-table tbody td a { min-width: 82px; }
+
+/* Tabel Activity Log */
+.st-data-table.st-log-table { table-layout: fixed; }
+.st-data-table.st-log-table thead th { height: 38px; padding: 8px 16px !important; }
+.st-data-table.st-log-table tbody td { padding: 9px 16px !important; vertical-align: top; overflow-wrap: anywhere; }
+.st-log-table th:nth-child(1) { width: 12%; }
+.st-log-table th:nth-child(2) { width: 18%; }
+.st-log-table th:nth-child(3) { width: 14%; }
+.st-log-table th:nth-child(4) { width: 44%; }
+.st-log-table th:nth-child(5) { width: 12%; }
+.st-log-details { column-gap: 16px; row-gap: 2px; }
+
+/* Tabel pratinjau laporan */
+.st-report-preview .st-report-panel-header { padding: 12px 16px !important; }
+.st-report-preview .st-report-table { width: 100%; min-width: 1050px; table-layout: fixed; }
+.st-report-preview .st-report-table thead th { padding: 9px 14px !important; text-align: left; }
+.st-report-preview .st-report-table tbody td { padding: 9px 14px !important; vertical-align: top; overflow-wrap: anywhere; }
+.st-report-preview .st-report-table th:nth-child(1) { width: 19%; }
+.st-report-preview .st-report-table th:nth-child(2) { width: 20%; }
+.st-report-preview .st-report-table th:nth-child(3) { width: 12%; }
+.st-report-preview .st-report-table th:nth-child(4) { width: 19%; }
+.st-report-preview .st-report-table th:nth-child(5) { width: 16%; }
+.st-report-preview .st-report-table th:nth-child(6) { width: 14%; }
+
+/* Kolom Aktivitas rata tengah */
+.st-data-table.st-log-table thead th:nth-child(2),
+.st-data-table.st-log-table tbody td:nth-child(2) {
+    text-align: center !important;
+}
+
+/* Riwayat Aktivitas: header */
+.st-table-panel:has(.st-log-table) > .st-master-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.st-table-panel:has(.st-log-table) > .st-master-head p { margin: 0 !important; }
+
+/* Tabel */
+.st-data-table.st-log-table tbody td { vertical-align: middle; font-family: var(--st-ui-font) !important; }
+.st-log-table th:nth-child(1) { width: 13%; }
+.st-log-table th:nth-child(2) { width: 19%; }
+.st-log-table th:nth-child(3) { width: 15%; }
+.st-log-table th:nth-child(4) { width: 41%; }
+.st-log-table th:nth-child(5) { width: 12%; }
+
+/* Kolom Aktivitas di tengah */
+.st-data-table.st-log-table thead th:nth-child(2),
+.st-data-table.st-log-table tbody td:nth-child(2) { text-align: center !important; }
+.st-data-table.st-log-table tbody td:nth-child(2) > span { display: inline-flex; justify-content: center; min-width: 150px; }
+
+/* Detail: label dan isi sejajar */
+.st-data-table .st-log-details { display: grid !important; row-gap: 3px; }
+.st-log-details > span { display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 10px; }
+.st-log-details > span > span { color: #748198; font-weight: 600; }
+
+/* Riwayat Aktivitas: lebih lega dibaca */
+.st-data-table.st-log-table tbody td { padding: 10px 14px !important; line-height: 1.5 !important; }
+.st-log-details > span { font-size: 12px; }
+
+/* Kolom Aktivitas: titik warna dan nama */
+.st-activity { display: inline-grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 10px; align-items: center; width: 170px; text-align: left; }
+.st-activity::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #94a3b8); }
+.st-activity--info { --dot: #2563eb; }
+.st-activity--success { --dot: #16a34a; }
+.st-activity--danger { --dot: #dc2626; }
+.st-data-table tbody td .st-activity p { margin: 0; }
+.st-data-table tbody td .st-activity-name { font-weight: 600; color: #1e293b; }
+.st-data-table tbody td .st-activity-object { grid-column: 2; font-size: 11px; color: #64748b; }
+.st-data-table tbody td .st-activity--danger .st-activity-name { color: #b91c1c; }
+
+/* Kolom Aktivitas rata kiri */
+.st-data-table.st-log-table thead th:nth-child(2),
+.st-data-table.st-log-table tbody td:nth-child(2) {
+    text-align: left !important;
+}
+
+
+#employee_nipeg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0 !important; }
+
+/* Jarak antar kartu seragam di seluruh aplikasi */
+:root { --st-card-gap: 14px; }
+
+main.ui-page-frame .ui-page-root .st-page-shell,
+main.ui-page-frame .ui-page-root .st-incoming-create-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--st-card-gap) !important;
+}
+
+main.ui-page-frame .ui-page-root .st-page-shell > .grid,
+main.ui-page-frame .ui-page-root .st-page-shell > section.grid {
+    display: grid !important;
+    gap: var(--st-card-gap) !important;
+}
+
+
+/* Header aplikasi: posisi tetap dan tidak bergeser */
+html { scrollbar-gutter: stable; }
+body header.sticky.top-0 { position: sticky !important; top: 0 !important; z-index: 40; }
+body header.sticky.top-0 > div:first-child { height: 76px; min-height: 76px; }
+
+@media (min-width: 1280px) {
+    body header.sticky.top-0 > div:first-child {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    body header.sticky.top-0 > div:first-child > :last-child { justify-self: end; }
+}
+
+@media (min-width: 1536px) {
+    body header.sticky.top-0 p.truncate.max-w-\[150px\] {
+        width: 190px; max-width: 190px !important; white-space: nowrap !important;
+    }
+}
+
+/* Header sejajar dengan isi halaman */
+:root {
+    --st-frame-max: 1480px;
+    --st-frame-pad: clamp(16px, 2.4vw, 34px);
+}
+html body main.ui-page-frame,
+html body header.sticky.top-0 > div:first-child {
+    width: 100% !important;
+    max-width: var(--st-frame-max) !important;
+    margin-inline: auto !important;
+    padding-left: var(--st-frame-pad) !important;
+    padding-right: var(--st-frame-pad) !important;
+}
+
+/* Logo dan menu header sejajar dengan isi halaman */
+body header.sticky.top-0 .st-app-brand { justify-self: start; }
+html body main.ui-page-frame,
+html body header.sticky.top-0 > div:first-child {
+    width: 100% !important;
+    max-width: 1480px !important;
+    margin-inline: auto !important;
+    padding-left: clamp(16px, 2.4vw, 34px) !important;
+    padding-right: clamp(16px, 2.4vw, 34px) !important;
+}

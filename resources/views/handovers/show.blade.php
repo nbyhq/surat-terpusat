@@ -7,26 +7,17 @@
     <div class="st-page-shell">
 
 
-    <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
-        <div>
-            <p class="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-600">
-                OPERASIONAL
-            </p>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                {{ $incomingItem->status === 'picked_up' ? 'Detail Serah Terima Barang' : 'Verifikasi Serah Terima Barang' }}
-            </h1>
-            <p class="mt-1 text-xs text-slate-500">
-                Dokumentasikan proses pengambilan surat atau paket.
-            </p>
+    <section class="st-page-header st-report-like-header">
+        <div class="st-page-heading">
+            <p class="st-page-eyebrow">OPERASIONAL</p>
+            <h1 class="st-page-title">{{ $incomingItem->status === 'picked_up' ? 'Detail Serah Terima Barang' : 'Verifikasi Serah Terima Barang' }}</h1>
+            <p class="st-page-description">Dokumentasikan proses pengambilan surat atau paket.</p>
         </div>
 
         @if ($incomingItem->status === 'picked_up')
-            <a href="{{ route('operator.handovers.index') }}"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50">
-                Kembali ke Antrean
-            </a>
+            <a href="{{ route('operator.handovers.index') }}" class="st-primary-action">Kembali ke Antrean</a>
         @endif
-    </div>
+    </section>
 
     @if ($errors->any())
         <div class="mb-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
