@@ -205,19 +205,8 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-2">
-                @if (collect($filters)->filter(fn ($value) => filled($value))->isNotEmpty())
-                    <span class="inline-flex items-center rounded-md border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-[11px] font-medium text-blue-700">
-                        Filter aktif
-                    </span>
-                @endif
+            <div class="st-mail-toolbar flex flex-wrap items-center justify-end gap-3">
 
-                <span
-                    id="bulk-selection-count"
-                    class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium tabular-nums text-slate-600"
-                >
-                    0/2 minimal
-                </span>
 
                 <button
                     type="submit"
@@ -229,7 +218,7 @@
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 7h16M4 12h16M4 17h16"/>
+                        <path d="m4 12 5 5L20 6"/>
                     </svg>
                     <span id="bulk-selection-label">Proses massal</span>
                 </button>
@@ -248,11 +237,11 @@
         </form>
 
 <div class="overflow-x-auto">
-            <table class="st-data-table st-data-table--compact w-full min-w-[1080px] text-left text-sm">
+            <table class="st-data-table st-data-table--compact st-mail-table w-full min-w-[960px] text-left text-sm">
 
                 <thead class="bg-slate-50 text-[11px] text-slate-500">
                     <tr>
-                        <th class="w-[88px] min-w-[88px] px-2 py-2 text-center align-middle">
+                        <th class="st-col-check">
                             <div class="flex items-center justify-center">
 
                                 <input
@@ -268,8 +257,8 @@
                         <th class="px-3 py-2 font-semibold">Penerima</th>
                         <th class="px-3 py-2 font-semibold">Tanggal Masuk</th>
                         <th class="px-3 py-2 font-semibold">Nomor Resi</th>
-                        <th class="px-3 py-2 text-center font-semibold">Status</th>
-                        <th class="whitespace-nowrap px-3 py-2 text-center align-middle font-semibold">Aksi</th>
+                        <th class="px-3 py-2 font-semibold">Status</th>
+                        <th class="st-col-action">Aksi</th>
 
                     </tr>
                 </thead>
@@ -285,7 +274,7 @@
 
                         <tr class="transition hover:bg-slate-50/70">
 
-                            <td class="w-[88px] min-w-[88px] px-2 py-2 text-center align-middle">
+                            <td class="st-col-check">
                                 @if ($item->status === 'pending')
                                     <input
                                         type="checkbox"
@@ -297,7 +286,7 @@
                                         class="h-4 w-4 cursor-pointer rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                                     >
                                 @else
-                                    <span class="text-slate-300">—</span>
+                                    
                                 @endif
                             </td>
 
@@ -334,7 +323,7 @@
                             <td class="whitespace-nowrap px-3 py-2 font-mono text-xs text-slate-600">
                                 {{ $item->tracking_number ?: '-' }}
                             </td>
-                            <td class="st-status-cell whitespace-nowrap px-3 py-2 text-center">
+                            <td class="whitespace-nowrap">
                                 @if ($item->status === 'pending')
                                     <span class="st-status-badge st-status-badge--pending">
                                         <span class="st-status-indicator" aria-hidden="true"></span>
@@ -348,7 +337,7 @@
                                 @endif
                             </td>
 
-                            <td class="whitespace-nowrap px-3 py-2 text-center align-middle">
+                            <td class="st-col-action">
 
                                 @if ($item->status === 'pending')
                                     <a href="{{ route('operator.handovers.show', $item) }}"
@@ -362,11 +351,11 @@
                                     </a>
                                 @endif
 
-                            </td>                       </td>                          </td>
+                            </td>
 </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="w-[88px] min-w-[88px] px-3 py-2 text-center align-middle">
+                            <td colspan="8">
                                 <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
                                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="1.7">
@@ -406,9 +395,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectAll = document.getElementById('select-all-pending');
     const submitButton = document.getElementById('bulk-submit-button');
     const selectionLabel = document.getElementById('bulk-selection-label');
-    const selectionCount = document.getElementById('bulk-selection-count');
 
-    if (!selectionForm || !selectAll || !submitButton || !selectionLabel || !selectionCount) {
+    if (!selectionForm || !selectAll || !submitButton || !selectionLabel) {
         return;
     }
 
@@ -422,9 +410,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         submitButton.disabled = count < 2;
 
-        selectionCount.textContent = count < 2
-            ? `${count}/2 minimal`
-            : `${count} dipilih`;
 
         selectionLabel.textContent = 'Proses massal';
 

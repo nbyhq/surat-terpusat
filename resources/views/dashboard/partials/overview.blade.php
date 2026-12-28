@@ -134,7 +134,7 @@
 
         {{-- Transaksi terbaru --}}
         <article class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm xl:col-span-2">
-            <div class="flex flex-col gap-3 border-b border-slate-100 px-5 sm:flex-row sm:items-center sm:justify-between py-4">
+            <div class="st-master-head flex items-center justify-between gap-3 border-b border-slate-100">
                 <div>
                     <h2 class="font-semibold text-slate-900">
                         Surat & Paket Terbaru
@@ -151,7 +151,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="st-data-table w-full min-w-[690px] text-left text-sm">
+                <table class="st-data-table st-master-table st-dash-table w-full min-w-[690px] text-left text-sm">
                     <thead class="bg-slate-50 text-xs text-slate-500">
                         <tr>
                             <th class="px-5 py-3.5 font-semibold">Kiriman</th>
@@ -211,13 +211,13 @@
                                 <td class="whitespace-nowrap px-5 py-4 text-right">
                                     @if ($item->status === 'pending')
                                         <a href="{{ route('operator.handovers.show', $item) }}"
-                                            class="text-xs font-semibold text-blue-600 hover:text-blue-800">
+                                            class="bg-blue-600 text-white hover:bg-blue-700">
                                             Proses
                                         </a>
                                     @else
-                                        <a href="{{ route('operator.incoming-items.index') }}"
-                                            class="text-xs font-semibold text-slate-500 hover:text-blue-600">
-                                            Monitoring
+                                        <a href="{{ route('operator.handovers.show', $item) }}"
+                                            class="border border-slate-200 bg-white text-slate-600">
+                                            Lihat Detail
                                         </a>
                                     @endif
                                 </td>
@@ -247,7 +247,7 @@
 
         {{-- Aktivitas terbaru --}}
         <article class="st-panel rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div class="border-b border-slate-100 px-5 py-4">
+            <div class="st-master-head border-b border-slate-100">
                 <h2 class="font-semibold text-slate-900">
                     Aktivitas Terbaru
                 </h2>
@@ -316,7 +316,7 @@
                         };
                     @endphp
 
-                    <div class="flex gap-3 px-5 py-4">
+                    <div class="flex gap-3 px-4 py-2.5">
                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {{ $toneClass }}">
                             <span class="h-2 w-2 rounded-full bg-current"></span>
                         </div>
@@ -326,11 +326,11 @@
                                 {{ $activityTitle }}
                             </p>
 
-                            <p class="mt-1 truncate text-xs text-slate-500">
+                            <p class="mt-0.5 truncate text-xs text-slate-500">
                                 {{ $activityDescription }}
                             </p>
 
-                            <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
+                            <div class="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
                                 <span>{{ $activity->user?->name ?? 'Sistem' }}</span>
                                 <span>·</span>
                                 <span>{{ $activity->created_at?->format('d/m/Y H:i') ?? '-' }}</span>
@@ -349,7 +349,7 @@
                 @endforelse
             </div>
 
-            <div class="border-t border-slate-100 px-5 py-4">
+            <div class="border-t border-slate-100 px-4 py-3">
                 <a href="{{ route('operator.activity-logs.index') }}"
                     class="text-sm font-semibold text-blue-600 transition hover:text-blue-700">
                     Lihat semua aktivitas →

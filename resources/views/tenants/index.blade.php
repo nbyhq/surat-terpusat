@@ -128,7 +128,7 @@
     {{-- Tabel Tenant --}}
     <section class="st-panel st-table-panel rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-3.5 px-5">
+        <div class="st-master-head border-b border-slate-100">
             <div>
                 <h2 class="text-sm font-semibold text-slate-900">
                     Daftar Tenant
@@ -139,15 +139,10 @@
                 </p>
             </div>
 
-            @if (filled($filters['search']) || filled($filters['status']))
-                <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-sm font-semibold text-blue-700">
-                    Filter aktif
-                </span>
-            @endif
         </div>
 
         <div class="overflow-x-auto">
-            <table class="st-data-table w-full min-w-[900px] text-left text-sm">
+            <table class="st-data-table st-master-table st-tenant-table w-full min-w-[900px] text-left text-sm">
 
                 <thead class="bg-slate-50 text-xs text-slate-500">
                     <tr>
