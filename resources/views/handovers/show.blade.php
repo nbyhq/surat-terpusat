@@ -31,193 +31,70 @@
     @endif
 
 @if ($incomingItem->status === 'picked_up')
-<div class="mb-6 grid gap-4 lg:grid-cols-2">
-        <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
-            <div class="mb-5 flex items-center justify-between">
-                <h2 class="font-semibold text-slate-900">Informasi Kiriman</h2>
+@php
+    $pickup = $incomingItem->pickupRecord;
+    $pickerTypes = ['recipient' => 'Penerima sendiri', 'office_boy' => 'Office Boy / OB', 'other' => 'Perwakilan lain'];
+@endphp
 
-                @if ($incomingItem->status === 'picked_up')
-                    <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                        Sudah Diserahkan
-                    </span>
-                @else
-                    <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
-                        Belum Diserahkan
-                    </span>
-                @endif
-            </div>
+<div class="st-handover-detail">
+    <section class="st-hd-card">
+        <div class="st-hd-head">
+            <h2>Informasi Kiriman</h2>
+            <span class="st-hd-badge">Sudah Diserahkan</span>
+        </div>
+        <dl class="st-hd-grid">
+            <div><dt>Nomor Referensi</dt><dd>{{ $incomingItem->reference_no ?: '—' }}</dd></div>
+            <div><dt>Nomor Resi</dt><dd>{{ $incomingItem->tracking_number ?: '—' }}</dd></div>
+            <div><dt>Tanggal Kedatangan</dt><dd>{{ $incomingItem->arrived_at?->format('d M Y H:i') ?? '—' }}</dd></div>
+            <div><dt>Pengirim</dt><dd>{{ $incomingItem->sender_name }}</dd></div>
+            <div><dt>Jenis / Kategori</dt><dd>{{ $incomingItem->item_type === 'letter' ? 'Surat' : 'Paket' }} · {{ $incomingItem->category === 'official' ? 'Dinas' : 'Non Dinas' }}</dd></div>
+            <div><dt>Judul / Keterangan</dt><dd>{{ $incomingItem->title }}</dd></div>
+        </dl>
 
-            <dl class="grid gap-4 sm:grid-cols-2">
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Nomor Referensi</dt>
-                    <dd class="mt-1 font-semibold text-slate-800">{{ $incomingItem->reference_no ?: '—' }}</dd>
-                </div>
-
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Nomor Resi</dt>
-                    <dd class="mt-1 font-medium text-slate-800">{{ $incomingItem->tracking_number ?: '—' }}</dd>
-                </div>
-
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Tanggal Kedatangan</dt>
-                    <dd class="mt-1 font-medium text-slate-800">
-                        {{ $incomingItem->arrived_at?->format('d M Y H:i') ?? '—' }}
-                    </dd>
-                </div>
-
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Pengirim</dt>
-                    <dd class="mt-1 font-medium text-slate-800">{{ $incomingItem->sender_name }}</dd>
-                </div>
-
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Jenis Kiriman</dt>
-                    <dd class="mt-1 font-medium text-slate-800">
-                        {{ $incomingItem->item_type === 'letter' ? 'Surat' : 'Paket' }}
-                    </dd>
-                </div>
-
-                <div>
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Kategori</dt>
-                    <dd class="mt-1 font-medium text-slate-800">
-                        {{ $incomingItem->category === 'official' ? 'Dinas' : 'Non Dinas' }}
-                    </dd>
-                </div>
-
-                <div class="sm:col-span-2">
-                    <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Judul / Keterangan</dt>
-                    <dd class="mt-1 font-medium text-slate-800">{{ $incomingItem->title }}</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="rounded-xl border border-slate-200 bg-white shadow-sm p-5">
-            <h2 class="mb-5 font-semibold text-slate-900">Penerima Tujuan</h2>
-
+        <div class="st-hd-head st-hd-head--sub"><h2>Penerima Tujuan</h2></div>
+        <dl class="st-hd-grid">
             <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">
-                    {{ $incomingItem->recipient_type === 'tenant' ? 'Tenant / PIC Tujuan' : 'Pegawai Tujuan' }}
-                </p>
-                <p class="mt-1 text-lg font-semibold text-slate-900">
-                    {{ $incomingItem->recipient_name_snapshot ?: 'Nama penerima tidak tersedia' }}
-                </p>
-                <p class="mt-1 text-sm text-slate-500">
-                    {{ $incomingItem->unit_name ?: 'Unit tidak tercatat' }}
-                </p>
-                @if ($incomingItem->recipient_email_snapshot)
-                    <p class="mt-2 text-sm text-slate-500">
-                        {{ $incomingItem->recipient_email_snapshot }}
-                    </p>
+                <dt>{{ $incomingItem->recipient_type === 'tenant' ? 'Tenant / PIC Tujuan' : 'Pegawai Tujuan' }}</dt>
+                <dd>{{ $incomingItem->recipient_name_snapshot ?: 'Nama penerima tidak tersedia' }}</dd>
+            </div>
+            <div><dt>Unit</dt><dd>{{ $incomingItem->unit_name ?: 'Unit tidak tercatat' }}</dd></div>
+            <div class="st-hd-wide"><dt>Email</dt><dd>{{ $incomingItem->recipient_email_snapshot ?: '—' }}</dd></div>
+        </dl>
+
+        <div class="st-hd-head st-hd-head--sub"><h2>Bukti Serah Terima</h2></div>
+        @if ($pickup)
+            <dl class="st-hd-grid">
+                <div><dt>Pengambil Aktual</dt><dd>{{ $pickup->actual_picker_name ?: 'Tidak tercatat' }}</dd></div>
+                <div><dt>Jenis Pengambil</dt><dd>{{ $pickerTypes[$pickup->actual_picker_type] ?? 'Data historis / belum ditentukan' }}</dd></div>
+                <div><dt>Waktu Penyerahan</dt><dd>{{ $pickup->picked_up_at?->format('d M Y H:i:s') ?? '—' }}</dd></div>
+                <div><dt>Diproses Oleh</dt><dd>{{ $pickup->processedBy?->name ?? 'Tidak tercatat' }}</dd></div>
+                @if ($pickup->officeBoy && $pickup->officeBoy->name !== $pickup->actual_picker_name)
+                    <div class="st-hd-wide"><dt>Data Office Boy</dt><dd>{{ $pickup->officeBoy->name }}</dd></div>
                 @endif
-            </div>
+                @if ($pickup->notes)
+                    <div class="st-hd-wide"><dt>Catatan</dt><dd>{{ $pickup->notes }}</dd></div>
+                @endif
+            </dl>
+        @else
+            <p class="st-hd-empty">Status transaksi menunjukkan sudah diambil, tetapi catatan serah terima tidak ditemukan.</p>
+        @endif
+    </section>
 
-            <div class="mt-6 rounded-xl bg-slate-50 p-4">
-                <p class="text-sm font-medium text-slate-700">Penting</p>
-                <p class="mt-1 text-sm leading-6 text-slate-500">
-                    Penerima tujuan adalah pihak yang memiliki kiriman. Pengambil aktual adalah orang yang
-                    secara fisik menerima barang dari Operator. Keduanya dicatat secara terpisah.
-                </p>
-            </div>
-        </section>
-    </div>
+    <section class="st-hd-card st-hd-photo">
+        <div class="st-hd-head">
+            <h2>Foto Bukti</h2>
+            <span class="st-hd-hint">Klik untuk memperbesar</span>
+        </div>
+        @if ($pickup && ($pickup->photo_path || $pickup->handoverBatch?->photo_path))
+            <a href="{{ route('operator.pickup-records.photo', $pickup) }}" target="_blank" rel="noopener">
+                <img src="{{ route('operator.pickup-records.photo', $pickup) }}" alt="Foto bukti serah terima">
+            </a>
+        @else
+            <p class="st-hd-empty">Tidak ada foto bukti pada catatan ini. Kemungkinan merupakan data historis dari sistem lama.</p>
+        @endif
+    </section>
+</div>
 
-        @php
-            $pickup = $incomingItem->pickupRecord;
-        @endphp
-
-        <section class="rounded-xl border border-emerald-200 bg-white shadow-sm p-5">
-            <div class="mb-5">
-                <h2 class="font-semibold text-slate-900">Bukti Serah Terima</h2>
-                <p class="mt-1 text-sm text-slate-500">
-                    Informasi pengambilan yang sudah tercatat.
-                </p>
-            </div>
-
-            @if ($pickup)
-                <div class="grid gap-5 sm:grid-cols-2">
-                    <div>
-                        <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Pengambil Aktual</p>
-                        <p class="mt-1 font-semibold text-slate-900">
-                            {{ $pickup->actual_picker_name ?: 'Tidak tercatat' }}
-                        </p>
-                    </div>
-
-                    <div>
-                        <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Jenis Pengambil</p>
-                        <p class="mt-1 font-medium text-slate-800">
-                            @switch($pickup->actual_picker_type)
-                                @case('recipient')
-                                    Penerima sendiri
-                                    @break
-                                @case('office_boy')
-                                    Office Boy / OB
-                                    @break
-                                @case('other')
-                                    Perwakilan lain
-                                    @break
-                                @default
-                                    Data historis / belum ditentukan
-                            @endswitch
-                        </p>
-                    </div>
-
-                    @if ($pickup->officeBoy)
-                        <div>
-                            <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Data Office Boy</p>
-                            <p class="mt-1 font-medium text-slate-800">{{ $pickup->officeBoy->name }}</p>
-                        </div>
-                    @endif
-
-                    <div>
-                        <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Waktu Penyerahan</p>
-                        <p class="mt-1 font-medium text-slate-800">
-                            {{ $pickup->picked_up_at?->format('d M Y H:i:s') ?? '—' }}
-                        </p>
-                    </div>
-
-                    <div>
-                        <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Diproses Oleh</p>
-                        <p class="mt-1 font-medium text-slate-800">
-                            {{ $pickup->processedBy?->name ?? 'Tidak tercatat' }}
-                        </p>
-                    </div>
-
-                    @if ($pickup->notes)
-                        <div class="sm:col-span-2">
-                            <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Catatan</p>
-                            <p class="mt-1 text-sm text-slate-700">{{ $pickup->notes }}</p>
-                        </div>
-                    @endif
-                </div>
-
-                <div class="mt-6 border-t border-slate-100 pt-6">
-                    <h3 class="mb-3 text-sm font-semibold text-slate-800">Foto Bukti</h3>
-
-                    @if ($pickup->photo_path || $pickup->handoverBatch?->photo_path)
-                        <a
-                            href="{{ route('operator.pickup-records.photo', $pickup) }}"
-                            target="_blank"
-                            rel="noopener"
-                            class="inline-block"
-                        >
-                            <img
-                                src="{{ route('operator.pickup-records.photo', $pickup) }}"
-                                alt="Foto bukti serah terima"
-                                class="max-h-[480px] w-full rounded-xl border border-slate-200 object-contain sm:w-auto"
-                            >
-                        </a>
-                    @else
-                        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                            Tidak ada foto bukti pada catatan ini. Kemungkinan merupakan data historis dari sistem lama.
-                        </div>
-                    @endif
-                </div>
-            @else
-                <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                    Status transaksi menunjukkan sudah diambil, tetapi catatan serah terima tidak ditemukan.
-                </div>
-            @endif
-        </section>
 @else
 
 

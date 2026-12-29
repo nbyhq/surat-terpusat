@@ -34,65 +34,27 @@
 
     @include('tenants.partials.alerts')
 
-    <div class="st-detail-summary-grid mb-4 grid gap-3 sm:grid-cols-3">
-        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
-            <p class="text-sm text-slate-500">Total Transaksi</p>
-            <p class="mt-2 text-3xl font-bold text-slate-900">
-                {{ number_format($tenant->incoming_items_count) }}
-            </p>
+    <section class="st-view-card">
+        <div class="st-view-head">
+            <div class="st-view-identity">
+                <span class="st-view-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($tenant->name, 0, 1)) }}</span>
+                <h2>Informasi Tenant</h2>
+            </div>
+            <span class="st-view-badge {{ $tenant->is_active ? 'is-active' : '' }}">{{ $tenant->is_active ? 'Aktif' : 'Nonaktif' }}</span>
         </div>
-
-        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
-            <p class="text-sm text-slate-500">Status Tenant</p>
-            <p class="mt-3">
-                @if ($tenant->is_active)
-                    <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
-                        Aktif
-                    </span>
-                @else
-                    <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-600">
-                        Nonaktif
-                    </span>
-                @endif
-            </p>
-        </div>
-
-        <div class="st-detail-summary-card rounded-xl border border-slate-200 bg-white shadow-sm p-3">
-            <p class="text-sm text-slate-500">Terdaftar Sejak</p>
-            <p class="mt-2 text-lg font-bold text-slate-900">
-                {{ $tenant->created_at?->format('d M Y') ?? '—' }}
-            </p>
-        </div>
-    </div>
-
-    <section class="st-detail-info-card rounded-xl mb-5 border border-slate-200 bg-white shadow-sm p-4 sm:p-5">
-        <h2 class="font-semibold text-slate-900">Informasi Tenant</h2>
-
-        <div class="st-detail-fields mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
-            <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Nama Tenant</p>
-                <p class="mt-1 font-medium text-slate-800">{{ $tenant->name }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Lokasi</p>
-                <p class="mt-1 font-medium text-slate-800">{{ $tenant->location }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Nama PIC</p>
-                <p class="mt-1 font-medium text-slate-800">{{ $tenant->pic_name }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">WhatsApp PIC</p>
-                <p class="mt-1 font-medium text-slate-800">{{ $tenant->pic_whatsapp ?: '—' }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Email PIC</p>
-                <p class="mt-1 font-medium text-slate-800">{{ $tenant->pic_email ?: '—' }}</p>
-            </div>
-        </div>
+        <dl class="st-view-grid st-view-grid--4">
+            <div><dt>Nama Tenant</dt><dd>{{ $tenant->name }}</dd></div>
+            <div><dt>Lokasi</dt><dd>{{ $tenant->location }}</dd></div>
+            <div><dt>Nama PIC</dt><dd>{{ $tenant->pic_name }}</dd></div>
+            <div><dt>WhatsApp PIC</dt><dd>{{ $tenant->pic_whatsapp ?: '—' }}</dd></div>
+            <div><dt>Email PIC</dt><dd>{{ $tenant->pic_email ?: '—' }}</dd></div>
+            <div><dt>Total Transaksi</dt><dd>{{ number_format($tenant->incoming_items_count) }}</dd></div>
+            <div><dt>Terdaftar Sejak</dt><dd>{{ $tenant->created_at?->format('d M Y') ?? '—' }}</dd></div>
+            <div><dt>Terakhir Diperbarui</dt><dd>{{ $tenant->updated_at?->format('d M Y H:i') ?? '—' }}</dd></div>
+        </dl>
     </section>
 
-    <section class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+    <section class="st-view-history rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 px-5 py-4">
             <h2 class="font-semibold text-slate-900">Riwayat Surat dan Paket</h2>
             <p class="mt-1 text-sm text-slate-500">
