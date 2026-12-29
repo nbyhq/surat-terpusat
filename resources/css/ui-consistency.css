@@ -2593,3 +2593,111 @@ html body header.sticky.top-0 > div:first-child {
     padding-left: clamp(16px, 2.4vw, 34px) !important;
     padding-right: clamp(16px, 2.4vw, 34px) !important;
 }
+
+/* FORM MASTER DATA: tambah dan edit Tenant & Office Boy */
+main .st-page-shell .st-master-form {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 0.05);
+}
+main .st-page-shell .st-master-form__header {
+    padding: 13px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+main .st-page-shell .st-master-form__header h2 { margin: 0; font-size: 14px; }
+main .st-page-shell .st-master-form__header p { margin: 2px 0 0; font-size: 12px; }
+main .st-page-shell .st-master-form__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 14px 16px;
+    padding: 18px 20px;
+}
+@media (min-width: 768px) {
+    main .st-page-shell .st-master-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+    main .st-page-shell .st-master-form--tenant .st-master-form__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    main .st-page-shell .st-master-form--ob .st-master-form__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+main .st-page-shell .st-master-form__grid label {
+    display: block;
+    margin-bottom: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form__grid input[id][name][type],
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form__grid select[id][name] {
+    width: 100%;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding-block: 0 !important;
+    border-radius: 10px !important;
+}
+/* Field +62: satu bingkai saja */
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form .st-phone-field {
+    display: flex;
+    box-sizing: border-box;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form .st-phone-field input.st-phone-field__input[id][name][type] {
+    flex: 1;
+    min-width: 0;
+    height: 38px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form .st-phone-field span.st-phone-field__prefix {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-block: 0;
+    line-height: 1;
+}
+main .st-page-shell .st-master-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid #f1f5f9;
+}
+main .st-page-shell .st-master-form__note { margin: 0 auto 0 0; font-size: 12px; color: #94a3b8; }
+main .st-page-shell .st-master-form__note span { color: #ef4444; }
+main .st-page-shell .st-master-form__actions :is(a, button) {
+    min-height: 38px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* Dropdown status pada form Tenant & Office Boy */
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form select#is_active[name] {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 0 40px 0 14px !important;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 16px !important;
+    cursor: pointer;
+}
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form select#is_active[name]:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+main.ui-page-frame .ui-page-root .st-page-shell .st-master-form select#is_active[name]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgb(37 99 235 / 0.1);
+}

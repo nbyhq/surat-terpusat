@@ -18,7 +18,7 @@
 <form
     action="{{ $isEdit ? route('operator.office-boys.update', $officeBoy) : route('operator.office-boys.store') }}"
     method="POST"
-    class="rounded-xl border border-slate-200 bg-white shadow-sm p-5"
+    class="st-master-form st-master-form--ob"
 >
     @csrf
 
@@ -26,14 +26,14 @@
         @method('PUT')
     @endif
 
-    <div class="mb-6">
+    <div class="st-master-form__header">
         <h2 class="font-semibold text-slate-900">Informasi Office Boy</h2>
         <p class="mt-1 text-sm text-slate-500">
             Lengkapi identitas, nomor telepon, dan unit kerja Office Boy.
         </p>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="st-master-form__grid">
         <div>
             <label for="name" class="mb-2 block text-sm font-medium text-slate-700">
                 Nama OB <span class="text-red-500">*</span>
@@ -73,13 +73,9 @@
                     inputmode="numeric"
                     data-indonesia-mobile-phone
                     placeholder="81234567890"
-                    aria-describedby="phone-help"
                     class="st-phone-field__input"
                 >
             </div>
-            <p id="phone-help" class="mt-1.5 text-xs text-slate-400">
-                Masukkan 9–12 digit setelah +62. Maksimal 14 digit termasuk kode negara.
-            </p>
             @error('phone')
                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror
@@ -122,7 +118,8 @@
         </div>
     </div>
 
-    <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
+    <div class="st-master-form__actions">
+        <p class="st-master-form__note"><span>*</span> Wajib diisi</p>
         <a
             href="{{ $isEdit ? route('operator.office-boys.show', $officeBoy) : route('operator.office-boys.index') }}"
             class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"

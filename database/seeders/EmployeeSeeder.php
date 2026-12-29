@@ -9,127 +9,49 @@ class EmployeeSeeder extends Seeder
 {
     public function run(): void
     {
-        $employees = [
-            ['nipeg' => 'DEV000001', 'name' => 'Pegawai ERP Satu', 'email' => 'erp1@example.test', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000002', 'name' => 'Pegawai ERP Dua', 'email' => 'erp2@example.test', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Administrasi', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000003', 'name' => 'Pegawai ERP Tiga', 'email' => null, 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Logistik', 'section' => 'Gudang', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000004', 'name' => 'Pegawai ERP Empat', 'email' => 'erp4@example.test', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur', 'job_title' => 'Manager'],
-            ['nipeg' => 'DEV000005', 'name' => 'Pegawai ERP Lima', 'email' => 'erp5@example.test', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Jaringan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000006', 'name' => 'Pegawai ERP Enam', 'email' => 'erp6@example.test', 'directorate' => 'Direktorat Pangan', 'division' => 'Divisi Pangan', 'section' => 'Juru Masak', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000007', 'name' => 'Arahman Looney Ilham', 'email' => 'lunny18irham@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Jaringan', 'job_title' => 'CTO'],
-            ['nipeg' => 'DEV000008', 'name' => 'Toni Djoe Sujianto', 'email' => 'thedjoe@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000009', 'name' => 'Nur Fadhillah', 'email' => 'nurfadhillah88@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Akuntan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000010', 'name' => 'Rizky Pratama Putra', 'email' => 'rizky.pratama10@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur & Jaringan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000011', 'name' => 'Siti Rahmawati', 'email' => 'siti.rahmawati11@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Rekrutmen & Talenta', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000012', 'name' => 'Ahmad Fauzan Hidayat', 'email' => 'ahmad.fauzan12@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Keamanan Siber', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000013', 'name' => 'Dewi Lestari Anggraini', 'email' => 'dewi.lestari13@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Perbendaharaan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000014', 'name' => 'Budi Santoso Wijaya', 'email' => 'budi.santoso14@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Manajemen Rantai Pasok', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000015', 'name' => 'Putri Ayu Kartika', 'email' => 'putri.kartika15@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Pemasaran Digital', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000016', 'name' => 'Dimas Aditya Nugroho', 'email' => 'dimas.aditya16@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000017', 'name' => 'Nadia Safitri', 'email' => 'nadia.safitri17@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Anggaran & Pelaporan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000018', 'name' => 'Hendra Gunawan', 'email' => 'hendra.gunawan18@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Implementasi Sistem', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000019', 'name' => 'Rina Marlina', 'email' => 'rina.marlina19@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Hukum Korporat', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000020', 'name' => 'Fajar Ramadhan', 'email' => 'fajar.ramadhan20@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Inovasi Produk', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000021', 'name' => 'Indah Permata Sari', 'email' => 'indah.permata21@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Penjualan Korporat', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000022', 'name' => 'Arief Rahman Hakim', 'email' => 'arief.hakim22@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Data & Analitik', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000023', 'name' => 'Yuliana Puspitasari', 'email' => 'yuliana.puspita23@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Audit Internal', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000024', 'name' => 'Eko Prasetyo', 'email' => 'eko.prasetyo24@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Pengadaan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000025', 'name' => 'Mega Novita', 'email' => 'mega.novita25@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Pengembangan SDM', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000026', 'name' => 'Galih Permana', 'email' => 'galih.permana26@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000027', 'name' => 'Anisa Fitriani', 'email' => 'anisa.fitriani27@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Kemitraan Strategis', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000028', 'name' => 'Reza Pahlevi', 'email' => 'reza.pahlevi28@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Dukungan Teknis', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000029', 'name' => 'Lia Amalia', 'email' => 'lia.amalia29@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Akuntan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000030', 'name' => 'Bagas Saputra', 'email' => 'bagas.saputra30@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Pengujian & QA', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000031', 'name' => 'Maya Kusumawardani', 'email' => 'maya.kusuma31@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Administrasi & Aset', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000032', 'name' => 'Irfan Maulana', 'email' => 'irfan.maulana32@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur & Jaringan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000033', 'name' => 'Citra Kirana Dewi', 'email' => 'citra.kirana33@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Layanan Pelanggan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000034', 'name' => 'Taufik Hidayat', 'email' => 'taufik.hidayat34@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Kontrol Kualitas', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000035', 'name' => 'Ratna Sari', 'email' => 'ratna.sari35@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Kepatuhan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000036', 'name' => 'Bayu Setiawan', 'email' => 'bayu.setiawan36@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Keamanan Siber', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000037', 'name' => 'Wulan Dari', 'email' => 'wulan.dari37@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Hubungan Industrial', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000038', 'name' => 'Agus Salim', 'email' => 'agus.salim38@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Implementasi Sistem', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000039', 'name' => 'Dian Oktaviani', 'email' => 'dian.oktaviani39@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Riset Pasar', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000040', 'name' => 'Andri Kurniawan', 'email' => 'andri.kurniawan40@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Rekayasa Perangkat Keras', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000041', 'name' => 'Novianti Rahayu', 'email' => 'novianti.rahayu41@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Perbendaharaan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000042', 'name' => 'Ilham Akbar', 'email' => 'ilham.akbar42@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000043', 'name' => 'Rini Astuti', 'email' => 'rini.astuti43@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Sekretariat Perusahaan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000044', 'name' => 'Dedi Supriyadi', 'email' => 'dedi.supriyadi44@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Manajemen Rantai Pasok', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000045', 'name' => 'Fitri Handayani', 'email' => 'fitri.handayani45@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Penjualan Korporat', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000046', 'name' => 'Yoga Pratama', 'email' => 'yoga.pratama46@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Data & Analitik', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000047', 'name' => 'Sari Indah', 'email' => 'sari.indah47@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Anggaran & Pelaporan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000048', 'name' => 'Lukman Hakim', 'email' => 'lukman.hakim48@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur & Jaringan', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000049', 'name' => 'Melati Puspita', 'email' => 'melati.puspita49@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Rekrutmen & Talenta', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000050', 'name' => 'Rendy Firmansyah', 'email' => 'rendy.firmansyah50@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Dukungan Teknis', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000051', 'name' => 'Ayu Lestari', 'email' => 'ayu.lestari51@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Pemasaran Digital', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000052', 'name' => 'Hafiz Alamsyah', 'email' => 'hafiz.alamsyah52@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Inovasi Produk', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000053', 'name' => 'Kartika Sari', 'email' => 'kartika.sari53@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Audit Internal', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000054', 'name' => 'Wahyu Hidayat', 'email' => 'wahyu.hidayat54@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Pengadaan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000055', 'name' => 'Nisaul Khasanah', 'email' => 'nisaul.khasanah55@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Hukum Korporat', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000056', 'name' => 'Kevin Wijaya', 'email' => 'kevin.wijaya56@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000057', 'name' => 'Bella Safira', 'email' => 'bella.safira57@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Kemitraan Strategis', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000058', 'name' => 'Aditya Nugraha', 'email' => 'aditya.nugraha58@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Keamanan Siber', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000059', 'name' => 'Intan Permata', 'email' => 'intan.permata59@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Akuntan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000060', 'name' => 'Surya Darma', 'email' => 'surya.darma60@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Kontrol Kualitas', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000061', 'name' => 'Tari Wulandari', 'email' => 'tari.wulandari61@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Pengembangan SDM', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000062', 'name' => 'Alvin Setiawan', 'email' => 'alvin.setiawan62@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Pengujian & QA', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000063', 'name' => 'Dina Mariana', 'email' => 'dina.mariana63@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Layanan Pelanggan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000064', 'name' => 'Rama Dani', 'email' => 'rama.dani64@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Implementasi Sistem', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000065', 'name' => 'Eka Putri', 'email' => 'eka.putri65@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Kepatuhan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000066', 'name' => 'Zulfikar Ali', 'email' => 'zulfikar.ali66@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Data & Analitik', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000067', 'name' => 'Selvi Anggraini', 'email' => 'selvi.anggraini67@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Administrasi & Aset', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000068', 'name' => 'Farhan Maulana', 'email' => 'farhan.maulana68@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000069', 'name' => 'Gita Gutawa', 'email' => 'gita.gutawa69@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Riset Pasar', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000070', 'name' => 'Herman Susanto', 'email' => 'herman.susanto70@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Manajemen Rantai Pasok', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000071', 'name' => 'Larasati Dewi', 'email' => 'larasati.dewi71@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Perbendaharaan', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000072', 'name' => 'Naufal Azhar', 'email' => 'naufal.azhar72@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Rekayasa Perangkat Keras', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000073', 'name' => 'Vina Panduwinata', 'email' => 'vina.panduwinata73@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Hubungan Industrial', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000074', 'name' => 'Joko Widodo', 'email' => 'joko.widodo74@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Dukungan Teknis', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000075', 'name' => 'Siska Kohl', 'email' => 'siska.kohl75@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Penjualan Korporat', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000076', 'name' => 'Bima Sakti', 'email' => 'bima.sakti76@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur & Jaringan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000077', 'name' => 'Tiara Andini', 'email' => 'tiara.andini77@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Anggaran & Pelaporan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000078', 'name' => 'Cahyo Nugroho', 'email' => 'cahyo.nugroho78@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000079', 'name' => 'Yuni Shara', 'email' => 'yuni.shara79@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Sekretariat Perusahaan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000080', 'name' => 'Damar Wulan', 'email' => 'damar.wulan80@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Pengadaan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000081', 'name' => 'Elvira Devinamira', 'email' => 'elvira.devina81@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Pemasaran Digital', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000082', 'name' => 'Gilang Dirga', 'email' => 'gilang.dirga82@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Inovasi Produk', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000083', 'name' => 'Hana Hanifah', 'email' => 'hana.hanifah83@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Audit Internal', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000084', 'name' => 'Iwan Fals', 'email' => 'iwan.fals84@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Implementasi Sistem', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000085', 'name' => 'Jessica Iskandar', 'email' => 'jessica.iskandar85@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Rekrutmen & Talenta', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000086', 'name' => 'Kurniawan Dwi', 'email' => 'kurniawan.dwi86@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Keamanan Siber', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000087', 'name' => 'Luna Maya', 'email' => 'luna.maya87@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Kemitraan Strategis', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000088', 'name' => 'Maman Abdurrahman', 'email' => 'maman.abdurrahman88@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Kontrol Kualitas', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000089', 'name' => 'Nabila Syakieb', 'email' => 'nabila.syakieb89@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Akuntan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000090', 'name' => 'Oki Setiana', 'email' => 'oki.setiana90@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Hukum Korporat', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000091', 'name' => 'Panji Pragiwaksono', 'email' => 'panji.pragiwaksono91@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Data & Analitik', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000092', 'name' => 'Qory Sandioriva', 'email' => 'qory.sandioriva92@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Layanan Pelanggan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000093', 'name' => 'Ridwan Kamil', 'email' => 'ridwan.kamil93@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Pengujian & QA', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000094', 'name' => 'Shandy Aulia', 'email' => 'shandy.aulia94@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Manajemen Risiko', 'section' => 'Kepatuhan', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000095', 'name' => 'Tora Sudiro', 'email' => 'tora.sudiro95@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Dukungan Teknis', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000096', 'name' => 'Ussy Sulistiawaty', 'email' => 'ussy.sulistiawaty96@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Pengembangan SDM', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000097', 'name' => 'Vino Bastian', 'email' => 'vino.bastian97@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Pengembangan Aplikasi', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000098', 'name' => 'Wulan Guritno', 'email' => 'wulan.guritno98@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pengembangan Bisnis', 'section' => 'Riset Pasar', 'job_title' => 'Asisten Manajer'],
-            ['nipeg' => 'DEV000099', 'name' => 'Xaverius Senduk', 'email' => 'xaverius.senduk99@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Produksi & Logistik', 'section' => 'Manajemen Rantai Pasok', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000100', 'name' => 'Yasmine Wildblood', 'email' => 'yasmine.wildblood100@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Perbendaharaan', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000101', 'name' => 'Zaskia Adya Mecca', 'email' => 'zaskia.mecca101@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Umum & Legal', 'section' => 'Administrasi & Aset', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000102', 'name' => 'Abimana Aryasatya', 'email' => 'abimana.arya102@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Teknologi Informasi', 'section' => 'Infrastruktur & Jaringan', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000103', 'name' => 'Bunga Citra Lestari', 'email' => 'bunga.citra103@gmail.com', 'directorate' => 'Direktorat Bisnis', 'division' => 'Divisi Pemasaran & Penjualan', 'section' => 'Penjualan Korporat', 'job_title' => 'Senior Staff'],
-            ['nipeg' => 'DEV000104', 'name' => 'Chicco Jerikho', 'email' => 'chicco.jerikho104@gmail.com', 'directorate' => 'Direktorat Teknologi', 'division' => 'Divisi Riset & Pengembangan', 'section' => 'Rekayasa Perangkat Keras', 'job_title' => 'Supervisor'],
-            ['nipeg' => 'DEV000105', 'name' => 'Dian Sastrowardoyo', 'email' => 'dian.sastro105@gmail.com', 'directorate' => 'Direktorat Keuangan', 'division' => 'Divisi Keuangan', 'section' => 'Anggaran & Pelaporan', 'job_title' => 'Manajer'],
-            ['nipeg' => 'DEV000106', 'name' => 'Ernest Prakasa', 'email' => 'ernest.prakasa106@gmail.com', 'directorate' => 'Direktorat Operasi', 'division' => 'Divisi Manajemen Proyek', 'section' => 'Implementasi Sistem', 'job_title' => 'Staff'],
-            ['nipeg' => 'DEV000107', 'name' => 'Febby Rastanty', 'email' => 'febby.rastanty107@gmail.com', 'directorate' => 'Direktorat SDM & Umum', 'division' => 'Divisi Sumber Daya Manusia', 'section' => 'Hubungan Industrial', 'job_title' => 'Senior Staff'],
+        $firstNames = [
+            'Adinda', 'Bagus', 'Citra', 'Danu', 'Elsa', 'Fikri', 'Galuh', 'Hendra', 'Intan', 'Jodi',
+            'Kirana', 'Lutfi', 'Mira', 'Nanda', 'Oktavia', 'Prasetya', 'Qonita', 'Raka', 'Salsa', 'Teguh',
+            'Utami', 'Vicky', 'Wening', 'Yudha', 'Zahra',
         ];
+        $lastNames = [
+            'Ardiansyah', 'Budiarti', 'Cahyadi', 'Damayanti', 'Erlangga', 'Febriyanti', 'Gunadi', 'Hapsari',
+            'Irawan', 'Kusnadi', 'Laksmana', 'Maharani', 'Nugrahani', 'Permadi', 'Rahayuningsih', 'Saptono',
+            'Triwibowo', 'Utomo', 'Wardhana', 'Yuliani',
+        ];
+        // [direktorat, divisi, bagian]
+        $units = [
+            ['Direktorat Teknologi', 'Divisi Teknologi Informasi', 'Pengembangan Aplikasi'],
+            ['Direktorat Teknologi', 'Divisi Teknologi Informasi', 'Infrastruktur & Jaringan'],
+            ['Direktorat Teknologi', 'Divisi Riset & Pengembangan', 'Inovasi Produk'],
+            ['Direktorat Keuangan', 'Divisi Keuangan', 'Perbendaharaan'],
+            ['Direktorat Keuangan', 'Divisi Manajemen Risiko', 'Audit Internal'],
+            ['Direktorat Operasi', 'Divisi Produksi & Logistik', 'Pengadaan'],
+            ['Direktorat Operasi', 'Divisi Manajemen Proyek', 'Implementasi Sistem'],
+            ['Direktorat SDM & Umum', 'Divisi Sumber Daya Manusia', 'Rekrutmen & Talenta'],
+            ['Direktorat SDM & Umum', 'Divisi Umum & Legal', 'Administrasi & Aset'],
+            ['Direktorat Bisnis', 'Divisi Pemasaran & Penjualan', 'Penjualan Korporat'],
+        ];
+        $jobTitles = ['Staff', 'Staff', 'Staff', 'Senior Staff', 'Senior Staff', 'Supervisor', 'Asisten Manajer', 'Manajer'];
 
-        foreach ($employees as $employee) {
-            if ($employee['email'] !== null) {
-                $employee['email'] = strtolower($employee['nipeg']).'@example.test';
-            }
+        for ($i = 0; $i < 100; $i++) {
+            $first = $firstNames[$i % count($firstNames)];
+            $last = $lastNames[($i * 7 + intdiv($i, count($firstNames))) % count($lastNames)];
+            [$directorate, $division, $section] = $units[$i % count($units)];
 
             Employee::updateOrCreate(
-                ['nipeg' => $employee['nipeg']],
-                $employee
+                ['nipeg' => sprintf('2026%05d', $i + 1)],
+                [
+                    'name' => "{$first} {$last}",
+                    'email' => strtolower("{$first}.{$last}").'@kantor.internal',
+                    'directorate' => $directorate,
+                    'division' => $division,
+                    'section' => $section,
+                    'job_title' => $jobTitles[$i % count($jobTitles)],
+                ]
             );
         }
 
-        $this->command->info('Data pegawai dummy berhasil disiapkan.');
+        $this->command?->info('Data pegawai berhasil disiapkan.');
     }
 }
