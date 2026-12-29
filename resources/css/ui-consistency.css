@@ -2766,3 +2766,32 @@ main.ui-page-frame .ui-page-root .st-view-head h2 { margin: 0; font-size: 14px; 
 .st-view-grid a:hover { color: #1d4ed8; }
 .st-view-history > .border-b { padding-block: 10px !important; background: #f8fafc; }
 .st-view-history th, .st-view-history td { padding-block: 9px !important; }
+
+/* Form penerimaan: ringkas, header halaman tidak diubah */
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .border-b { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; padding: 9px 16px !important; }
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .border-b p { margin: 0 !important; }
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .grid { padding: 12px 16px !important; row-gap: 10px !important; }
+main.ui-page-frame .ui-page-root .st-incoming-create-form label[for] { margin-bottom: 4px !important; }
+main.ui-page-frame .ui-page-root .st-incoming-create-form textarea#notes { height: 42px !important; min-height: 42px !important; padding-block: 10px !important; }
+main.ui-page-frame .ui-page-root .st-incoming-create-form .st-receive-note { font-size: 12px; color: #64748b; padding-inline: 4px; }
+
+/* Form penerimaan: 3 baris, jarak kartu sama dengan halaman lain */
+body main.ui-page-frame .ui-page-root .st-incoming-create-page,
+body main.ui-page-frame .ui-page-root .st-incoming-create-form { gap: var(--st-card-gap, 14px) !important; }
+body main.ui-page-frame .ui-page-root .st-incoming-create-form textarea#notes { height: 92px !important; min-height: 92px !important; }
+
+/* Header kartu form penerimaan, sama dengan header kartu lain */
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .border-b {
+    display: block !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e8edf5 !important;
+    background: #fff;
+}
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .border-b h2 {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+main.ui-page-frame .ui-page-root .st-incoming-create-form > section > .border-b p {
+    margin: 2px 0 0 !important;
+    font-size: 12px !important;
+}

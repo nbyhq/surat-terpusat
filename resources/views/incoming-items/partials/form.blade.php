@@ -24,7 +24,7 @@
     @endif
 
     <form action="{{ route('operator.incoming-items.store') }}"
-        method="POST" class="st-incoming-create-form space-y-3">
+        method="POST" class="st-incoming-create-form">
 
         @csrf
 
@@ -43,7 +43,7 @@
                 </p>
             </div>
 
-            <div class="grid gap-x-4 gap-y-3 p-4 sm:grid-cols-2">
+            <div class="st-receive-fields grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
 
                 {{-- Tanggal dan waktu --}}
                 <div>
@@ -206,7 +206,7 @@
                 </div>
 
                 {{-- Catatan tambahan --}}
-                <div class="sm:col-span-2">
+                <div class="sm:col-span-2 lg:col-span-3">
                     <label for="notes" class="mb-1.5 block text-xs font-semibold text-slate-700">
                         Catatan <span class="font-normal text-slate-400">(Opsional)</span>
                     </label>
@@ -223,7 +223,6 @@
                     @error('notes')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                     @enderror
-                    <p class="mt-1 text-[11px] text-slate-400">Maksimal 1.000 karakter.</p>
                 </div>
 
             </div>
@@ -437,24 +436,8 @@
         </section>
 
         {{-- Informasi status --}}
-        <section class="st-incoming-create-status flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-3">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 11v5m0-8h.01"/>
-                </svg>
-            </div>
-
-            <div>
-                <p class="text-base font-semibold text-blue-900">
-                    Status awal: Belum Diambil
-                </p>
-                <p class="mt-1 text-base leading-6 text-blue-800">
-                    Setelah data disimpan, surat atau paket akan tercatat di halaman Monitoring.
-                    Status hanya berubah setelah proses serah terima dengan verifikasi foto dikonfirmasi.
-                </p>
-            </div>
-        </section>
+        <p class="st-receive-note">
+            Status awal <strong>Belum Diambil</strong>. Status berubah setelah serah terima dengan verifikasi foto.
+        </p>
 
     </form>
