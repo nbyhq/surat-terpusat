@@ -3,9 +3,9 @@
 return [
     'seed' => [
         'operator' => [
-            'name' => env('SURAT_OPERATOR_NAME', 'Operator Demo'),
+            'name' => env('SURAT_OPERATOR_NAME', 'Rudi Hartanto'),
             'username' => env('SURAT_OPERATOR_USERNAME', 'operator'),
-            'email' => env('SURAT_OPERATOR_EMAIL', 'operator@example.test'),
+            'email' => env('SURAT_OPERATOR_EMAIL', 'operator@kantor.internal'),
             'password' => env('SURAT_OPERATOR_PASSWORD'),
         ],
     ],
