@@ -4,9 +4,10 @@
 @section('topbar-title', 'Dashboard Operator')
 
 @section('content')
+
     @include('dashboard.partials.overview', [
         'eyebrow' => 'RINGKASAN',
-        'heading' => 'DASHBOARD',
+        'heading' => 'Dashboard',
         'description' => 'Ringkasan status kiriman, distribusi surat dan paket, serta aktivitas terbaru.',
         'showCreateAction' => true,
     ])

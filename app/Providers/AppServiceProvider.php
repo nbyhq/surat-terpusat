@@ -29,5 +29,14 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perMinutes(10, 20)->by('user:'.$username),
             ];
         });
+
+        RateLimiter::for('mailtrap', function (object $job) {
+            if (config('queue.default') === 'sync') {
+                return Limit::none();
+            }
+
+            // Mailtrap Sandbox Free membatasi 1 email per 10 detik.
+            return Limit::perSecond(1, 11)->by('mailtrap-sandbox');
+        });
     }
 }
