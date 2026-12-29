@@ -46,7 +46,7 @@ class RoleAccessTest extends TestCase
         $this->actingAs($operator)
             ->get(route('operator.dashboard'))
             ->assertOk()
-            ->assertSee('DASHBOARD')
+            ->assertSee('Dashboard')
             ->assertSee('Catat Kiriman')
             ->assertSee(route('operator.incoming-items.create'));
     }
