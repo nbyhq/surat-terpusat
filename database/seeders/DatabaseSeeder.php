@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             OperatorUserSeeder::class,
             EmployeeSeeder::class,
             TenantSeeder::class,
+            OfficeBoySeeder::class,
         ]);
     }
 }

@@ -6,7 +6,7 @@
 <form
     action="{{ $isEdit ? route('operator.tenants.update', $tenant) : route('operator.tenants.store') }}"
     method="POST"
-    class="rounded-xl border border-slate-200 bg-white shadow-sm p-5"
+    class="st-master-form st-master-form--tenant"
 >
     @csrf
 
@@ -14,14 +14,14 @@
         @method('PUT')
     @endif
 
-    <div class="mb-6">
+    <div class="st-master-form__header">
         <h2 class="font-semibold text-slate-900">Informasi Tenant</h2>
         <p class="mt-1 text-sm text-slate-500">
             Lengkapi informasi tenant dan penanggung jawabnya.
         </p>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="st-master-form__grid">
         <div>
             <label for="name" class="mb-2 block text-sm font-medium text-slate-700">
                 Nama Tenant <span class="text-red-500">*</span>
@@ -152,7 +152,8 @@
         </div>
     </div>
 
-    <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:justify-end">
+    <div class="st-master-form__actions">
+        <p class="st-master-form__note"><span>*</span> Wajib diisi</p>
         <a
             href="{{ $isEdit ? route('operator.tenants.show', $tenant) : route('operator.tenants.index') }}"
             class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"

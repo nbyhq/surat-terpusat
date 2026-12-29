@@ -23,115 +23,115 @@ class IncomingItemDemoSeeder extends Seeder
 
         $operator = User::where('username', 'operator')->firstOrFail();
 
-        $employeeOne = Employee::where('nipeg', 'DEV000001')->firstOrFail();
-        $employeeTwo = Employee::where('nipeg', 'DEV000002')->firstOrFail();
+        $employeeOne = Employee::where('nipeg', '202600001')->firstOrFail();
+        $employeeTwo = Employee::where('nipeg', '202600002')->firstOrFail();
 
-        $tenantOne = Tenant::where('name', 'Tenant Demo A')->firstOrFail();
-        $tenantTwo = Tenant::where('name', 'Tenant Demo B')->firstOrFail();
+        $tenantOne = Tenant::where('name', 'PT Arunika Solusi Digital')->firstOrFail();
+        $tenantTwo = Tenant::where('name', 'CV Bumi Lestari Grafika')->firstOrFail();
 
         $items = [
             [
-                'reference_no' => 'DEMO-ST-0001',
+                'reference_no' => 'ST-AWAL-0001',
                 'days_ago' => 0,
                 'hours_ago' => 2,
                 'sender_name' => 'PT Pos Indonesia',
                 'recipient_type' => 'employee',
                 'employee' => $employeeOne,
                 'title' => 'Surat Undangan Rapat Koordinasi',
-                'tracking_number' => 'RESI-DEMO-001',
+                'tracking_number' => 'JX26120000001',
                 'item_type' => 'letter',
                 'category' => 'official',
                 'status' => 'pending',
             ],
             [
-                'reference_no' => 'DEMO-ST-0002',
+                'reference_no' => 'ST-AWAL-0002',
                 'days_ago' => 0,
                 'hours_ago' => 4,
                 'sender_name' => 'JNE Express',
                 'recipient_type' => 'employee',
                 'employee' => $employeeTwo,
                 'title' => 'Paket Perlengkapan Pribadi',
-                'tracking_number' => 'RESI-DEMO-002',
+                'tracking_number' => 'JX26120000002',
                 'item_type' => 'package',
                 'category' => 'non_official',
                 'status' => 'pending',
             ],
             [
-                'reference_no' => 'DEMO-ST-0003',
+                'reference_no' => 'ST-AWAL-0003',
                 'days_ago' => 1,
                 'hours_ago' => 3,
                 'sender_name' => 'Kantor Pusat',
                 'recipient_type' => 'tenant',
                 'tenant' => $tenantOne,
                 'title' => 'Surat Pemberitahuan Operasional',
-                'tracking_number' => 'RESI-DEMO-003',
+                'tracking_number' => 'JX26120000003',
                 'item_type' => 'letter',
                 'category' => 'official',
                 'status' => 'pending',
             ],
             [
-                'reference_no' => 'DEMO-ST-0004',
+                'reference_no' => 'ST-AWAL-0004',
                 'days_ago' => 2,
                 'hours_ago' => 1,
                 'sender_name' => 'SiCepat Express',
                 'recipient_type' => 'tenant',
                 'tenant' => $tenantTwo,
                 'title' => 'Paket Perlengkapan Kantor',
-                'tracking_number' => 'RESI-DEMO-004',
+                'tracking_number' => 'JX26120000004',
                 'item_type' => 'package',
                 'category' => 'official',
                 'status' => 'pending',
             ],
             [
-                'reference_no' => 'DEMO-ST-0005',
+                'reference_no' => 'ST-AWAL-0005',
                 'days_ago' => 3,
                 'hours_ago' => 2,
                 'sender_name' => 'Tokopedia',
                 'recipient_type' => 'employee',
                 'employee' => $employeeOne,
                 'title' => 'Paket Belanja Pribadi',
-                'tracking_number' => 'RESI-DEMO-005',
+                'tracking_number' => 'JX26120000005',
                 'item_type' => 'package',
                 'category' => 'non_official',
                 'status' => 'picked_up',
-                'actual_picker_name' => 'Penerima Demo',
+                'actual_picker_name' => 'Adinda Ardiansyah',
             ],
             [
-                'reference_no' => 'DEMO-ST-0006',
+                'reference_no' => 'ST-AWAL-0006',
                 'days_ago' => 4,
                 'hours_ago' => 1,
                 'sender_name' => 'PT Pengiriman Nasional',
                 'recipient_type' => 'tenant',
                 'tenant' => $tenantOne,
                 'title' => 'Surat Konfirmasi Kerja Sama',
-                'tracking_number' => 'RESI-DEMO-006',
+                'tracking_number' => 'JX26120000006',
                 'item_type' => 'letter',
                 'category' => 'non_official',
                 'status' => 'picked_up',
-                'actual_picker_name' => 'Perwakilan Tenant Demo',
+                'actual_picker_name' => 'Ratih Kumaladewi',
             ],
             [
-                'reference_no' => 'DEMO-ST-0007',
+                'reference_no' => 'ST-AWAL-0007',
                 'days_ago' => 1,
                 'hours_ago' => 5,
                 'sender_name' => 'DHL Express',
                 'recipient_type' => 'employee',
                 'employee' => $employeeTwo,
                 'title' => 'Paket Dokumen Perusahaan',
-                'tracking_number' => 'RESI-DEMO-007',
+                'tracking_number' => 'JX26120000007',
                 'item_type' => 'package',
                 'category' => 'official',
                 'status' => 'pending',
             ],
             [
-                'reference_no' => 'DEMO-ST-0008',
+                'reference_no' => 'ST-AWAL-0008',
                 'days_ago' => 5,
                 'hours_ago' => 2,
                 'sender_name' => 'Kantor Cabang',
                 'recipient_type' => 'tenant',
                 'tenant' => $tenantTwo,
                 'title' => 'Surat Informasi Umum',
-                'tracking_number' => 'RESI-DEMO-008',
+                'tracking_number' => 'JX26120000008',
                 'item_type' => 'letter',
                 'category' => 'non_official',
                 'status' => 'pending',
@@ -179,7 +179,7 @@ class IncomingItemDemoSeeder extends Seeder
                             'processed_by_user_id' => null,
                             'photo_path' => null,
                             'picked_up_at' => $arrivedAt->copy()->addHours(2),
-                            'notes' => 'Data historis simulasi untuk pengujian dashboard. Bukan bukti foto serah terima aplikasi baru.',
+                            'notes' => 'Data historis tanpa foto bukti serah terima.',
                             'is_legacy_record' => true,
                         ]
                     );
@@ -189,6 +189,6 @@ class IncomingItemDemoSeeder extends Seeder
             }
         });
 
-        $this->command?->info('8 transaksi demo berhasil disiapkan.');
+        $this->command?->info('8 transaksi awal berhasil disiapkan.');
     }
 }
