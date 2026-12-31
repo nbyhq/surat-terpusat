@@ -121,24 +121,37 @@
             {{-- User and responsive menu --}}
             <div class="flex shrink-0 items-center gap-2 sm:gap-3">
 
-                <div class="hidden items-center gap-2.5 border-l border-slate-200 pl-3 sm:flex">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-xs font-bold text-blue-700">
-                        {{ $userInitial }}
-                    </span>
-                    <span class="hidden min-w-0 lg:block">
-                        <span class="block max-w-[120px] truncate text-xs font-bold text-slate-800">{{ $userName }}</span>
-                        <span class="mt-0.5 block text-xs font-medium text-slate-400">Operator</span>
-                    </span>
-                </div>
+                <details class="relative hidden sm:block" data-account-menu>
+                    <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-blue-700 transition hover:bg-blue-100 focus:outline-none focus:ring-4 focus:ring-blue-500/10 [&::-webkit-details-marker]:hidden" aria-label="Menu akun" title="Akun">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                    </summary>
 
-                <form action="{{ route('logout') }}" method="POST" class="hidden sm:block">
-                    @csrf
-                    <button type="submit" class="rounded-xl p-2.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600" aria-label="Keluar dari aplikasi" title="Keluar">
-                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path d="M10 17l5-5-5-5m5 5H3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                </form>
+                    <div class="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10">
+                        <div class="border-b border-slate-100 px-3 pb-3 pt-2">
+                            <p class="truncate text-sm font-bold text-slate-800">{{ $userName }}</p>
+                            <p class="truncate text-xs text-slate-400">{{ '@' . $currentUser?->username }}</p>
+                        </div>
+                        <a href="{{ route('operator.password.edit') }}" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            Ganti Password
+                        </a>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
+                </details>
+
+                <script>
+                    document.addEventListener('click', (event) => {
+                        document.querySelectorAll('[data-account-menu][open]').forEach((menu) => {
+                            if (!menu.contains(event.target)) menu.open = false;
+                        });
+                    });
+                </script>
 
                 <details class="relative xl:hidden">
                     <summary class="flex h-10 cursor-pointer list-none items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
@@ -201,6 +214,9 @@
                             <span class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">{{ $userInitial }}</span>
                             <span class="min-w-0"><span class="block truncate text-xs font-bold text-slate-800">{{ $userName }}</span><span class="text-xs text-slate-400">Operator</span></span>
                         </div>
+                        <a href="{{ route('operator.password.edit') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 sm:hidden">
+                            Ganti Password
+                        </a>
                         <form action="{{ route('logout') }}" method="POST" class="sm:hidden">
                             @csrf
                             <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-red-600 hover:bg-red-50">

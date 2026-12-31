@@ -9,6 +9,7 @@
             'auth.login' => 'Login',
             'auth.logout' => 'Logout',
             'auth.login_failed' => 'Login gagal',
+            'auth.password_changed' => 'Ganti password',
             'incoming_item.created' => 'Input surat / paket',
             'tenant.created' => 'Tambah tenant',
             'tenant.updated' => 'Perbarui tenant',

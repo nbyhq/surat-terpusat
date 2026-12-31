@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IncomingItemController;
 use App\Http\Controllers\OfficeBoyController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\PickupController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReportPageController;
@@ -31,12 +32,19 @@ Route::post('/logout', [AuthController::class, 'destroy'])
     ->name('logout');
 
 // Seluruh fitur aplikasi hanya dapat digunakan oleh pengguna yang login.
-Route::middleware(['auth', 'active'])
+Route::middleware(['auth', 'active', 'auth.session'])
     ->prefix('operator')
     ->name('operator.')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'operator'])
             ->name('dashboard');
+
+        Route::get('/password', [PasswordController::class, 'edit'])
+            ->name('password.edit');
+
+        Route::put('/password', [PasswordController::class, 'update'])
+            ->middleware('throttle:5,1')
+            ->name('password.update');
 
         Route::get('/incoming-items', [IncomingItemController::class, 'index'])
             ->name('incoming-items.index');

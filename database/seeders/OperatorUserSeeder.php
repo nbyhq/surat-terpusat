@@ -25,15 +25,20 @@ class OperatorUserSeeder extends Seeder
             );
         }
 
-        User::updateOrCreate(
-            ['username' => $data['username']],
-            [
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'password' => $data['password'],
-                'is_active' => true,
-            ]
-        );
+        $user = User::firstOrNew(['username' => $data['username']]);
+
+        $user->fill([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'is_active' => true,
+        ]);
+
+        // Password hanya diisi saat akun dibuat, agar password yang sudah diganti tidak tertimpa.
+        if (! $user->exists) {
+            $user->password = $data['password'];
+        }
+
+        $user->save();
 
         $this->command?->info('Akun Operator berhasil disiapkan.');
     }
