@@ -99,6 +99,19 @@ php artisan serve
 
 Buka `http://127.0.0.1:8000`, lalu login dengan username `operator` (atau nilai `SURAT_OPERATOR_USERNAME`).
 
+### Menjalankan queue worker
+
+Email notifikasi dikirim lewat antrean (`QUEUE_CONNECTION=database`). Jalankan worker di **terminal terpisah** dan biarkan tetap aktif:
+
+```bash
+php artisan queue:work
+```
+
+> [!IMPORTANT]
+> Tanpa queue worker, data tetap tersimpan, tetapi email hanya menumpuk di antrean dan tidak terkirim.
+
+Worker tidak memuat ulang perubahan kode secara otomatis. Setelah mengubah kode atau `.env`, hentikan worker (`Ctrl+C`) lalu jalankan lagi. Di server produksi, jalankan worker sebagai service (misalnya Supervisor di Linux atau NSSM di Windows) agar otomatis hidup kembali, dan jalankan `php artisan queue:restart` setiap selesai deploy.
+
 > [!TIP]
 > Saat mengerjakan tampilan, jalankan `npm run dev` di terminal terpisah.
 
